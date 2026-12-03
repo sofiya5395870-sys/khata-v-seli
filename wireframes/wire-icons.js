@@ -28,8 +28,10 @@
   });
   document.body.insertAdjacentHTML('afterbegin', sprite + '</svg>');
 
+  /* data-ic лишає ім'я іконки в розмітці: на хай-фай сторінках стилі
+     підставляють замість спрайта іконку Solar маскою, беручи URL із токенів. */
   function svg(name, cls) {
-    return '<svg class="i' + (cls ? ' ' + cls : '') + '" aria-hidden="true"><use href="#i-' + name + '"></use></svg>';
+    return '<svg class="i' + (cls ? ' ' + cls : '') + '" data-ic="' + name + '" aria-hidden="true"><use href="#i-' + name + '"></use></svg>';
   }
 
   /* нижнє меню: по іконці на пункт */
