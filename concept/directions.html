@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Світло у вікні · Головна · Хата в селі</title>
+<meta name="description" content="Крок 6. Три зелені палітри зведені в одну шкалу: кожен тон має своє місце і свою роботу. Показано на Головній.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* назви лишились місцевими, значення — тільки з concept/tokens.css */
+    --rosa:var(--c-tuman); --verba:var(--c-verba); --lyst:var(--c-lyst); --lyst-dark:var(--c-lyst-press);
+    --hvoya:var(--c-hvoya); --nebo:var(--c-nebo); --paper:var(--c-papir); --ink:var(--c-chornylo);
+    --polyn:var(--c-polyn); --line:var(--c-liniya); --dub:var(--c-dub); --dub-tint:var(--c-kora);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scrollbar-color:#B7C2B7 var(--rosa)}
+  body{
+    margin:0; background:var(--c-tuman); color:var(--ink);
+    font-family:"Commissioner",system-ui,sans-serif; font-size:16px; line-height:1.6;
+    -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums;
+  }
+  ::selection{background:var(--lyst); color:#fff}
+  :focus-visible{outline:2px solid var(--lyst); outline-offset:3px; border-radius:4px}
+  img{display:block; max-width:100%}
+  h1,h2,h3{font-family:"Unbounded",sans-serif; font-weight:600; letter-spacing:-0.03em; margin:0; text-wrap:balance}
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px}
+  .note{padding:52px 0 0}
+  .note h1{font-family:"Commissioner",sans-serif; font-size:clamp(1.8rem,3.2vw,2.4rem); margin-bottom:16px; max-width:20ch}
+  .note p{color:var(--polyn); max-width:66ch; margin:0 0 10px}
+
+  /* ——— шкала ——— */
+  .scale{margin:34px 0 10px; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--paper)}
+  .scale table{width:100%; border-collapse:collapse; font-size:0.9rem}
+  .scale th{text-align:left; font-weight:600; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--polyn); padding:14px 16px; border-bottom:1px solid var(--line)}
+  .scale td{padding:12px 16px; border-bottom:1px solid var(--line); vertical-align:top}
+  .scale tr:last-child td{border-bottom:0}
+  .chip{display:inline-flex; align-items:center; gap:10px; font-weight:600; white-space:nowrap}
+  .chip i{width:26px; height:26px; border-radius:6px; border:1px solid rgba(20,32,26,.14); display:block}
+  .scale td.role{color:var(--polyn)}
+
+  /* ——— демо-екран ——— */
+  /* ліс лежить під сайтом продукту, а не під сторінкою кейсу */
+  .demo{position:relative; margin:44px 0 0; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--c-tuman)}
+  .demo::before{content:""; position:absolute; inset:0; background:var(--photo-site) var(--photo-pos)/cover no-repeat}
+  .demo::after{content:""; position:absolute; inset:0; background:var(--veil)}
+  .demo > *{position:relative; z-index:1}
+  .demo-bar{display:flex; gap:7px; align-items:center; padding:10px 14px; background:var(--paper); border-bottom:1px solid var(--line)}
+  .demo-bar b{width:9px;height:9px;border-radius:999px;background:#C3D0C0;display:block}
+  .demo-bar span{margin-left:8px; font-size:0.76rem; color:var(--polyn); letter-spacing:0.02em}
+
+  .hero{position:relative; min-height:620px; display:flex; flex-direction:column}
+  .hero > img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 20%}
+  .hero::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(14,26,18,.46) 0%,rgba(14,26,18,.08) 24%,rgba(14,26,18,.58) 62%,rgba(14,26,18,.74) 100%)}
+  .hero > *:not(img){position:relative; z-index:1}
+
+  .nav{display:flex; align-items:center; gap:28px; padding:20px 28px; color:#fff}
+  .nav .mark{font-family:"Unbounded",sans-serif; font-weight:600; font-size:1.02rem; letter-spacing:-0.02em; margin-right:auto}
+  .nav a{color:#fff; text-decoration:none; font-size:0.92rem; opacity:.92}
+  .nav a:hover{opacity:1; text-decoration:underline; text-underline-offset:4px}
+  .nav .ghost{border:1.5px solid rgba(255,255,255,.75); border-radius:999px; padding:9px 18px; font-weight:600; font-size:0.88rem}
+
+  .hero-mid{margin:auto 0 0; padding:8px 28px 40px; text-align:center; color:#fff; text-shadow:0 1px 18px rgba(10,20,14,.35)}
+  .hero-small{font-family:"Unbounded",sans-serif; font-weight:400; font-size:clamp(1.05rem,2vw,1.5rem); letter-spacing:-0.02em; margin:0}
+  .hero-big{font-size:clamp(2.6rem,6.4vw,4.6rem); line-height:1.02; margin:2px 0 16px}
+  .hero-guar{max-width:52ch; margin:0 auto 26px; font-size:0.98rem; color:#EAF2E8}
+  .hero-guar b{color:#fff; font-weight:600}
+
+  .search{display:flex; gap:0; align-items:stretch; background:var(--paper); border-radius:999px; padding:7px 7px 7px 10px; max-width:760px; margin:0 auto; box-shadow:0 14px 34px rgba(12,26,18,.26); text-align:left; text-shadow:none}
+  .search .f{flex:1; padding:8px 16px; border-right:1px solid var(--line); min-width:0}
+  .search .f:nth-child(2){border-right:0}
+  .search label{display:block; font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--polyn); font-weight:600}
+  .search .v{font-size:0.95rem; color:var(--ink)}
+  .search .v.ph{color:#8A958E}
+  .search button{flex:none; border:0; background:var(--lyst); color:#fff; border-radius:999px; padding:0 26px; font:600 0.95rem/1 "Commissioner",sans-serif; cursor:pointer}
+  .search button:hover{background:var(--lyst-dark)}
+
+  /* смуга гарантії — хвоя */
+  .guarantee{background:var(--glass-sheen), var(--glass-strong); backdrop-filter:var(--glass-blur); -webkit-backdrop-filter:var(--glass-blur); color:var(--ink); padding:26px 28px}
+  .guarantee .in{display:flex; gap:26px; align-items:center; flex-wrap:wrap; max-width:1024px; margin:0 auto}
+  .guarantee h2{font-size:1.1rem; color:var(--ink); flex:0 0 100%}
+  .guarantee ul{display:flex; gap:22px; flex-wrap:wrap; list-style:none; margin:4px 0 0; padding:0}
+  .guarantee li{display:flex; align-items:center; gap:8px; font-size:0.92rem}
+  .guarantee li img{width:20px;height:20px}
+  .guarantee p{margin:6px 0 0; flex:0 0 100%; font-size:0.9rem; color:var(--polyn)}
+
+  /* каталог — роса + верба */
+  .catalog{background:transparent; padding:34px 28px 38px}
+  .catalog .head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; max-width:1024px; margin:0 auto 18px}
+  .catalog h2{font-size:1.3rem}
+  .catalog .head a{color:var(--lyst); font-weight:600; font-size:0.9rem; text-decoration:none}
+  .catalog .head a:hover{text-decoration:underline; text-underline-offset:4px}
+  .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; max-width:1024px; margin:0 auto}
+  @media (max-width:860px){ .cards{grid-template-columns:1fr} .hero{min-height:500px} .search{flex-wrap:wrap; border-radius:22px} .search .f{border-right:0} .search button{width:100%; padding:14px; margin-top:6px} }
+
+  .card-dark{background:var(--glass-sheen), var(--glass); backdrop-filter:var(--glass-blur); -webkit-backdrop-filter:var(--glass-blur); border:var(--glass-line); box-shadow:var(--glass-shadow); border-radius:var(--r-lg); padding:var(--sp-3) var(--sp-3) var(--sp-4); color:var(--ink)}
+  .card-dark .shot{border-radius:var(--r-md); overflow:hidden; position:relative}
+  .card-dark .shot > img{width:100%; aspect-ratio:4/3; object-fit:cover; display:block}
+  .card-dark .in{padding:14px 8px 0}
+  .card-dark h3{font-size:var(--t-lg); color:var(--ink); margin:0 0 6px}
+  .card-dark .line{margin:0; font-size:var(--t-sm); color:var(--polyn); line-height:1.5}
+  .card-dark .chips{display:flex; gap:8px; flex-wrap:wrap; margin:13px 8px 13px}
+  .card-dark .chip-s{display:inline-flex; align-items:center; gap:6px; background:var(--paper); border:1px solid var(--line); border-radius:var(--r-pill); padding:6px 12px; font-size:var(--t-xs); font-weight:500; color:var(--ink)}
+  .card-dark .chip-s img{width:15px;height:15px}
+  .card-dark .btn-w{display:block; width:100%; background:var(--lyst); color:#fff; border:0; border-radius:var(--r-pill); padding:14px; font:600 0.92rem/1 var(--font-text); cursor:pointer; font-variant-numeric:tabular-nums}
+  .card-dark .btn-w:hover{background:var(--lyst-dark)}
+
+  /* редакційний блок — дуб */
+  .story{background:rgba(240,232,224,.88); backdrop-filter:var(--glass-blur); -webkit-backdrop-filter:var(--glass-blur); padding:30px 28px 34px}
+  .story .in{max-width:1024px; margin:0 auto; display:grid; grid-template-columns:200px 1fr; gap:24px; align-items:center}
+  @media (max-width:860px){ .story .in{grid-template-columns:1fr} }
+  .story img{width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:999px; max-width:170px}
+  .story h2{font-size:1.25rem; color:var(--dub); margin:0 0 6px}
+  .story h2{border-top:1px solid rgba(107,74,47,.28); padding-top:14px}
+  .story p{margin:0 0 10px; color:#3E3128; font-size:0.95rem; max-width:62ch}
+  .story a{color:var(--dub); font-weight:600; text-decoration:none}
+  .story a:hover{text-decoration:underline; text-underline-offset:4px}
+
+  /* ——— пояснення ——— */
+  .why{margin:44px 0 0; display:grid; grid-template-columns:repeat(4,1fr); gap:18px}
+  @media (max-width:1100px){ .why{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:640px){ .why{grid-template-columns:1fr} }
+  .why section{background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:18px 20px}
+  .why h3{font-size:1rem; margin:0 0 8px}
+  .why p{margin:0; font-size:0.9rem; color:var(--polyn)}
+  .why b{color:var(--ink); font-weight:600}
+
+  .foot{margin:52px 0 0; padding:22px 0 90px; border-top:1px solid var(--line); color:var(--polyn); font-size:0.86rem; max-width:76ch}
+  .foot p{margin:0 0 10px}
+  code{font-size:0.92em}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="note">
+    <h1>Головна на напрямку «Світло у вікні»</h1>
+    <p>Жива сторінка, зібрана з токенів: герой на всю висоту, шапка просто на фото, пошук замість кнопки «дізнатись більше», поле гарантії, картки осель на росі й редакційний блок на корі.</p>
+    <p>Під сайтом стоять карпатські гори — знімок угорі кадру, а інтерфейс лежить на ньому росою. Шкала кольорів, шрифти, форма й компоненти описані окремо, на сторінці кроку: <a href="../concept.html">Концепт</a>.</p>
+  </div>
+
+  <div class="demo">
+    <div class="demo-bar"><b></b><b></b><b></b><span>Головна · десктоп 1180</span></div>
+
+    <header class="hero">
+      <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=1800&h=1100&fit=crop&q=80" alt="Самотня хата на зеленому схилі, довкола тільки трава й небо">
+      <nav class="nav">
+        <span class="mark">Хата в селі</span>
+        <a href="#">Оселі</a>
+        <a href="#">Добірки</a>
+        <a href="#">Зимівля</a>
+        <a href="#">Журнал</a>
+        <a href="#" class="ghost">Критерії відбору</a>
+      </nav>
+      <div class="hero-mid">
+        <p class="hero-small">Про яку оселю</p>
+        <h1 class="hero-big">ви мрієте?</h1>
+        <p class="hero-guar">У кожній оселі є світло, вода, тепло, інтернет і паркомісце. <b>Якщо чогось із цього немає — повертаємо 50% вартості доби.</b></p>
+        <form class="search" onsubmit="return false">
+          <div class="f">
+            <label for="s1">Куди</label>
+            <div class="v ph" id="s1">Витачів, Карпати, біля води…</div>
+          </div>
+          <div class="f">
+            <label for="s2">Строк і дати</label>
+            <div class="v ph" id="s2">7–9 листопада, 2 доби</div>
+          </div>
+          <button type="submit">Шукати оселі</button>
+        </form>
+      </div>
+    </header>
+
+    <section class="guarantee">
+      <div class="in">
+        <h2>Що гарантовано в кожній оселі</h2>
+        <ul>
+          <li><img src="https://api.iconify.design/solar/bolt-bold.svg?color=%232E6B45" alt="">Світло</li>
+          <li><img src="https://api.iconify.design/solar/waterdrop-bold.svg?color=%232E6B45" alt="">Вода</li>
+          <li><img src="https://api.iconify.design/solar/fire-bold.svg?color=%232E6B45" alt="">Тепло</li>
+          <li><img src="https://api.iconify.design/solar/wi-fi-router-bold.svg?color=%232E6B45" alt="">Інтернет</li>
+          <li><img src="https://api.iconify.design/solar/home-smile-bold.svg?color=%232E6B45" alt="">Паркомісце</li>
+        </ul>
+        <p>Компенсацію платить господиня за договором із нами. Кухня є скрізь, але під компенсацію не підпадає.</p>
+      </div>
+    </section>
+
+    <section class="catalog">
+      <div class="head">
+        <h2>Прокинутись у тиші</h2>
+        <a href="#">Усі оселі</a>
+      </div>
+      <div class="cards">
+        <article class="card-dark">
+          <div class="shot"><img src="https://images.unsplash.com/photo-1542718610-a1d656d1884c?w=800&h=600&fit=crop&q=80" alt="Дерев'яна хата з металевим дахом на галявині серед сосен, низьке вечірнє сонце"></div>
+          <div class="in">
+            <h3>Тиха Хата</h3>
+            <p class="line">Дім під вербами, де вночі чути тільки річку. Світло, вода, тепло, інтернет і паркомісце — гарантовано.</p>
+          </div>
+          <div class="chips">
+            <span class="chip-s"><img src="https://api.iconify.design/solar/shield-check-bold.svg?color=%232E6B45" alt="">Знято на місці · 12.09.2026</span>
+            <span class="chip-s">2 доби</span>
+          </div>
+          <button class="btn-w" type="button">Забронювати · 2 700 ₴ за добу</button>
+        </article>
+        <article class="card-dark">
+          <div class="shot"><img src="https://images.unsplash.com/photo-1595877244574-e90ce41ce089?w=800&h=600&fit=crop&q=80" alt="Дерев'яний будинок із великою верандою серед високих дерев"></div>
+          <div class="in">
+            <h3>Стара Груша</h3>
+            <p class="line">Груша над чаном. Вода гріється три години. Світло, вода, тепло, інтернет і паркомісце — гарантовано.</p>
+          </div>
+          <div class="chips">
+            <span class="chip-s"><img src="https://api.iconify.design/solar/shield-check-bold.svg?color=%232E6B45" alt="">Знято на місці · 04.10.2026</span>
+            <span class="chip-s">2 доби</span>
+          </div>
+          <button class="btn-w" type="button">Забронювати · 3 100 ₴ за добу</button>
+        </article>
+        <article class="card-dark">
+          <div class="shot"><img src="https://images.unsplash.com/photo-1587061949409-02df41d5e562?w=800&h=600&fit=crop&q=80" alt="Зруб серед високих сосен, стовбури довкола, тиша"></div>
+          <div class="in">
+            <h3>Під Лісом</h3>
+            <p class="line">З веранди видно тільки ліс, і ввечері чути, як він шумить. Світло, вода, тепло, інтернет і паркомісце — гарантовано.</p>
+          </div>
+          <div class="chips">
+            <span class="chip-s"><img src="https://api.iconify.design/solar/shield-check-bold.svg?color=%232E6B45" alt="">Знято на місці · 21.08.2026</span>
+            <span class="chip-s">2 доби</span>
+          </div>
+          <button class="btn-w" type="button">Забронювати · 2 400 ₴ за добу</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="story">
+      <div class="in">
+        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&h=400&fit=crop&q=80" alt="Портрет господині Марії">
+        <div>
+          <h2>Розповідь Марії, «Тиха Хата»</h2>
+          <p>«Хату будував дід, а верби садила баба — казала, щоб від річки не дуло. Тепер вони вищі за дах, і вночі чути тільки воду.»</p>
+          <p><a href="#">Читати розповідь</a> · <a href="#">Гід по Витачеву</a></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="why">
+    <section>
+      <h3>Що взято з «Роси»</h3>
+      <p><b>Полотно майже біле</b> і правило «одна залита кнопка на екран». На Головній це «Шукати оселі», і другої заливки немає ніде.</p>
+    </section>
+    <section>
+      <h3>Що взято з «Верби»</h3>
+      <p><b>Друга поверхня</b> — світло-зелена смуга під карткою, на якій стоїть гарантований набір. Колір тут робить роботу, а не прикрашає.</p>
+    </section>
+    <section>
+      <h3>Куди пішло дерево</h3>
+      <p><b>Дуб і кора</b> дістали тільки редакційну половину продукту: Журнал, розповідь господині, Гід. Там, де гроші, строки й гарантія, дерева немає — так вимагає шостий принцип голосу.</p>
+    </section>
+    <section>
+      <h3>Що взято з «Хвої»</h3>
+      <p><b>Одне суцільне поле</b> — гарантія з компенсацією. Воно єдине на сторінці, і сторінка через нього не перестає бути світлою.</p>
+    </section>
+  </div>
+
+  <div class="foot">
+    <p><b>Герой — з вашого референсу:</b> фото на всю висоту, хата в кадрі, прозора шапка просто на знімку, заголовок у два розміри, одна дія. Відмінність одна й навмисна: замість кнопки «дізнатись більше» тут стоїть пошук — інакше головний джоб відсувається на тап далі.</p>
+    <p><b>Текст</b> — із <code>voice/microcopy.md</code> і брифу: питання на вході, гарантія з числом, назви й описи осель із розділу «Було — стало». Нічого не вигадано тут.</p>
+    <p><b>Фотографії</b> — Unsplash, кожна перевірена поштучно; перелік із темами — у <code>concept/references.md</code>. Це тимчасові кадри: у кадрі не українська хата, і бриф це знає.</p>
+  </div>
+
+</div>
+</body>
+</html>

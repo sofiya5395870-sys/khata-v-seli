@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Концепт · Світло у вікні · Хата в селі</title>
+<meta name="description" content="Крок 6: обраний візуальний напрямок «Світло у вікні» — кольори, шрифти, форма, іконки й готові компоненти.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232E6B45'/%3E%3Cpath d='M7 15.6 16 8.4l9 7.2V24a1 1 0 0 1-1 1h-5v-6h-6v6H8a1 1 0 0 1-1-1z' fill='%23F8FAF7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/sidebar.css">
+<link rel="stylesheet" href="concept/tokens.css">
+<script src="assets/nav.js" defer></script>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{scrollbar-color:#B7C2B7 var(--c-tuman)}
+  body{
+    margin:0; background:var(--c-tuman); color:var(--c-chornylo);
+    font-family:var(--font-text); font-size:var(--t-base); line-height:var(--lh-text);
+    -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums;
+  }
+  ::selection{background:var(--c-lyst); color:#fff}
+  :focus-visible{outline:2px solid var(--c-lyst); outline-offset:3px; border-radius:var(--r-xs)}
+  img{display:block; max-width:100%}
+  h1,h2,h3,h4{font-family:var(--font-display); font-weight:var(--w-semi); letter-spacing:var(--ls-head); line-height:var(--lh-head); margin:0; text-wrap:balance}
+  code{font-size:0.9em; background:var(--c-verba); padding:1px 5px; border-radius:var(--r-xs)}
+
+  .wrap{max-width:1060px; margin:0 auto; padding:0 var(--sp-6)}
+  /* увесь текст лежить на росі — скло над лісом, інакше контраст не тримається */
+  .pane{background:var(--c-papir); border:var(--b-hair); border-radius:var(--r-lg);
+        padding:var(--sp-10) var(--sp-10); margin:0 0 var(--sp-6)}
+  @media (max-width:720px){ .pane{padding:var(--sp-6)} }
+  header.top{padding:var(--sp-16) 0 var(--sp-6)}
+  h1{font-size:var(--t-2xl); margin-bottom:var(--sp-4)}
+  .lede{color:var(--c-polyn); max-width:66ch; margin:0 0 var(--sp-3)}
+
+  section{padding:0; border-top:0}
+  section > h2{font-size:var(--t-xl); margin-bottom:var(--sp-2)}
+  .sub{color:var(--c-polyn); max-width:70ch; margin:0 0 var(--sp-8); font-size:var(--t-base)}
+
+  /* ——— живий приклад ——— */
+  /* рамка продукту: ліс лежить ПІД інтерфейсом сайту, а не під сторінкою кейсу */
+  .site{position:relative; border-radius:var(--r-lg); overflow:hidden; padding:var(--sp-8); border:var(--b-hair)}
+  .site::before{content:""; position:absolute; inset:0; background:var(--photo-site) var(--photo-pos)/cover no-repeat}
+  .site::after{content:""; position:absolute; inset:0; background:var(--veil)}
+  .site > *{position:relative; z-index:1}
+  .site-label{margin:0 0 var(--sp-3); font-size:var(--t-xs); letter-spacing:0.08em; text-transform:uppercase; color:var(--c-polyn)}
+  .live{display:grid; grid-template-columns:340px 1fr; gap:var(--sp-10); align-items:start}
+  @media (max-width:860px){ .live{grid-template-columns:1fr} }
+
+  .card{background:var(--glass-sheen), var(--glass); backdrop-filter:var(--glass-blur); -webkit-backdrop-filter:var(--glass-blur); border:var(--glass-line); box-shadow:var(--glass-shadow); border-radius:var(--r-lg); padding:var(--sp-3) var(--sp-3) var(--sp-4); color:var(--c-chornylo)}
+  .card .shot{position:relative; border-radius:var(--r-md); overflow:hidden}
+  .card .shot > img{width:100%; aspect-ratio:3/2; object-fit:cover}
+  .card .stamp{position:absolute; left:var(--sp-3); top:var(--sp-3)}
+  .card .in{padding:var(--sp-4) var(--sp-2) 0}
+  .card h3{font-size:var(--t-lg); margin-bottom:var(--sp-1)}
+  .card .line{margin:0; font-size:var(--t-sm); color:var(--c-polyn); line-height:1.5}
+  .card .chips{display:flex; gap:var(--sp-2); flex-wrap:wrap; margin:var(--sp-3) var(--sp-2)}
+  .card .price{margin:var(--sp-3) var(--sp-2) var(--sp-3); font-size:var(--t-md); font-weight:var(--w-semi)}
+  .card .price span{font-weight:var(--w-regular); font-size:var(--t-sm); color:var(--c-polyn)}
+
+  .stamp{display:inline-flex; align-items:center; gap:7px; background:var(--c-papir); color:var(--c-lyst);
+         border-radius:var(--r-pill); padding:6px 13px 6px 8px; font-size:var(--t-xs); font-weight:var(--w-semi); box-shadow:var(--sh-pill)}
+  .stamp img{width:var(--i-sm); height:var(--i-sm)}
+  .chip{display:inline-flex; align-items:center; gap:6px; background:var(--c-papir); border:var(--b-hair);
+        border-radius:var(--r-pill); padding:6px 12px; font-size:var(--t-xs); font-weight:var(--w-medium); color:var(--c-chornylo)}
+  .chip img{width:15px; height:15px}
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:var(--sp-2); background:var(--c-lyst); color:#fff;
+       border:0; border-radius:var(--r-pill); padding:14px var(--sp-6); font:var(--w-semi) var(--t-base)/1 var(--font-text);
+       cursor:pointer; font-variant-numeric:tabular-nums}
+  .btn:hover{background:var(--c-lyst-press)}
+  .btn img{width:var(--i-md); height:var(--i-md)}
+  .btn.block{width:100%}
+  .btn.ghost{background:transparent; color:var(--c-lyst); box-shadow:inset 0 0 0 2px var(--c-lyst)}
+  .btn.ghost:hover{background:var(--c-verba)}
+  .btn.danger{background:var(--c-kalyna)}
+  .btn.danger:hover{filter:brightness(.92)}
+  .btn[disabled]{background:var(--c-liniya); color:#6E7A70; cursor:not-allowed}
+
+  .bottomnav{max-width:340px; background:var(--glass-sheen), var(--glass-strong); backdrop-filter:var(--glass-blur); -webkit-backdrop-filter:var(--glass-blur); border:var(--glass-line); border-radius:var(--r-lg);
+             display:grid; grid-template-columns:repeat(4,1fr); padding:var(--sp-2) var(--sp-1); box-shadow:var(--sh-pill)}
+  .bottomnav a{display:flex; flex-direction:column; align-items:center; gap:4px; text-decoration:none;
+               color:var(--c-polyn); font-size:var(--t-xs); padding:var(--sp-2) 0; border-radius:var(--r-sm)}
+  .bottomnav a.on{color:var(--c-lyst); font-weight:var(--w-semi)}
+  .bottomnav img{width:var(--i-lg); height:var(--i-lg)}
+
+  .stack{display:flex; flex-direction:column; gap:var(--sp-5)}
+  .row{display:flex; gap:var(--sp-3); flex-wrap:wrap; align-items:center}
+
+  /* ——— таблиці ——— */
+  table{width:100%; border-collapse:collapse; font-size:var(--t-sm); background:var(--c-papir); border:var(--b-hair); border-radius:var(--r-sm); overflow:hidden}
+  th{text-align:left; font-weight:var(--w-semi); font-size:var(--t-xs); letter-spacing:0.08em; text-transform:uppercase;
+     color:var(--c-polyn); padding:var(--sp-3) var(--sp-4); border-bottom:var(--b-hair)}
+  td{padding:var(--sp-3) var(--sp-4); border-bottom:var(--b-hair); vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  .sw{display:inline-flex; align-items:center; gap:var(--sp-3); font-weight:var(--w-semi); white-space:nowrap}
+  .sw i{width:26px; height:26px; border-radius:var(--r-xs); border:1px solid rgba(20,32,26,.14); display:block}
+  td.q{color:var(--c-polyn)}
+  .ok{color:var(--c-uspih); font-weight:var(--w-semi)}
+  .num{font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap}
+
+  /* ——— типографіка ——— */
+  .scale p{margin:0 0 var(--sp-3); display:flex; gap:var(--sp-5); align-items:baseline; border-bottom:var(--b-hair); padding-bottom:var(--sp-3)}
+  .scale b{flex:0 0 11rem; font-size:var(--t-xs); color:var(--c-polyn); font-weight:var(--w-medium); letter-spacing:0.04em}
+  .scale span{font-family:var(--font-display); font-weight:var(--w-semi); letter-spacing:var(--ls-head); line-height:1.05}
+
+  /* ——— форма ——— */
+  .shapes{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:var(--sp-4)}
+  .shape{background:var(--c-tuman); border:var(--b-hair); padding:var(--sp-4); border-radius:var(--r-sm)}
+  .shape i{display:block; height:56px; background:var(--c-verba); margin-bottom:var(--sp-3)}
+  .shape b{display:block; font-size:var(--t-sm)}
+  .shape span{font-size:var(--t-xs); color:var(--c-polyn)}
+  .spacers{display:flex; align-items:flex-end; gap:var(--sp-3); flex-wrap:wrap}
+  .spacers div{text-align:center; font-size:var(--t-xs); color:var(--c-polyn)}
+  .spacers i{display:block; background:var(--c-lyst); width:28px; border-radius:2px; margin-bottom:6px}
+
+  /* ——— фото ——— */
+  .photos{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:var(--sp-5)}
+  .photos figure{margin:0}
+  .photos img{border-radius:var(--r-md); aspect-ratio:3/2; object-fit:cover; width:100%}
+  .photos figcaption{font-size:var(--t-xs); color:var(--c-polyn); margin-top:var(--sp-2)}
+
+  /* ——— іконки ——— */
+  .iconset{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:var(--sp-5)}
+  .iconset h3{font-size:var(--t-base); margin-bottom:var(--sp-3)}
+  .iconset ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:var(--sp-4)}
+  .iconset li{display:flex; flex-direction:column; align-items:center; gap:6px; font-size:var(--t-xs); color:var(--c-polyn); width:70px; text-align:center}
+  .iconset img{width:var(--i-lg); height:var(--i-lg)}
+
+  /* ——— поле форми ——— */
+  .field{max-width:360px}
+  .field label{display:block; font-size:var(--t-xs); font-weight:var(--w-semi); letter-spacing:0.06em;
+               text-transform:uppercase; color:var(--c-polyn); margin-bottom:6px}
+  .field input{width:100%; font:var(--w-regular) var(--t-base)/1.4 var(--font-text); color:var(--c-chornylo);
+               background:var(--c-papir); border:var(--b-hair); border-radius:var(--r-sm); padding:13px var(--sp-4)}
+  .field input::placeholder{color:#8A958E}
+  .field .hint{font-size:var(--t-xs); color:var(--c-polyn); margin:6px 0 0}
+  .field.bad input{border-color:var(--c-kalyna); background:var(--c-kalyna-tlo)}
+  .field.bad .hint{color:var(--c-kalyna); display:flex; gap:6px; align-items:flex-start}
+  .field.bad .hint img{width:15px;height:15px; margin-top:2px}
+
+  .state{display:flex; gap:var(--sp-3); align-items:flex-start; padding:var(--sp-4); border-radius:var(--r-sm); font-size:var(--t-sm)}
+  .state img{width:var(--i-md); height:var(--i-md); flex:none}
+  .state.err{background:var(--c-kalyna-tlo); color:var(--c-kalyna)}
+  .state.ok{background:var(--c-trava); color:var(--c-uspih)}
+
+  footer{padding:var(--sp-6) 0 var(--sp-16); color:var(--c-polyn); font-size:var(--t-sm)}
+  footer p{margin:0 0 var(--sp-3); max-width:76ch}
+</style>
+</head>
+<body data-page="06">
+
+<header class="top" id="main" tabindex="-1">
+  <div class="wrap"><div class="pane">
+    <h1>Концепт: «Світло у вікні»</h1>
+    <p class="lede">Обраний візуальний напрямок — <b>«Світло у вікні»</b>. Угорі сайту стоять карпатські гори; інтерфейс лежить на ньому <b>росою</b> — склом, крізь яке видно те, по що людина їде. Кольори названі тим, чим вони є в природі: туман, роса, верба, трава, небо, лист, хвоя, річка, дуб, кора, полин, калина.</p>
+    <p class="lede">Усі значення нижче лежать в одному файлі — <code>concept/tokens.css</code>. Ця сторінка й екрани продукту не пишуть кольорів у себе, а беруть їх звідти.</p>
+  </div></div>
+</header>
+
+<div class="wrap">
+
+  <!-- ——————————— ЖИВИЙ ПРИКЛАД ——————————— -->
+  <section class="pane">
+    <h2>Як це виглядає в ділі</h2>
+    <p class="sub">Картка оселі, дії й нижнє меню — зібрані з тих самих токенів, що описані далі.</p>
+
+    <p class="site-label">Сайт «Хата в селі» — гори лежать під інтерфейсом, роса над ними</p>
+    <div class="site">
+      <div class="live">
+      <article class="card">
+        <div class="shot">
+          <img src="https://images.unsplash.com/photo-1542718610-a1d656d1884c?w=800&h=600&fit=crop&q=80" alt="Дерев'яна хата з металевим дахом на галявині серед сосен, низьке вечірнє сонце">
+          <span class="stamp"><img src="https://api.iconify.design/solar/shield-check-bold.svg?color=%232E6B45" alt="">Знято на місці · 12.09.2026</span>
+        </div>
+        <div class="in">
+          <h3>Тиха Хата</h3>
+          <p class="line">Дім під вербами, де вночі чути тільки річку. Світло, вода, тепло, інтернет і паркомісце — гарантовано.</p>
+        </div>
+        <div class="chips">
+          <span class="chip"><img src="https://api.iconify.design/solar/clock-circle-bold.svg?color=%2314201A" alt="">1 год 10 хв від Києва</span>
+          <span class="chip">2 доби</span>
+        </div>
+        <p class="price">2 700 ₴ за добу <span>· 7–9 листопада</span></p>
+        <button class="btn block" type="button">Забронювати · 2 700 ₴ за добу</button>
+      </article>
+
+      <div class="stack">
+        <div class="row">
+          <button class="btn" type="button">Шукати оселі</button>
+          <button class="btn ghost" type="button">Усі оселі</button>
+          <button class="btn" type="button" disabled>Ці дати зайняті</button>
+        </div>
+
+        <nav class="bottomnav" aria-label="Нижнє меню">
+          <a href="#" class="on"><img src="https://api.iconify.design/solar/magnifer-bold.svg?color=%232E6B45" alt="">Оселі</a>
+          <a href="#"><img src="https://api.iconify.design/solar/widget-4-bold.svg?color=%2355625A" alt="">Добірки</a>
+          <a href="#"><img src="https://api.iconify.design/solar/heart-bold.svg?color=%2355625A" alt="">Збережені</a>
+          <a href="#"><img src="https://api.iconify.design/solar/user-circle-bold.svg?color=%2355625A" alt="">Кабінет</a>
+        </nav>
+
+        <div class="state ok"><img src="https://api.iconify.design/solar/check-circle-bold.svg?color=%232E6B45" alt="">Оселя ваша. 7–9 листопада.</div>
+        <div class="state err"><img src="https://api.iconify.design/solar/danger-triangle-bold.svg?color=%23B3261E" alt="">Платіж не пройшов. Гроші не списані.</div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ——————————— КОЛЬОРИ ——————————— -->
+  <section class="pane" id="colors">
+    <h2>Кольори</h2>
+    <p class="sub">Біля кожного стоїть атрибут, з якого він випливає — пари «яким має бути, а яким не має» з <code>concept/concept.md</code>.</p>
+    <table>
+      <thead><tr><th>Колір</th><th>Роль</th><th>З якого атрибута</th></tr></thead>
+      <tbody>
+        <tr><td><span class="sw"><i style="background:#2E6B45"></i>Лист · #2E6B45</span></td><td>Основний. Головна дія, кант, позначка перевірки</td><td class="q">2 — доказ на видноті · 4 — один акцент на екран</td></tr>
+        <tr><td><span class="sw"><i style="background:#1F4D35"></i>Хвоя · #1F4D35</span></td><td>Найглибший тон: підвал, інверсні поля</td><td class="q">5 — вага там, де відповідальність</td></tr>
+        <tr><td><span class="sw"><i style="background:#3C7A8C"></i>Річка · #3C7A8C</span></td><td>Інформаційне посилання. Тільки на тумані, папері чи росі</td><td class="q">1 — інформація відрізняється від дії</td></tr>
+        <tr><td><span class="sw"><i style="background:#F8FAF7"></i>Туман · #F8FAF7</span></td><td>Полотно сторінки там, де фото немає</td><td class="q">1 — числа на чистому тлі</td></tr>
+        <tr><td><span class="sw"><i style="background:#EDF2EE"></i>Роса · #EDF2EE</span></td><td><b>Скло.</b> Номінальний колір роси, коли під нею немає фото</td><td class="q">3 — скло показує природу, а не ховає її</td></tr>
+        <tr><td><span class="sw"><i style="background:#E6EEE4"></i>Верба · #E6EEE4</span></td><td>Друга поверхня: смуги, виділені рядки</td><td class="q">4 — поверхні розділяє тон, не лінія</td></tr>
+        <tr><td><span class="sw"><i style="background:#DCEBDA"></i>Трава · #DCEBDA</span></td><td>Плашка гарантованого набору й підтвердження</td><td class="q">2 — гарантія має власне поле</td></tr>
+        <tr><td><span class="sw"><i style="background:#DCE9F2"></i>Небо · #DCE9F2</span></td><td>Плашка строків, дат і часу в дорозі</td><td class="q">1 — числа мають своє місце</td></tr>
+        <tr><td><span class="sw"><i style="background:#FFFFFF"></i>Папір · #FFFFFF</span></td><td>Те, що піднімається над усім: пігулки, поля</td><td class="q">2 — доказ лежить на фото і мусить читатися</td></tr>
+        <tr><td><span class="sw"><i style="background:#14201A"></i>Чорнило · #14201A</span></td><td>Текст, заголовки, ціна</td><td class="q">1 — точний, а не атмосферний</td></tr>
+        <tr><td><span class="sw"><i style="background:#55625A"></i>Полин · #55625A</span></td><td>Другорядний текст, підписи, метадані</td><td class="q">1 — другорядне не змагається з ціною</td></tr>
+        <tr><td><span class="sw"><i style="background:#CBD5C8"></i>Лінія · #CBD5C8</span></td><td>Волосяні межі й роздільники</td><td class="q">4 — межа тонка</td></tr>
+        <tr><td><span class="sw"><i style="background:#6B4A2F"></i>Дуб · #6B4A2F</span></td><td>Тільки редакційне: Журнал, розповідь, Гід</td><td class="q">3 — тепло живе в описах</td></tr>
+        <tr><td><span class="sw"><i style="background:#F0E8E0"></i>Кора · #F0E8E0</span></td><td>Тло редакційного блоку</td><td class="q">3 — єдина тепла поверхня</td></tr>
+        <tr><td><span class="sw"><i style="background:#B3261E"></i>Калина · #B3261E</span></td><td>Стан: текст помилки, кнопка повтору</td><td class="q">1 — помилка називає факт</td></tr>
+        <tr><td><span class="sw"><i style="background:#FBEAE8"></i>Калина, тло · #FBEAE8</span></td><td>Поле, у якому лежить помилка</td><td class="q">1 — факту потрібне місце</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ——————————— КОНТРАСТ ——————————— -->
+  <section class="pane" id="contrast">
+    <h2>Контраст</h2>
+    <p class="sub">Пораховано скриптом за формулою WCAG 2.1. Поріг AA — 4,5:1. Два останні рядки додалися, коли стиль переїхав на Каталог. Для роси рахували <b>найгірший випадок</b>: чорний кадр під серпанком і росою дає тло #DCDEDB — на ньому все одно проходить. Саме це й поставило межу прозорості роси: 70%, далі полин і лист падають нижче 4,5. Єдина пара, яка не проходить, у систему не входить: річка на небі дає 3,90, тому річковий колір стоїть тільки на росі, папері та склі.</p>
+    <table>
+      <thead><tr><th>Де це</th><th>Текст</th><th>Тло</th><th class="num">Коефіцієнт</th><th>Стан</th></tr></thead>
+      <tbody>
+        <tr><td class="q">Основний текст</td><td>Чорнило #14201A</td><td>Туман #F8FAF7</td><td class="num">15.99</td><td class="ok">AA</td></tr>
+        <tr><td class="q">Другорядний текст</td><td>Полин #55625A</td><td>Туман #F8FAF7</td><td class="num">6.10</td><td class="ok">AA</td></tr>
+        <tr><td class="q">Текст на білому</td><td>Чорнило #14201A</td><td>Папір #FFFFFF</td><td class="num">16.78</td><td class="ok">AA</td></tr>
+        <tr><td class="q">Підпис на білому</td><td>Полин #55625A</td><td>Папір #FFFFFF</td><td class="num">6.40</td><td class="ok">AA</td></tr>
+        <tr><td class="q">Текст на росі, коли фото під нею немає</td><td>Чорнило #14201A</td><td>Роса #EDF2EE</td><td class="num">14.81</td><td class="ok">AA</td></tr>
+        <tr><td class="q">Підпис на росі, коли фото немає</td><td>Полин #55625A</td><td>Роса #EDF2EE</td><td class="num">5.65</td><td class="ok">AA</td></tr>
+        <tr><td class="q">Текст на росі над найтемнішим кадром</td><td>Чорнило #14201A</td><td>Роса #DCDEDB</td><td class="num">12.40</td><td class="ok">AA</td></tr>
+        <tr><td class="q">Підпис на росі над найтемнішим кадром</td><td>Полин #55625A</td><td>Роса #DCDEDB</td><td class="num">4.73</td><td class="ok">AA</td></tr>
+        <tr><td class="q">Посилання на росі над найтемнішим кадром</td><td>Лист #2E6B45</td><td>Роса #DCDEDB</td><td class="num">4.69</td><td class="ok">AA</td></tr>
+        <tr><td class="q">Текст на другій поверхні</td><td>Чорнило #14201A</td><td>Верба #E6EEE4</td><td class="num">14.16</td><td class="ok">AA</td></tr>
+        <tr><td class="q">Підпис на другій поверхні</td><td>Полин #55625A</td><td>Верба #E6EEE4</td><td class="num">5.40</td><td class="ok">AA</td></tr>
+        <tr><td class="q">Текст на травʼяній плашці</td><td>Чорнило #14201A</td><td>Трава #DCEBDA</td><td class="num">13.54</td><td class="ok">AA</td></tr>
+        <tr><td class="q">Підпис на травʼяній плашці</td><td>Полин #55625A</td><td>Трава #DCEBDA</td><td class="num">5.16</td><td class="ok">AA</td></tr>
+        <tr><td class="q">Іконка на травʼяній плашці</td><td>Лист #2E6B45</td><td>Трава #DCEBDA</td><td class="num">5.12</td><td class="ok">AA</td></tr>
+        <tr><td class="q">Текст на небесній плашці</td><td>Чорнило #14201A</td><td>Небо #DCE9F2</td><td class="num">13.57</td><td class="ok">AA</td></tr>
+        <tr><td class="q">Підпис на небесній плашці</td><td>Полин #55625A</td><td>Небо #DCE9F2</td><td class="num">5.18</td><td class="ok">AA</td></tr>
+        <tr><td class="q">Посилання й іконки</td><td>Лист #2E6B45</td><td>Туман #F8FAF7</td><td class="num">6.05</td><td class="ok">AA</td></tr>
+        <tr><td class="q">Іконка в позначці</td><td>Лист #2E6B45</td><td>Папір #FFFFFF</td><td class="num">6.35</td><td class="ok">AA</td></tr>
+        <tr><td class="q">Текст на кнопці дії</td><td>Білий #FFFFFF</td><td>Лист #2E6B45</td><td class="num">6.35</td><td class="ok">AA</td></tr>
+        <tr><td class="q">Текст на темному полі</td><td>Білий #FFFFFF</td><td>Хвоя #1F4D35</td><td class="num">9.67</td><td class="ok">AA</td></tr>
+        <tr><td class="q">Текст на річковій плашці</td><td>Білий #FFFFFF</td><td>Річка #3C7A8C</td><td class="num">4.82</td><td class="ok">AA</td></tr>
+        <tr><td class="q">Інформаційне посилання</td><td>Річка #3C7A8C</td><td>Туман #F8FAF7</td><td class="num">4.59</td><td class="ok">AA</td></tr>
+        <tr><td class="q">Редакційний заголовок</td><td>Дуб #6B4A2F</td><td>Кора #F0E8E0</td><td class="num">6.55</td><td class="ok">AA</td></tr>
+        <tr><td class="q">Редакційний текст</td><td>#3E3128</td><td>Кора #F0E8E0</td><td class="num">10.34</td><td class="ok">AA</td></tr>
+        <tr><td class="q">Текст помилки</td><td>Калина #B3261E</td><td>Туман #F8FAF7</td><td class="num">6.23</td><td class="ok">AA</td></tr>
+        <tr><td class="q">Помилка на своєму тлі</td><td>Калина #B3261E</td><td>#FBEAE8</td><td class="num">5.61</td><td class="ok">AA</td></tr>
+        <tr><td class="q">Текст на кнопці помилки</td><td>Білий #FFFFFF</td><td>Калина #B3261E</td><td class="num">6.54</td><td class="ok">AA</td></tr>
+              <tr><td class="q">Заголовок і значок помилки в картці</td><td>Калина #B3261E</td><td>Папір #FFFFFF</td><td class="num">6.54</td><td class="ok">AA</td></tr>
+        <tr><td class="q">Контурна кнопка під курсором</td><td>Лист #2E6B45</td><td>Верба #E6EEE4</td><td class="num">5.36</td><td class="ok">AA</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ——————————— ШРИФТИ ——————————— -->
+  <section class="pane" id="type">
+    <h2>Шрифти</h2>
+    <p class="sub">Unbounded — тільки заголовки й назви осель. Commissioner — усе інше, з табличними цифрами, щоб ціни в колонці стояли одна під одною.</p>
+    <div class="scale">
+      <p><b>Герой · clamp 2.6–4.6rem</b><span style="font-size:3rem">ви мрієте?</span></p>
+      <p><b>2xl · 36 px · заголовок</b><span style="font-size:var(--t-2xl)">Прокинутись у тиші</span></p>
+      <p><b>xl · 28 px · заголовок екрана</b><span style="font-size:var(--t-xl)">Критерії відбору</span></p>
+      <p><b>lg · 22 px · назва оселі</b><span style="font-size:var(--t-lg)">Тиха Хата</span></p>
+      <p><b>md · 18 px · опис</b><span style="font-size:var(--t-md); font-family:var(--font-text); font-weight:400; letter-spacing:0">Дім під вербами, де вночі чути тільки річку</span></p>
+      <p><b>base · 16 px · текст</b><span style="font-size:var(--t-base); font-family:var(--font-text); font-weight:400; letter-spacing:0">Вікна кухні дивляться на воду, і вранці в них стоїть туман.</span></p>
+      <p><b>sm · 14 px · метадані</b><span style="font-size:var(--t-sm); font-family:var(--font-text); font-weight:400; letter-spacing:0">Витачів, Київська область · 1 год 10 хв від Києва</span></p>
+      <p><b>xs · 12 px · підпис поля</b><span style="font-size:var(--t-xs); font-family:var(--font-text); font-weight:500; letter-spacing:0.06em; text-transform:uppercase">Строк і дати</span></p>
+    </div>
+  </section>
+
+  <!-- ——————————— ФОРМА ——————————— -->
+  <section class="pane" id="shape">
+    <h2>Форма</h2>
+    <p class="sub">Кругла, не гостра — це головна відмінність від ринку. Тіні тільки там, де елемент справді лежить над чимось.</p>
+
+    <h3 style="font-size:var(--t-base); margin-bottom:var(--sp-3)">Радіуси</h3>
+    <div class="shapes">
+      <div class="shape"><i style="border-radius:var(--r-xs)"></i><b>--r-xs · 6 px</b><span>дрібні плашки</span></div>
+      <div class="shape"><i style="border-radius:var(--r-sm)"></i><b>--r-sm · 10 px</b><span>поле форми</span></div>
+      <div class="shape"><i style="border-radius:var(--r-md)"></i><b>--r-md · 18 px</b><span>фото в картці</span></div>
+      <div class="shape"><i style="border-radius:var(--r-lg)"></i><b>--r-lg · 26 px</b><span>картка оселі</span></div>
+      <div class="shape"><i style="border-radius:var(--r-pill)"></i><b>--r-pill · 999 px</b><span>кнопки, пігулки, позначки</span></div>
+    </div>
+
+    <h3 style="font-size:var(--t-base); margin:var(--sp-8) 0 var(--sp-3)">Тіні</h3>
+    <div class="shapes">
+      <div class="shape" style="box-shadow:var(--sh-pill)"><i style="border-radius:var(--r-pill); background:var(--c-papir); box-shadow:var(--sh-pill)"></i><b>--sh-pill</b><span>0 2px 10px rgba(14,32,22,.18) — пігулка на фото</span></div>
+      <div class="shape" style="box-shadow:var(--sh-float)"><i style="border-radius:var(--r-pill); background:var(--c-papir); box-shadow:var(--sh-float)"></i><b>--sh-float</b><span>0 14px 34px rgba(12,26,18,.26) — пошук поверх знімка</span></div>
+      <div class="shape"><i style="border-radius:var(--r-lg)"></i><b>Решта — без тіні</b><span>глибину дає зміна тону</span></div>
+    </div>
+
+    <h3 style="font-size:var(--t-base); margin:var(--sp-8) 0 var(--sp-3)">Відступи · крок 4 px</h3>
+    <div class="spacers">
+      <div><i style="height:4px"></i>4</div>
+      <div><i style="height:8px"></i>8</div>
+      <div><i style="height:12px"></i>12</div>
+      <div><i style="height:16px"></i>16</div>
+      <div><i style="height:20px"></i>20</div>
+      <div><i style="height:24px"></i>24</div>
+      <div><i style="height:32px"></i>32</div>
+      <div><i style="height:40px"></i>40</div>
+      <div><i style="height:48px"></i>48</div>
+      <div><i style="height:64px"></i>64</div>
+    </div>
+  </section>
+
+  <!-- ——————————— ФОТО ——————————— -->
+  <section class="pane" id="photos">
+    <h2>Фото</h2>
+    <p class="sub">Unsplash, кожен кадр перевірений поштучно: посилання відкривається і в кадрі те, що заявлено. Перелік із темами — у <code>concept/references.md</code>.</p>
+    <div class="photos">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1542718610-a1d656d1884c?w=800&h=534&fit=crop&q=80" alt="Дерев'яна хата з металевим дахом на галявині серед сосен">
+        <figcaption>Оселя зовні — хата в краєвиді, не на білому тлі</figcaption>
+      </figure>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&h=534&fit=crop&q=80" alt="Вітальня з дерев'яною стелею і балкою, денне світло з вікна">
+        <figcaption>Кімната — інтер'єр: видно, що в домі стоїть, і о котрій годині знято</figcaption>
+      </figure>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=800&h=534&fit=crop&q=80" alt="Портрет усміхненої жінки середнього віку, природне світло">
+        <figcaption>Людина — портрет: господиня дивиться в камеру, світло природне</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ——————————— ІКОНКИ ——————————— -->
+  <section class="pane" id="icons">
+    <h2>Іконки</h2>
+    <p class="sub">Solar, накреслення <b>bold</b> — одне на весь продукт. У кольорі «лист», коли щось означають, і «полин», коли просто підписують.</p>
+    <div class="iconset">
+      <div>
+        <h3>Нижнє меню</h3>
+        <ul>
+          <li><img src="https://api.iconify.design/solar/magnifer-bold.svg?color=%232E6B45" alt="">Оселі</li>
+          <li><img src="https://api.iconify.design/solar/widget-4-bold.svg?color=%2355625A" alt="">Добірки</li>
+          <li><img src="https://api.iconify.design/solar/heart-bold.svg?color=%2355625A" alt="">Збережені</li>
+          <li><img src="https://api.iconify.design/solar/user-circle-bold.svg?color=%2355625A" alt="">Кабінет</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Характеристики</h3>
+        <ul>
+          <li><img src="https://api.iconify.design/solar/bolt-bold.svg?color=%232E6B45" alt="">Світло</li>
+          <li><img src="https://api.iconify.design/solar/waterdrop-bold.svg?color=%232E6B45" alt="">Вода</li>
+          <li><img src="https://api.iconify.design/solar/fire-bold.svg?color=%232E6B45" alt="">Тепло</li>
+          <li><img src="https://api.iconify.design/solar/wi-fi-router-bold.svg?color=%232E6B45" alt="">Інтернет</li>
+          <li><img src="https://api.iconify.design/solar/home-smile-bold.svg?color=%232E6B45" alt="">Паркомісце</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Позначка і кнопки</h3>
+        <ul>
+          <li><img src="https://api.iconify.design/solar/shield-check-bold.svg?color=%232E6B45" alt="">Перевірено</li>
+          <li><img src="https://api.iconify.design/solar/clock-circle-bold.svg?color=%2314201A" alt="">Час у дорозі</li>
+          <li><img src="https://api.iconify.design/solar/map-point-bold.svg?color=%2314201A" alt="">Місце</li>
+          <li><img src="https://api.iconify.design/solar/calendar-bold.svg?color=%2314201A" alt="">Дати</li>
+          <li><img src="https://api.iconify.design/solar/alt-arrow-right-bold.svg?color=%23FFFFFF" style="background:var(--c-lyst); border-radius:var(--r-pill); padding:4px" alt="">Далі</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Стани</h3>
+        <ul>
+          <li><img src="https://api.iconify.design/solar/check-circle-bold.svg?color=%232E6B45" alt="">Успіх</li>
+          <li><img src="https://api.iconify.design/solar/danger-triangle-bold.svg?color=%23B3261E" alt="">Помилка</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ——————————— КОМПОНЕНТИ ——————————— -->
+  <section class="pane" id="components">
+    <h2>Три компоненти</h2>
+    <p class="sub">Зібрані з токенів, із текстом із <code>voice/microcopy.md</code>.</p>
+
+    <div class="live">
+      <div class="stack">
+        <div>
+          <h3 style="font-size:var(--t-base); margin-bottom:var(--sp-3)">Кнопка дії</h3>
+          <div class="row">
+            <button class="btn" type="button">Забронювати · 2 700 ₴ за добу</button>
+          </div>
+          <div class="row" style="margin-top:var(--sp-3)">
+            <button class="btn ghost" type="button">Усі оселі</button>
+            <button class="btn danger" type="button">Інша картка</button>
+            <button class="btn" type="button" disabled>Ці дати зайняті</button>
+          </div>
+          <p class="sub" style="margin:var(--sp-3) 0 0; font-size:var(--t-xs)">Дієслово плюс предмет, із якого видно результат. Ціна в кнопці — та, за якою бронюють.</p>
+        </div>
+
+        <div>
+          <h3 style="font-size:var(--t-base); margin-bottom:var(--sp-3)">Поле форми</h3>
+          <div class="field">
+            <label for="f1">Строк і дати</label>
+            <input id="f1" type="text" value="7–9 листопада, 2 доби">
+            <p class="hint">Підказка показує справжній приклад, а не опис формату.</p>
+          </div>
+          <div class="field bad" style="margin-top:var(--sp-5)">
+            <label for="f2">Виїзд</label>
+            <input id="f2" type="text" value="5 листопада">
+            <p class="hint"><img src="https://api.iconify.design/solar/danger-triangle-bold.svg?color=%23B3261E" alt="">Виїзд стоїть раніше за заїзд. Поставте виїзд після 7 листопада.</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="font-size:var(--t-base); margin-bottom:var(--sp-3)">Картка оселі</h3>
+        <article class="card" style="max-width:340px">
+          <div class="shot">
+            <img src="https://images.unsplash.com/photo-1587061949409-02df41d5e562?w=800&h=600&fit=crop&q=80" alt="Зруб серед високих сосен">
+            <span class="stamp"><img src="https://api.iconify.design/solar/shield-check-bold.svg?color=%232E6B45" alt="">Знято на місці · 21.08.2026</span>
+          </div>
+          <div class="in">
+            <h3 style="font-family:var(--font-display); font-size:var(--t-lg)">Під Лісом</h3>
+            <p class="line">З веранди видно тільки ліс, і ввечері чути, як він шумить. Світло, вода, тепло, інтернет і паркомісце — гарантовано.</p>
+          </div>
+          <div class="chips">
+            <span class="chip"><img src="https://api.iconify.design/solar/clock-circle-bold.svg?color=%2314201A" alt="">1 год 25 хв від Києва</span>
+            <span class="chip">2 доби</span>
+          </div>
+          <p class="price">2 400 ₴ за добу <span>· 7–9 листопада</span></p>
+          <button class="btn block" type="button">Забронювати · 2 400 ₴ за добу</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap"><div class="pane" style="padding:var(--sp-6) var(--sp-10)">
+    <p>Два інші напрямки — «Табло» і «Крок» — описані в <code>concept/concept.md</code>, розділ «Напрями». До них можна повернутись: матеріал, прийоми й кадри лишились на місці.</p>
+    <p>Сторінка з живою Головною, на якій цей напрямок зібраний цілком, — <a href="concept/directions.html">concept/directions.html</a>.</p>
+  </div></div>
+</footer>
+
+</body>
+</html>
