@@ -898,7 +898,13 @@ h1, h2, h3 { letter-spacing: -0.01em; }
 /* ── 15 · нижнє меню ───────────────────────────────────────────────── */
 .hifi .screen .tabbar-bottom { background: var(--c-papir); border-top: var(--b-hair); }
 .hifi .screen .tabbar-bottom a { color: var(--c-polyn); font-size: var(--t-xs); text-decoration: none; }
-.hifi .screen .tabbar-bottom .i { width: var(--i-lg); height: var(--i-lg); }
+/* Поля з боків — auto, бо саме вони центрують значок у своїй частці смуги.
+   Спільне правило іконок гасить праве поле — воно для значка, що стоїть
+   при тексті в рядку. Тут значок стоїть над підписом, сам у колонці,
+   і з одним лише лівим auto його відкидає до правого краю. */
+.hifi .screen .tabbar-bottom .i {
+  width: var(--i-lg); height: var(--i-lg); margin: 0 auto 2px;
+}
 .hifi .screen .tabbar-bottom a[aria-current="page"] {
   color: var(--c-lyst); background: var(--c-trava); font-weight: var(--w-semi);
 }
