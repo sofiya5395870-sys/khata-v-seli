@@ -1,7 +1,14 @@
-/* Вайрфрейми «Хати в селі», крок 4.
-   Сіра шкала, шрифт Inter, лінійні іконки. Кольору немає — він на кроці 7.
-   Правила — у wireframes/_conventions.md. Міняти стилі треба тут, не в сторінках. */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+/* Макети «Хати в селі», крок 4.
+   Два шари в одному файлі, і міняти стилі треба тут, а не в сторінках:
+   · базовий — каркас, розмітка, стани. Сіра шкала, шрифт Inter;
+   · хай-фай — напрямок «Світло у вікні» з кроку 6: колір, Unbounded
+     і Commissioner, іконки Solar, справжні знімки. Вмикається класом
+     на сторінці, <body class="hifi">, і лежить нижче, окремим розділом.
+   Правила — у wireframes/_conventions.md. Значення — у concept/tokens.css. */
+/* Один запит на всі шрифти макетів: Inter — сіра шкала кроку 4;
+   Unbounded і Commissioner — пофарбовані екрани, бо значення --font-display
+   і --font-text оголошені в токенах, а завантажував їх досі ніхто. */
+@import url('https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Unbounded:wght@400;600;700&display=swap');
 
 :root {
   --ink: #1c1c1c;
@@ -408,209 +415,497 @@ h1, h2, h3 { letter-spacing: -0.01em; }
 .screen .guarantee { max-width: 62ch; line-height: 1.5; }
 .search > form { margin-top: 4px; }
 
-/* ═══════════════════════════════════════════════════════════════
-   Хай-фай «Світло у вікні» — тільки для сторінок із <body class="hifi">.
-   Жодного значення тут немає: усе через var() з concept/tokens.css.
-   Решта вайрфреймів лишається сірою шкалою кроку 4.
-   ═══════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════════════
+   ХАЙ-ФАЙ «СВІТЛО У ВІКНІ» · усі 42 екрани
+   Вмикається класом на сторінці: <body class="hifi">.
 
+   Жодного значення тут немає — усе через var() з concept/tokens.css.
+   Розмітка й текст екранів при цьому не міняються: кольором, шрифтом,
+   формою і знімком керують лише стилі та wire-hifi.js.
+
+   Порядок розділів: каркас → смуги → типографіка → блоки → картки →
+   знімки → числа → дії → форми → чат → стани → меню → пристрої.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.hifi {
+  /* Шлях стоїть тут, а не в токенах, навмисно: відносний URL у значенні
+     CSS-змінної браузер рахує від СТОРІНКИ, а не від файлу стилів.
+     Сторінки макетів лежать поруч із цим файлом — тому '../concept/'. */
+  --photo-hostess: url("../concept/photos/hostess-with-cat.jpg");
+}
+
+/* ── 1 · каркас екрана ─────────────────────────────────────────────────
+   Екран — колонка: шапка зверху, смуги на місці, меню внизу.
+   --pad-x — поле екрана. Його чіпають усі смуги, тому воно одне
+   і міняється разом із пристроєм, а не в кожному правилі окремо. */
 .hifi .screen {
+  --pad-x: var(--sp-4);
   background: var(--c-tuman);
   color: var(--c-chornylo);
   font-family: var(--font-text);
+  font-size: var(--t-base);
+  line-height: var(--lh-text);
+  display: flex; flex-direction: column;
 }
+.hifi .screen > * { flex: 0 0 auto; order: 2; border-bottom: 0; }
+.hifi .screen > .top { order: 1; }
+.hifi .screen > main { order: 2; flex: 1 0 auto; }
+/* «Місцевості» стоять у розмітці перед списком, а на екрані — після нього:
+   перший екран мусить містити продукт, а не перелік входів у нього. */
+.hifi .screen > section[aria-labelledby="places-h"] { order: 3; }
+.hifi .screen > .filters[aria-label="Дія"] { order: 4; }
+.hifi .screen > .tabbar-bottom { order: 5; }
+
+/* Приклеєна смуга чіпів — рішення кроку 3. Шапка при цьому не липне:
+   інакше вона накриває смугу. Смуга дії не липне ніколи — вона остання. */
+.hifi .screen > .top { position: static; }
+.hifi .screen > .filters:not([aria-label="Дія"]) { position: sticky; top: 0; z-index: 3; }
+.hifi .screen > .tabbar-bottom { position: sticky; bottom: 0; z-index: 3; }
+
 .hifi .screen ::selection { background: var(--c-lyst); color: var(--c-papir); }
 .hifi .screen :focus-visible { outline: 2px solid var(--c-lyst); outline-offset: 2px; border-radius: var(--r-xs); }
 
-/* ── іконки: спрайт кроку 4 заміняється на Solar маскою ── */
+/* ── 2 · іконки: спрайт кроку 4 заміняється маскою Solar ───────────────
+   Файли лежать у concept/icons/. Шлях — тут, із тієї самої причини,
+   що й знімок господині вище. */
 .hifi .screen .i,
 .hifi .tabbar-bottom .i {
   background: currentColor;
   -webkit-mask: var(--m) center / contain no-repeat;
   mask: var(--m) center / contain no-repeat;
   width: var(--i-md); height: var(--i-md);
-  border: 0;
+  border: 0; margin-right: 0;
 }
 .hifi .screen .i use { display: none; }
 .hifi .screen .i.i-sm { width: var(--i-sm); height: var(--i-sm); }
-.hifi .screen .i[data-ic="home"]     { --m: var(--icon-home); }
-.hifi .screen .i[data-ic="book"]     { --m: var(--icon-book); }
-.hifi .screen .i[data-ic="heart"]    { --m: var(--icon-heart); }
-.hifi .screen .i[data-ic="user"]     { --m: var(--icon-user); }
-.hifi .screen .i[data-ic="search"]   { --m: var(--icon-search); }
-.hifi .screen .i[data-ic="back"]     { --m: var(--icon-back); }
-.hifi .screen .i[data-ic="arrow"]    { --m: var(--icon-arrow); }
-.hifi .screen .i[data-ic="calendar"] { --m: var(--icon-calendar); }
-.hifi .screen .i[data-ic="map"]      { --m: var(--icon-map); }
-.hifi .screen .i[data-ic="check"]    { --m: var(--icon-check); }
-.hifi .screen .i[data-ic="shield"]   { --m: var(--icon-shield); }
-.hifi .screen .i[data-ic="alert"]    { --m: var(--icon-alert); }
-.hifi .screen .i[data-ic="clock"]    { --m: var(--icon-clock); }
-.hifi .screen .i[data-ic="filter"]   { --m: var(--icon-filter); }
-.hifi .screen .i[data-ic="key"]      { --m: var(--icon-key); }
-.hifi .screen .i[data-ic="road"]     { --m: var(--icon-road); }
-.hifi .screen .i[data-ic="chat"]     { --m: var(--icon-chat); }
+.hifi .screen .i[data-ic="home"]       { --m: url("../concept/icons/home-smile.svg"); }
+.hifi .screen .i[data-ic="book"]       { --m: url("../concept/icons/notebook.svg"); }
+.hifi .screen .i[data-ic="heart"]      { --m: url("../concept/icons/heart.svg"); }
+.hifi .screen .i[data-ic="user"]       { --m: url("../concept/icons/user-circle.svg"); }
+.hifi .screen .i[data-ic="search"]     { --m: url("../concept/icons/magnifer.svg"); }
+.hifi .screen .i[data-ic="back"]       { --m: url("../concept/icons/alt-arrow-left.svg"); }
+.hifi .screen .i[data-ic="arrow"]      { --m: url("../concept/icons/alt-arrow-right.svg"); }
+.hifi .screen .i[data-ic="calendar"]   { --m: url("../concept/icons/calendar.svg"); }
+.hifi .screen .i[data-ic="map"]        { --m: url("../concept/icons/map-point.svg"); }
+.hifi .screen .i[data-ic="check"]      { --m: url("../concept/icons/check-circle.svg"); }
+.hifi .screen .i[data-ic="shield"]     { --m: url("../concept/icons/shield-check.svg"); }
+.hifi .screen .i[data-ic="alert"]      { --m: url("../concept/icons/danger-triangle.svg"); }
+.hifi .screen .i[data-ic="clock"]      { --m: url("../concept/icons/clock-circle.svg"); }
+.hifi .screen .i[data-ic="filter"]     { --m: url("../concept/icons/tuning-2.svg"); }
+.hifi .screen .i[data-ic="key"]        { --m: url("../concept/icons/key.svg"); }
+.hifi .screen .i[data-ic="road"]       { --m: url("../concept/icons/signpost-2.svg"); }
+.hifi .screen .i[data-ic="chat"]       { --m: url("../concept/icons/chat-round-dots.svg"); }
 
-/* ── шапка ── */
-.hifi .top { background: var(--c-papir); border-bottom: var(--b-hair); }
-.hifi .brand { font-family: var(--font-display); font-weight: var(--w-semi); letter-spacing: var(--ls-head); color: var(--c-chornylo); }
-.hifi .top a { color: var(--c-chornylo); }
-.hifi .top [aria-current="page"] { color: var(--c-lyst); font-weight: var(--w-semi); }
-.hifi .query { color: var(--c-polyn); font-size: var(--t-sm); }
+/* ── 3 · шапка ─────────────────────────────────────────────────────── */
+.hifi .screen .top { background: var(--c-papir); border-bottom: var(--b-hair); padding: var(--sp-4) var(--pad-x); }
+.hifi .screen .brand {
+  font-family: var(--font-display); font-weight: var(--w-semi);
+  letter-spacing: var(--ls-head); color: var(--c-chornylo); font-size: var(--t-md);
+}
+.hifi .screen .top a { color: var(--c-polyn); text-decoration: none; }
+.hifi .screen .top a:hover { color: var(--c-chornylo); text-decoration: none; }
+.hifi .screen .top [aria-current="page"] { color: var(--c-lyst); font-weight: var(--w-semi); }
+/* за яким запитом видача — рядком-пігулкою, щоб його було видно в шапці */
+.hifi .screen .top .query {
+  display: inline-flex; align-items: center; margin: var(--sp-2) 0 0;
+  background: var(--c-verba); color: var(--c-polyn);
+  border-radius: var(--r-pill); padding: var(--sp-1) var(--sp-3);
+  font-size: var(--t-sm); justify-self: start; width: fit-content;
+}
 
-/* ── фільтри: пігулки, активна залита ── */
-.hifi .filters { background: var(--c-papir); border-bottom: var(--b-hair); }
-.hifi .filters button {
-  border: var(--b-hair); border-radius: var(--r-pill);
+/* ── 4 · смуга чіпів ───────────────────────────────────────────────── */
+.hifi .screen .filters {
+  background: var(--c-papir); border-bottom: var(--b-hair);
+  padding: var(--sp-3) var(--pad-x); gap: var(--sp-2);
+  scrollbar-width: none;
+}
+.hifi .screen .filters::-webkit-scrollbar { display: none; }
+.hifi .screen .filters button {
+  border: var(--b-hair); border-radius: var(--r-pill); box-shadow: none;
   background: var(--c-papir); color: var(--c-chornylo);
   font: var(--w-medium) var(--t-sm) / 1 var(--font-text);
-  padding: 10px var(--sp-4); min-height: 40px;
+  padding: 11px var(--sp-4); min-height: 40px; width: auto;
 }
-.hifi .filters button:hover { background: var(--c-verba); }
-.hifi .filters .first {
-  background: var(--c-lyst); border-color: var(--c-lyst); color: var(--c-papir);
-  border-width: 1px; font-weight: var(--w-semi);
+.hifi .screen .filters button:hover { background: var(--c-verba); border-color: var(--c-lyst); }
+/* акцент витрачається рідше: обраний чіп — контуром, не заливкою */
+.hifi .screen .filters .first {
+  background: var(--c-papir); color: var(--c-lyst);
+  border: 2px solid var(--c-lyst); font-weight: var(--w-semi);
 }
+/* «Мапа» — перемикач вигляду, а не фільтр: інший одяг, щоб не плутали.
+   Тільки в Каталозі: в інших смугах останній чіп — звичайний фільтр. */
+.hifi .screen .filters[aria-label="Фільтри"] button:last-child {
+  border: 0; background: transparent; color: var(--c-lyst);
+  box-shadow: inset 0 0 0 2px var(--c-lyst); font-weight: var(--w-semi);
+}
+/* чіпи всередині картки — без власної смуги */
+.hifi .screen .card .filters { background: transparent; border: 0; padding: 0; position: static; }
 
-/* ── заголовки й лічильники ── */
+/* ── 5 · смуга дії ─────────────────────────────────────────────────── */
+.hifi .screen .filters[aria-label="Дія"] {
+  background: var(--c-papir); border-top: var(--b-hair); border-bottom: 0;
+  padding: var(--sp-4) var(--pad-x); gap: var(--sp-3);
+}
+.hifi .screen .filters[aria-label="Дія"] .first {
+  min-height: 52px; font-size: var(--t-base); border: 0; box-shadow: none;
+  background: var(--c-lyst); color: var(--c-papir);
+}
+.hifi .screen .filters[aria-label="Дія"] .first:hover { background: var(--c-lyst-press); }
+/* Розкладка смуги — своя, не успадкована від сітки чіпів: у базовій
+   другорядні дії стискались у кружечки, щойно головна бралa всю ширину. */
+.hifi .screen .filters[aria-label="Дія"] {
+  display: flex; flex-wrap: wrap; align-items: center; grid-template-columns: none;
+}
+.hifi .screen .filters[aria-label="Дія"] .first { flex: 1 1 240px; width: auto; }
+.hifi .screen .filters[aria-label="Дія"] .secondary {
+  display: flex; flex-wrap: wrap; gap: var(--sp-2); grid-template-columns: none;
+}
+.hifi .screen .filters[aria-label="Дія"] .secondary > * {
+  background: transparent; color: var(--c-lyst); border: 0;
+  box-shadow: inset 0 0 0 2px var(--c-lyst);
+  border-radius: var(--r-pill); min-height: 44px; font-weight: var(--w-semi);
+  width: auto; white-space: nowrap; padding: 12px var(--sp-5);
+}
+.hifi .screen .filters[aria-label="Дія"] .secondary > *:hover { background: var(--c-verba); }
+
+/* ── 6 · типографіка ───────────────────────────────────────────────── */
 .hifi .screen h1, .hifi .screen h2, .hifi .screen h3 {
   font-family: var(--font-display); letter-spacing: var(--ls-head);
-  line-height: var(--lh-head); color: var(--c-chornylo);
+  line-height: var(--lh-head); color: var(--c-chornylo); font-weight: var(--w-semi);
 }
-.hifi h1.count { font-size: var(--t-xl); padding-bottom: var(--sp-2); }
-.hifi .count { color: var(--c-polyn); font-size: var(--t-sm); }
-.hifi .count strong { color: var(--c-chornylo); }
-.hifi .bottom a { color: var(--c-richka); }
+.hifi .screen h1 { font-size: var(--t-xl); margin: 0; }
+.hifi .screen h2 { font-size: var(--t-md); margin: 0; display: flex; align-items: center; gap: var(--sp-2); }
+.hifi .screen h3 { font-size: var(--t-lg); margin: 0; }
+.hifi .screen h2 .i { color: var(--c-lyst); flex: none; }
+.hifi .screen h2 .i[data-ic="alert"] { color: var(--c-kalyna); }
+.hifi .screen h2 .i[data-ic="clock"] { color: var(--c-richka); }
+.hifi .screen h3 a { color: var(--c-chornylo); text-decoration: none; }
+.hifi .screen h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.hifi .screen .lead { font-size: var(--t-md); color: var(--c-polyn); margin: 0; max-width: 62ch; }
+.hifi .screen time { color: inherit; }
+.hifi .screen p a, .hifi .screen dd a, .hifi .screen li > a:not(.btn) {
+  color: var(--c-richka); text-underline-offset: 2px; text-decoration-thickness: 1px;
+}
+.hifi .screen p a:hover, .hifi .screen dd a:hover { color: var(--c-lyst); }
+.hifi .screen data { font-variant-numeric: tabular-nums; font-weight: var(--w-semi); }
+.hifi .screen strong { font-weight: var(--w-semi); }
+.hifi .screen p { margin: 0; }
 
-/* ── картка оселі ── */
-.hifi .card {
-  background: var(--c-papir);
-  border: var(--b-kant); border-radius: var(--r-lg);
-  padding: var(--sp-3) var(--sp-3) var(--sp-4);
+/* ── 7 · блоки на екрані ───────────────────────────────────────────────
+   Три роди блоків, і вони не однакові:
+   · section.card   — панель: піднята над полотном, з кантом і полем;
+   · section.count  — розділ: без поверхні, тримається заголовком;
+   · section.search — вступ або форма: своя поверхня на всю ширину. */
+.hifi .screen main {
+  display: flex; flex-direction: column; gap: var(--sp-6);
+  padding: var(--sp-5) var(--pad-x) var(--sp-8);
+}
+/* два розділи поспіль без власної поверхні злипаються — розводимо межею */
+.hifi .screen main > section.count + section.count,
+.hifi .screen main > section.count + section:not([class]),
+.hifi .screen main > section:not([class]) + section.count {
+  border-top: var(--b-hair); padding-top: var(--sp-6);
+}
+.hifi .screen main > * { margin: 0; padding: 0; }
+.hifi .screen section:not(.filters) { display: flex; flex-direction: column; gap: var(--sp-3); }
+
+.hifi .screen .card {
+  background: var(--c-papir); border: var(--b-hair); border-radius: var(--r-lg);
+  padding: var(--sp-5); gap: var(--sp-3);
+}
+.hifi .screen main > section.card { padding: var(--sp-5); }
+
+.hifi .screen .count { padding: 0; font-size: var(--t-base); color: var(--c-chornylo); }
+.hifi .screen p.count { font-size: var(--t-sm); color: var(--c-polyn); }
+.hifi .screen p.count strong { color: var(--c-chornylo); font-weight: var(--w-semi); }
+.hifi .screen h1.count { font-size: var(--t-xl); }
+.hifi .screen h2.count { font-size: var(--t-md); }
+/* розділ, що стоїть окремою смугою екрана, а не всередині main */
+.hifi .screen > .count {
+  padding: var(--sp-5) var(--pad-x); background: var(--c-papir); border-top: var(--b-hair);
+}
+.hifi .screen .search { padding: 0; }
+.hifi .screen > .search {
+  padding: var(--sp-6) var(--pad-x); background: var(--c-papir); border-bottom: var(--b-hair);
+}
+/* смуга дії, що стоїть не окремою смугою, а в кінці main */
+.hifi .screen main > .filters[aria-label="Дія"] {
+  margin-inline: calc(-1 * var(--pad-x)); margin-top: var(--sp-3);
+}
+
+/* Перший екран: знімок під питанням, по яке людина прийшла.
+   Серпанок із токенів тримає контраст тексту, фото лишається тлом. */
+.hifi .screen section.search[aria-labelledby="ask-h"] {
+  background:
+    linear-gradient(100deg, rgba(248, 250, 247, 0.96) 0%, rgba(248, 250, 247, 0.88) 38%, rgba(248, 250, 247, 0.52) 100%),
+    var(--photo-hero) center / cover no-repeat;
+  margin: calc(-1 * var(--sp-5)) calc(-1 * var(--pad-x)) 0;
+  padding: var(--sp-12) var(--pad-x) var(--sp-10);
+  border-bottom: var(--b-hair); gap: var(--sp-4);
+}
+.hifi .screen section.search[aria-labelledby="ask-h"] h1 { font-size: var(--t-2xl); max-width: 18ch; }
+
+/* обіцянки — два рядки зі щитом, без саморобних маркерів */
+.hifi .screen .promise { gap: var(--sp-2); margin: 0; max-width: 62ch; }
+.hifi .screen .promise li {
+  padding-left: 0; font-size: var(--t-sm); color: var(--c-chornylo); display: block;
+}
+.hifi .screen .promise li > .i:first-child {
+  color: var(--c-lyst); float: left; margin: 3px var(--sp-2) 0 0;
+}
+/* там, де wire-icons.js щита не поставив, маркер малює сам стиль:
+   та сама іконка, той самий розмір — рядки не роз'їжджаються */
+.hifi .screen .promise li::before { content: none; }
+.hifi .screen .promise li:not(:has(.i))::before {
+  content: ""; position: static; float: left; margin: 3px var(--sp-2) 0 0;
+  width: var(--i-sm); height: var(--i-sm); border: 0;
+  background: var(--c-lyst);
+  -webkit-mask: url("../concept/icons/check-circle.svg") center / contain no-repeat;
+  mask: url("../concept/icons/check-circle.svg") center / contain no-repeat;
+}
+
+.hifi .screen .promise strong { color: var(--c-chornylo); }
+
+/* переліки виходів — м'якими пігулками, а не рядком синіх посилань */
+.hifi .screen ul.bottom, .hifi .screen .bottom ul {
+  display: flex; flex-wrap: wrap; gap: var(--sp-2);
+  list-style: none; margin: 0; padding: 0;
+}
+.hifi .screen .bottom { padding: 0; }
+.hifi .screen ul.bottom a, .hifi .screen .bottom ul a {
+  display: inline-flex; align-items: center; min-height: 36px;
+  padding: var(--sp-2) var(--sp-3); border-radius: var(--r-pill);
+  background: var(--c-verba); color: var(--c-lyst);
+  text-decoration: none; font-size: var(--t-sm); font-weight: var(--w-medium);
+}
+.hifi .screen ul.bottom a:hover, .hifi .screen .bottom ul a:hover { background: var(--c-trava); }
+
+/* ── 8 · картки в списках ──────────────────────────────────────────────
+   Анатомія картки оселі: знімок першим, доказ смугою по його низу,
+   назва й рядок настрою під ним, факти, дії притиснуті до низу. */
+.hifi .screen .list { padding: 0; gap: var(--sp-4); align-items: stretch; }
+.hifi .screen .list > .card { height: 100%; padding: var(--sp-3) var(--sp-3) var(--sp-4); }
+
+.hifi .list .card article:has(> .photo) {
+  display: grid; height: 100%; grid-template-columns: 1fr;
+  grid-template-areas: "shot" "name" "line" "facts" "foot";
+  grid-template-rows: auto auto auto 1fr auto;
   gap: var(--sp-3);
 }
-.hifi .card h3 { font-size: var(--t-lg); }
-.hifi .card h3 a { color: var(--c-chornylo); text-decoration: none; }
-.hifi .card h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.hifi .card .guarantee { color: var(--c-polyn); font-size: var(--t-sm); }
+.hifi .list .card article:has(> .photo) > .photo     { grid-area: shot; }
+.hifi .list .card article:has(> .photo) > h3         { grid-area: name; }
+.hifi .list .card article:has(> .photo) > .guarantee { grid-area: line; }
+.hifi .list .card article:has(> .photo) > .facts     { grid-area: facts; align-self: start; }
+.hifi .list .card article:has(> .photo) > footer     { grid-area: foot; align-self: end; }
+/* картка без кадру — той самий ритм, просто згори вниз */
+.hifi .list .card article:not(:has(> .photo)) {
+  display: flex; flex-direction: column; gap: var(--sp-3); height: 100%;
+}
+/* до низу притискаємо дії, а не таблицю фактів: у картці відгуку після
+   фактів іде ще текст, і авто-відступ відривав його від них */
+.hifi .list .card article:not(:has(> .photo)) > footer { margin-top: auto; }
 
-/* фото за темою: підпис лишається в розмітці для читачів екрана */
-.hifi .card .photo {
-  border: 0; border-radius: var(--r-md);
-  min-height: 0; aspect-ratio: 3 / 2;
+/* доказ лежить на кадрі смугою по нижньому краю, під росою:
+   текст довгий, пігулка його різала */
+.hifi .list .card article > .checked {
+  grid-area: shot; align-self: end; justify-self: stretch; z-index: 1; margin: 0;
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border-radius: 0 0 var(--r-md) var(--r-md); box-shadow: none;
+  padding: var(--sp-2) var(--sp-3); max-width: none; line-height: 1.35;
+}
+.hifi .screen .card h3 { font-size: var(--t-lg); }
+.hifi .screen .card footer { gap: var(--sp-2); justify-content: flex-start; margin: 0; }
+
+/* ── 9 · знімки ────────────────────────────────────────────────────────
+   Кадр підставляє wire-hifi.js за підписом, що вже стоїть у розмітці.
+   Підпис лишається в DOM для читачів екрана. Де кадру немає — лишається
+   підписаний прямокутник: це чесніше за чужий знімок. */
+.hifi .screen .photo {
+  border: 0; border-radius: var(--r-md); min-height: 0; margin: 0;
+  aspect-ratio: 3 / 2; overflow: hidden;
   background-color: var(--c-verba);
   background-position: center; background-size: cover; background-repeat: no-repeat;
-  overflow: hidden; text-indent: -9999px; white-space: nowrap; padding: 0;
+  display: grid; place-items: center; text-align: center;
+  padding: var(--sp-3); font-size: var(--t-xs); color: var(--c-polyn);
 }
-.hifi .list:not([aria-busy]) > .card:nth-of-type(1) .photo { background-image: var(--photo-card-1); }
-.hifi .list:not([aria-busy]) > .card:nth-of-type(2) .photo { background-image: var(--photo-card-2); }
-.hifi .list:not([aria-busy]) > .card:nth-of-type(3) .photo { background-image: var(--photo-card-3); }
+.hifi .screen .photo.shot { display: block; padding: 0; }
+/* прихований рядок: видно читачам екрана, не видно оком і не займає ширини */
+.hifi .screen .vh {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+/* де кадру немає, прямокутник лишається підписаним — але не на пів екрана */
+.hifi .screen .photo:not(.shot) {
+  aspect-ratio: auto; min-height: 92px; padding: var(--sp-4);
+  box-shadow: inset 0 0 0 1px var(--c-liniya);
+}
+/* у картці місце під знімок тримає сітку списку й не міняє висоту */
+.hifi .list .card .photo:not(.shot) { aspect-ratio: 4 / 3; }
+.hifi .screen .photo.portrait { aspect-ratio: 1 / 1; max-width: 240px; background-position: center 22%; }
+.hifi .list .card .photo { aspect-ratio: 4 / 3; }
+.hifi .list .card .photo.portrait { aspect-ratio: 4 / 3; max-width: none; }
 
-.hifi .facts { font-size: var(--t-sm); gap: var(--sp-1) var(--sp-3); }
-.hifi .facts dt { color: var(--c-polyn); }
-.hifi .facts dd { color: var(--c-chornylo); }
+/* ── 10 · числа, факти, доказ, гарантія ────────────────────────────── */
+.hifi .screen .facts { font-size: var(--t-sm); gap: var(--sp-2) var(--sp-4); margin: 0; }
+.hifi .screen .facts dt { color: var(--c-polyn); }
+.hifi .screen .facts dd { color: var(--c-chornylo); }
+/* ціна — за класом, а не за місцем у списку: у стрічці третім рядком
+   справді стоїть ціна, а в кабінеті третім стоїть «Заїзд» */
+.hifi .screen .facts dd.price { font-size: var(--t-md); font-weight: var(--w-semi); }
+.hifi .screen .facts dd > strong { font-size: var(--t-md); }
 
-/* рядок перевірки — на траві, щоб доказ мав власне поле */
-.hifi .checked {
-  display: flex; align-items: center; gap: var(--sp-2);
-  background: var(--c-trava); color: var(--c-chornylo);
+.hifi .screen .checked {
+  display: block; background: var(--c-trava); color: var(--c-chornylo);
   border-radius: var(--r-sm); padding: var(--sp-2) var(--sp-3);
-  font-size: var(--t-xs); margin: 0;
+  font-size: var(--t-sm); margin: 0; line-height: 1.4;
 }
-.hifi .checked .i { color: var(--c-lyst); flex: none; }
+/* іконка — обтіканням, а не колонкою: інакше <strong> і <data> усередині
+   абзацу стають окремими елементами розкладки й рядок розсипається */
+.hifi .screen .checked > .i:first-child {
+  color: var(--c-lyst); float: left; margin: 2px var(--sp-2) 0 0;
+}
 
-/* дії: одна залита на картку, друга контурна */
-.hifi .card footer { gap: var(--sp-2); }
-.hifi .card footer a,
-.hifi .screen a.btn {
-  display: inline-flex; align-items: center; gap: var(--sp-2);
-  border-radius: var(--r-pill); padding: 12px var(--sp-5);
-  font: var(--w-semi) var(--t-sm) / 1 var(--font-text); text-decoration: none;
-  border: 0; min-height: 44px;
+/* .guarantee в розмітці — будь-який другорядний абзац. Розводимо по ролі:
+   звичайний текст екрана · рядок настрою в картці · сама гарантія. */
+.hifi .screen .guarantee {
+  font-size: var(--t-base); color: var(--c-chornylo);
+  line-height: var(--lh-text); max-width: 62ch; margin: 0;
 }
-.hifi .card footer a:not(.btn) {
+.hifi .list .card .guarantee { font-size: var(--t-sm); color: var(--c-polyn); }
+/* щит ставить wire-icons.js лише там, де рядок справді про гарантію */
+.hifi .screen .guarantee:has(.i) {
+  display: block; background: var(--c-trava); border-radius: var(--r-sm);
+  padding: var(--sp-3) var(--sp-4); font-size: var(--t-sm);
+  color: var(--c-chornylo); max-width: none;
+}
+.hifi .screen .guarantee:has(.i) > .i:first-child {
+  color: var(--c-lyst); float: left; margin: 2px var(--sp-2) 0 0;
+}
+
+/* ── 11 · дії ──────────────────────────────────────────────────────────
+   Одна залита кнопка на екран. Друга й далі — контуром. */
+.hifi .screen a.btn,
+.hifi .screen button,
+.hifi .screen .card footer a {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  border-radius: var(--r-pill); padding: 12px var(--sp-5);
+  font: var(--w-semi) var(--t-sm) / 1 var(--font-text);
+  text-decoration: none; border: 0; min-height: 44px; width: auto; cursor: pointer;
+}
+.hifi .screen a.btn { background: var(--c-lyst); color: var(--c-papir); }
+.hifi .screen a.btn:hover { background: var(--c-lyst-press); }
+.hifi .screen button {
+  background: transparent; color: var(--c-lyst);
+  box-shadow: inset 0 0 0 2px var(--c-lyst);
+}
+.hifi .screen button:hover { background: var(--c-verba); }
+.hifi .screen .card footer a:not(.btn) {
   color: var(--c-lyst); background: transparent;
   box-shadow: inset 0 0 0 2px var(--c-lyst);
 }
-.hifi .card footer a:not(.btn):hover { background: var(--c-verba); }
-.hifi .screen a.btn { background: var(--c-lyst); color: var(--c-papir); }
-.hifi .screen a.btn:hover { background: var(--c-lyst-press); }
-
-/* гарантія окремою смугою, а не рядком дрібним */
-.hifi main > .guarantee {
-  display: flex; align-items: flex-start; gap: var(--sp-2);
-  background: var(--c-trava); color: var(--c-chornylo);
-  border-radius: var(--r-sm); font-size: var(--t-sm);
-  padding: var(--sp-3) var(--sp-4) !important; margin: 0 var(--sp-4) var(--sp-4);
+.hifi .screen .card footer a:not(.btn):hover { background: var(--c-verba); }
+.hifi .screen .card footer .btn ~ .btn,
+.hifi .screen .card footer .btn ~ button {
+  background: transparent; color: var(--c-lyst);
+  box-shadow: inset 0 0 0 2px var(--c-lyst);
 }
-.hifi main > .guarantee .i { color: var(--c-lyst); flex: none; margin-top: 2px; }
-
-/* ── порожній і помилка ── */
-.hifi .card > h2 { font-size: var(--t-lg); display: flex; align-items: center; gap: var(--sp-2); }
-.hifi .card > h2 .i { color: var(--c-lyst); }
-.hifi .card > h2 .i[data-ic="alert"] { color: var(--c-kalyna); }
-.hifi .card > h2 .i[data-ic="clock"] { color: var(--c-richka); }
-
-/* ── завантаження: кістяк на вербі, одна анімація на весь екран ── */
-.hifi .skeleton {
-  background: var(--c-verba); border: 0; border-radius: var(--r-xs); height: 14px;
+.hifi .screen .card footer .btn ~ .btn:hover { background: var(--c-verba); }
+.hifi .screen .card footer a, .hifi .screen .card footer a.btn { padding: 12px var(--sp-4); }
+/* способи оплати — рівноправні, жоден не головний */
+.hifi .screen .pay { padding: 0; gap: var(--sp-2); }
+.hifi .screen .pay .btn {
+  background: var(--c-papir); color: var(--c-chornylo); font-weight: var(--w-medium);
+  box-shadow: inset 0 0 0 1px var(--c-liniya);
 }
-.hifi [aria-busy="true"] .photo { background-image: none; background-color: var(--c-verba); }
-.hifi [aria-busy="true"] .skeleton,
+.hifi .screen .pay .btn:hover { background: var(--c-verba); box-shadow: inset 0 0 0 1px var(--c-lyst); }
+
+/* ── 12 · форми ────────────────────────────────────────────────────── */
+.hifi .screen label {
+  font-size: var(--t-xs); color: var(--c-polyn); font-weight: var(--w-semi);
+  letter-spacing: 0.02em; display: block; margin-bottom: var(--sp-1);
+}
+.hifi .screen input,
+.hifi .screen select {
+  background: var(--c-papir); color: var(--c-chornylo);
+  border: var(--b-hair); border-radius: var(--r-sm);
+  padding: 12px var(--sp-4); min-height: 48px; width: 100%;
+  font: var(--w-regular) var(--t-base) / 1.4 var(--font-text);
+}
+.hifi .screen input:hover, .hifi .screen select:hover { border-color: var(--c-lyst); }
+.hifi .screen input::placeholder { color: var(--c-polyn); }
+.hifi .screen .row { gap: var(--sp-3); align-items: end; }
+.hifi .screen form button { background: var(--c-lyst); color: var(--c-papir); box-shadow: none; }
+.hifi .screen form button:hover { background: var(--c-lyst-press); }
+.hifi .screen form > button, .hifi .screen .row > button { align-self: end; min-height: 48px; }
+
+/* ── 13 · чат ──────────────────────────────────────────────────────────
+   У розмітці свої й господинині репліки однакові — різниця лише в імені.
+   Ознаку ставить wire-hifi.js, стилі розводять бульбашки по краях. */
+.hifi [aria-labelledby="ch-hist"] .list,
+.hifi [aria-labelledby="cl-hist"] .list { grid-template-columns: 1fr; gap: var(--sp-3); }
+.hifi [aria-labelledby="ch-hist"] .card,
+.hifi [aria-labelledby="cl-hist"] .card {
+  max-width: 84%; justify-self: start; height: auto;
+  padding: var(--sp-3) var(--sp-4); gap: var(--sp-1);
+  border-radius: var(--r-md) var(--r-md) var(--r-md) var(--r-xs);
+}
+.hifi [aria-labelledby="ch-hist"] .card .guarantee,
+.hifi [aria-labelledby="cl-hist"] .card .guarantee {
+  font-size: var(--t-xs); color: var(--c-polyn); max-width: none;
+}
+.hifi .screen .card[data-side="me"] {
+  justify-self: end; background: var(--c-trava); border-color: transparent;
+  border-radius: var(--r-md) var(--r-md) var(--r-xs) var(--r-md);
+}
+
+/* ── 14 · стани ────────────────────────────────────────────────────────
+   Помилка має власну поверхню: іконку в заголовок ставить wire-icons.js,
+   тому правило ловить саме ті панелі, де вона справді з'явилась. */
+.hifi .screen .card:has(> h2 > .i[data-ic="alert"]) {
+  background: var(--c-kalyna-tlo); border-color: var(--c-kalyna);
+}
+.hifi .screen .card:has(> h2 > .i[data-ic="alert"]) > h2 { color: var(--c-kalyna); }
+/* очікування: кістяк на вербі, одна анімація на весь екран */
+.hifi .screen .skeleton { background: var(--c-verba); border: 0; border-radius: var(--r-xs); height: 14px; }
+.hifi .screen .photo.wait { background-color: var(--c-verba); }
+.hifi .screen .skeleton,
+.hifi .screen .photo.wait,
 .hifi [aria-busy="true"] .photo {
   background-image: var(--shimmer);
   background-size: 220% 100%; background-repeat: no-repeat;
   animation: hifi-shimmer 1.9s ease-in-out infinite;
 }
 @keyframes hifi-shimmer { from { background-position: 180% 0; } to { background-position: -60% 0; } }
+/* в Оплаті очікування спокійне: гроші — не те місце, де щось мерехтить */
+.hifi .screen .card[aria-labelledby="pl-h"] .skeleton { animation: none; background-image: none; }
 @media (prefers-reduced-motion: reduce) {
-  .hifi [aria-busy="true"] .skeleton,
+  .hifi .screen .skeleton,
+  .hifi .screen .photo.wait,
   .hifi [aria-busy="true"] .photo { animation: none; background-image: none; }
 }
+/* заглушка тримає форму справжньої картки — список не стрибає */
+.hifi .list[aria-busy="true"] > .card {
+  display: flex; flex-direction: column; gap: var(--sp-3);
+  min-height: var(--card-h);
+}
+.hifi .list[aria-busy="true"] .photo { aspect-ratio: 4 / 3; background-color: var(--c-verba); }
+.hifi .list[aria-busy="true"] .skeleton:first-of-type { height: 22px; }
 
-/* ── нижнє меню ── */
-.hifi .tabbar-bottom { background: var(--c-papir); border-top: var(--b-hair); }
-.hifi .tabbar-bottom a { color: var(--c-polyn); font-size: var(--t-xs); }
-.hifi .tabbar-bottom .i { width: var(--i-lg); height: var(--i-lg); }
-.hifi .tabbar-bottom a[aria-current="page"] { color: var(--c-lyst); background: var(--c-trava); font-weight: var(--w-semi); }
-.hifi .tabbar-bottom .badge {
-  background: var(--c-lyst); border-color: var(--c-lyst); color: var(--c-papir);
+/* ── 15 · нижнє меню ───────────────────────────────────────────────── */
+.hifi .screen .tabbar-bottom { background: var(--c-papir); border-top: var(--b-hair); }
+.hifi .screen .tabbar-bottom a { color: var(--c-polyn); font-size: var(--t-xs); text-decoration: none; }
+.hifi .screen .tabbar-bottom .i { width: var(--i-lg); height: var(--i-lg); }
+.hifi .screen .tabbar-bottom a[aria-current="page"] {
+  color: var(--c-lyst); background: var(--c-trava); font-weight: var(--w-semi);
+}
+.hifi .screen .tabbar-bottom .badge {
+  background: var(--c-papir); color: var(--c-lyst); border: 1px solid var(--c-lyst);
 }
 
-/* Місцевості: той самий рядок посилань, що й у підвалі продукту.
-   У розмітці клас стоїть на самому <ul>, тому базове правило .bottom ul його не ловило. */
-.hifi ul.bottom {
-  display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4);
-  list-style: none; margin: 0; padding: 0;
-}
-.hifi .count > h2 { font-size: var(--t-base); margin: 0 0 var(--sp-2); }
-.hifi .card ul.bottom { padding-top: var(--sp-1); }
-
-/* Дії групуються ліворуч, а залита лишається одна: друга й далі — контурні.
-   Правило напрямку: одна залита кнопка на екран. */
-.hifi .card footer { justify-content: flex-start; }
-.hifi .card footer .btn ~ .btn {
-  background: transparent; color: var(--c-lyst);
-  box-shadow: inset 0 0 0 2px var(--c-lyst);
-}
-.hifi .card footer .btn ~ .btn:hover { background: var(--c-verba); }
-
-/* ── Поля форми — той самий набір значень, що й усюди ── */
-.hifi .screen label { font-size: var(--t-xs); color: var(--c-polyn); font-weight: var(--w-semi); letter-spacing: 0.04em; }
-.hifi .screen input,
-.hifi .screen select {
-  background: var(--c-papir); color: var(--c-chornylo);
-  border: var(--b-hair); border-radius: var(--r-sm);
-  padding: 12px var(--sp-4); min-height: 44px;
-  font: var(--w-regular) var(--t-base) / 1.4 var(--font-text);
-}
-.hifi .screen input::placeholder { color: var(--c-polyn); }
-.hifi .screen .search { padding: var(--sp-4); }
-.hifi .screen .search .row { gap: var(--sp-3); }
-
-/* ── Кабінет гостя: фото за темою там, де в стрічці стоїть знімок оселі.
-   Розмітка профілю не має окремого елемента під фото, тому кадр додає
-   псевдоелемент заголовка — структура й текст лишаються недоторканими. ── */
+/* ── 16 · кабінет: кадр там, де розмітка не має місця під знімок ───────
+   У профілі немає окремого елемента під фото, тому кадр додає псевдоелемент
+   заголовка — структура й текст лишаються недоторканими. */
 .hifi .screen section.card > h3::before,
 .hifi .screen section.card[aria-labelledby="a-who"] > h2::before,
 .hifi .screen section.card[aria-labelledby="ae-who"] > h2::before {
@@ -619,160 +914,38 @@ h1, h2, h3 { letter-spacing: -0.01em; }
   background-position: center; background-size: cover; background-repeat: no-repeat;
   margin-bottom: var(--sp-3);
 }
-/* оселя в поїздці — кадр оселі, 3:2, як у картці стрічки */
-.hifi .screen section.card > h3::before { aspect-ratio: 3 / 2; }
+.hifi .screen section.card > h3::before { aspect-ratio: 3 / 2; max-height: 260px; }
 .hifi .screen section.card[aria-labelledby="a-now"] > h3::before  { background-image: var(--photo-card-1); }
 .hifi .screen section.card[aria-labelledby="a-past"] > h3::before { background-image: var(--photo-card-2); }
-/* людина — портрет, круглий і невеликий: це гість, а не оселя */
 .hifi .screen section.card[aria-labelledby="a-who"] > h2::before,
 .hifi .screen section.card[aria-labelledby="ae-who"] > h2::before {
   width: 64px; height: 64px; border-radius: var(--r-pill);
+  /* це гість, а не господиня: знімок Марії сюди не ставиться */
   background-image: var(--photo-person);
 }
 
-/* ── Кнопка-елемент <button> поза смугою фільтрів: та сама контурна дія,
-   що й «Подивитись оселю» в стрічці. Однакові елементи — однакові значення. ── */
-.hifi .screen button {
-  width: auto; min-height: 44px;
-  background: transparent; color: var(--c-lyst);
-  border: 0; box-shadow: inset 0 0 0 2px var(--c-lyst);
-  border-radius: var(--r-pill); padding: 12px var(--sp-5);
-  font: var(--w-semi) var(--t-sm) / 1 var(--font-text);
-  display: inline-flex; align-items: center; gap: var(--sp-2);
+/* ── 17 · пристрої ─────────────────────────────────────────────────────
+   Поле екрана росте разом із рамкою, і форма пошуку перестає бути
+   колонкою з одного поля: на планшеті два, на десктопі чотири. */
+.hifi .phone.w-tablet .screen  { --pad-x: var(--sp-6); }
+.hifi .phone.w-desktop .screen { --pad-x: var(--sp-10); }
+.hifi .phone.w-tablet .search .row  { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hifi .phone.w-desktop .search .row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.hifi .phone.w-tablet .list  { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hifi .phone.w-desktop .list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* чат і в дві колонки не стає: репліки йдуть одна під одною */
+.hifi .phone.w-tablet [aria-labelledby="ch-hist"] .list,
+.hifi .phone.w-desktop [aria-labelledby="ch-hist"] .list,
+.hifi .phone.w-tablet [aria-labelledby="cl-hist"] .list,
+.hifi .phone.w-desktop [aria-labelledby="cl-hist"] .list { grid-template-columns: 1fr; }
+/* Ширину рядка тримає сам абзац (max-width у ch), а не колонка main:
+   обрізана колонка лишала рваний правий край і шов під фото героя. */
+
+@media (max-width: 760px) {
+  /* вікно вужче за будь-яку рамку: розкладка мусить бути телефонною */
+  .hifi .phone.w-tablet .screen, .hifi .phone.w-desktop .screen { --pad-x: var(--sp-4); }
+  .hifi .phone.w-tablet .search .row,
+  .hifi .phone.w-desktop .search .row { grid-template-columns: 1fr; }
+  .hifi .phone.w-tablet .list,
+  .hifi .phone.w-desktop .list { grid-template-columns: 1fr; }
 }
-.hifi .screen button:hover { background: var(--c-verba); }
-
-/* смуга фільтрів лишається пігулками з тонкою межею, активна — залита */
-.hifi .filters button {
-  box-shadow: none; border: var(--b-hair); background: var(--c-papir);
-  color: var(--c-chornylo); font-weight: var(--w-medium); padding: 10px var(--sp-4); min-height: 40px;
-}
-.hifi .filters button:hover { background: var(--c-verba); }
-.hifi .filters .first {
-  background: var(--c-lyst); border-color: var(--c-lyst); color: var(--c-papir);
-  font-weight: var(--w-semi); box-shadow: none;
-}
-
-/* Кадр оселі в профілі не росте на всю ширину картки: той самий зріз, що в стрічці */
-.hifi .screen section.card > h3::before { max-height: 260px; }
-
-/* ═══ Правки після /impeccable critique, Assessment A ═══════════════
-   Усе — стилями: розмітка й текст лишаються недоторканими.
-   ══════════════════════════════════════════════════════════════════ */
-
-/* A-П4 · перший екран мусить містити продукт.
-   Порядок на екрані: шапка, фільтри, список, Місцевості, меню.
-   Заразом зникає H2 «Місцевості» перед H1 «Оселі». */
-.hifi .screen { display: flex; flex-direction: column; }
-.hifi .screen > .top      { order: 1; position: sticky; top: 0; z-index: 3; }
-.hifi .screen > .filters  { order: 2; top: auto; }
-.hifi .screen > main      { order: 3; }
-.hifi .screen > section[aria-labelledby="places-h"] { order: 4; border-top: var(--b-hair); }
-.hifi .screen > .tabbar-bottom { order: 5; }
-
-/* A-П2 · гарантія стоїть над списком, на всю ширину, а не дрібним у підвалі */
-.hifi .screen main { display: flex; flex-direction: column; }
-.hifi main > h1.count { order: 1; }
-.hifi main > p.count  { order: 2; }
-.hifi main > .guarantee { order: 3; margin: 0 var(--sp-4) var(--sp-4); font-size: var(--t-base); }
-.hifi main > .list, .hifi main > section.card { order: 4; }
-
-/* A-П1 · анатомія картки: фото першим, доказ на фото, числа великим */
-.hifi .list { align-items: stretch; }
-.hifi .card { height: 100%; }
-.hifi .list .card article {
-  display: grid; height: 100%;
-  grid-template-columns: 1fr;
-  grid-template-areas: "shot" "name" "line" "facts" "foot";
-  grid-template-rows: auto auto auto 1fr auto;
-  gap: var(--sp-3);
-}
-.hifi .list .card .photo    { grid-area: shot; aspect-ratio: 4 / 3; }
-.hifi .list .card h3        { grid-area: name; }
-.hifi .list .card .guarantee{ grid-area: line; }
-.hifi .list .card .facts    { grid-area: facts; align-self: start; }
-.hifi .list .card footer    { grid-area: foot; align-self: end; }
-/* позначка перевірки лягає на фото, у лівий верхній кут — прийом атрибута 2 */
-.hifi .list .card .checked {
-  grid-area: shot; align-self: start; justify-self: start; z-index: 1;
-  margin: var(--sp-3); background: var(--c-papir); box-shadow: var(--sh-pill);
-  border-radius: var(--r-pill); padding: var(--sp-2) var(--sp-3);
-  max-width: calc(100% - var(--sp-6));
-}
-/* ціна — третій рядок у списку фактів — більша за підписи */
-.hifi .card .facts dd:nth-of-type(3) {
-  font-size: var(--t-md); font-weight: var(--w-semi); color: var(--c-chornylo);
-}
-/* дві дії вміщаються в один ряд */
-.hifi .card footer a, .hifi .card footer a.btn { padding: 12px var(--sp-4); }
-
-/* A-П3 · акцент витрачається рідше: активний фільтр — контуром, не заливкою */
-.hifi .filters .first {
-  background: var(--c-papir); color: var(--c-lyst);
-  border: 2px solid var(--c-lyst); font-weight: var(--w-semi);
-}
-.hifi .tabbar-bottom .badge {
-  background: var(--c-papir); color: var(--c-lyst); border: 1px solid var(--c-lyst);
-}
-
-/* A-П5 · повідомлення — не оселя: канта «лист» на них немає.
-   Помилка має власну поверхню й читається без іконки. */
-.hifi main > section.card { border: var(--b-hair); background: var(--c-papir); }
-.hifi main > section.card[aria-labelledby="err-h"] {
-  background: var(--c-kalyna-tlo); border: 1px solid var(--c-kalyna);
-}
-.hifi main > section.card[aria-labelledby="err-h"] > h2 { color: var(--c-kalyna); }
-
-/* A-дрібне · заглушка повторює форму картки, інакше список стрибне */
-.hifi [aria-busy="true"] .card { display: grid; gap: var(--sp-3); align-content: start; }
-.hifi [aria-busy="true"] .photo { aspect-ratio: 4 / 3; }
-.hifi [aria-busy="true"] .skeleton:first-of-type { height: 22px; }
-
-/* заглушка тримає висоту справжньої картки — список не стрибає */
-.hifi [aria-busy="true"] .card { min-height: var(--card-h); }
-
-/* «Мапа» — перемикач вигляду, а не фільтр: інший одяг, щоб не плутали */
-.hifi .filters button:last-child {
-  border: 0; background: transparent; color: var(--c-lyst);
-  box-shadow: inset 0 0 0 2px var(--c-lyst); font-weight: var(--w-semi);
-}
-
-/* Поправка до правок: шапка не липне — інакше вона накриває смугу фільтрів,
-   а приклеєна смуга фільтрів — рішення кроку 3 і не обговорюється. */
-.hifi .screen > .top { position: static; }
-.hifi .screen > .filters { position: sticky; top: 0; }
-
-/* Доказ лежить на фото, але не затуляє його: смугою по нижньому краю,
-   під росою. Текст довгий — пігулка його різала. */
-.hifi .list .card .checked {
-  align-self: end; justify-self: stretch; margin: 0;
-  background: var(--glass-strong); backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur); box-shadow: none;
-  border-radius: 0 0 var(--r-md) var(--r-md);
-  padding: var(--sp-2) var(--sp-3); max-width: none;
-  align-items: flex-start; line-height: 1.35;
-}
-
-/* Колонка екрана не має стискати свої смуги: фільтри вищі за один ряд,
-   і flex за замовчуванням їх підрізав. */
-.hifi .screen > * { flex: 0 0 auto; }
-
-/* Панелі повідомлень — не картки оселі: без сітки з областями,
-   інакше підвал лягає поверх тексту. */
-.hifi main > section.card { display: grid; grid-template-areas: none; gap: var(--sp-3); }
-.hifi main > section.card > * { grid-area: auto; }
-.hifi main > section.card > footer { align-self: start; justify-self: start; }
-
-/* Заглушка не має областей сітки справжньої картки: вона без <article>,
-   тому іменовані області клали фото збоку від рядків. */
-.hifi [aria-busy="true"] .card { grid-template-columns: 1fr; grid-template-areas: none; }
-.hifi [aria-busy="true"] .card > * { grid-area: auto; }
-.hifi [aria-busy="true"] .card > .photo { order: -1; }
-.hifi [aria-busy="true"] .card > .photo { align-self: start; width: 100%; aspect-ratio: 4 / 3; }
-
-/* Специфічність: правило картки оселі (.hifi .list .card .photo) перебивало
-   скидання для заглушки, тому область лишалась іменованою і фото падало в нуль. */
-.hifi .list[aria-busy="true"] .card > .photo {
-  grid-area: auto; align-self: start; width: 100%; aspect-ratio: 4 / 3; order: -1;
-}
-.hifi .list[aria-busy="true"] .card > .skeleton { grid-area: auto; }

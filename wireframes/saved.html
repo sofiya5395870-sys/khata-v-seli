@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Вайрфрейм · Збережені · основний стан</title>
 <link rel="stylesheet" href="../assets/sidebar.css">
+<link rel="stylesheet" href="../concept/tokens.css">
 <link rel="stylesheet" href="wire.css">
 </head>
-<body data-page="04" data-base="../">
+<body class="hifi" data-page="04" data-base="../">
 <div class="wrap">
 
 <!-- Службова навігація макета: дерево рендерить wire-nav.js, один файл на всі сторінки. -->
@@ -94,7 +95,7 @@
                   <dl class="facts">
                     <dt>Де</dt><dd>Витачів, Київська область</dd>
                     <dt>Дорога</dt><dd>1 год 10 хв від Києва</dd>
-                    <dt>Ціна</dt><dd>2 700 ₴ за добу · 48 000 ₴ за місяць</dd>
+                    <dt>Ціна</dt><dd class="price">2 700 ₴ за добу · 48 000 ₴ за місяць</dd>
                     <dt>Збережено</dt><dd><time datetime="2026-10-14">14.10.2026</time></dd>
                   </dl>
                   <p class="checked">Ціна й опис ті самі, що були, коли ви зберігали.</p>
@@ -114,7 +115,7 @@
                   <dl class="facts">
                     <dt>Де</dt><dd>Канів, Черкаська область</dd>
                     <dt>Дорога</dt><dd>1 год 50 хв від Києва</dd>
-                    <dt>Ціна</dt><dd>3 400 ₴ за добу · 61 000 ₴ за місяць</dd>
+                    <dt>Ціна</dt><dd class="price">3 400 ₴ за добу · 61 000 ₴ за місяць</dd>
                     <dt>Збережено</dt><dd><time datetime="2026-10-02">02.10.2026</time></dd>
                   </dl>
                   <p class="checked">Доба подорожчала з 3 200 ₴ на 3 400 ₴ після того, як ви зберегли. Місячна ціна не змінилась.</p>
@@ -170,6 +171,7 @@
 <script src="wire-nav.js"></script>
 <script src="wire-device.js"></script>
 <script src="wire-icons.js"></script>
+<script src="wire-hifi.js"></script>
 <script src="../assets/nav.js" defer></script>
 </body>
 </html>
