@@ -30,18 +30,21 @@
     font: var(--k-w-regular) var(--k-t-base) / var(--k-lh-text) var(--k-font-text);
     -webkit-font-smoothing: antialiased;
   }
-  .lead { max-width: 72ch; margin: 0 auto; padding: var(--k-sp-10) var(--k-sp-5) 0; }
+  /* Один лівий край на всю сторінку. Доти колонка мінялась від розділу
+     до розділу — 72ch у тексті, 1120 під широкою демонстрацією, — і обидві
+     стояли по центру, тож заголовки сідали на три різні краї. Ширину тепер
+     тримає сторінка, а міру читання — самі абзаци. */
+  .lead { max-width: 1120px; margin: 0 auto; padding: var(--k-sp-10) var(--k-sp-5) 0; }
   .lead h1 {
     margin: 0 0 var(--k-sp-4);
     font-family: var(--k-font-display); font-weight: var(--k-w-bold);
     font-size: var(--k-t-xl); line-height: var(--k-lh-head);
     letter-spacing: var(--k-ls-head);
   }
-  .lead p { margin: 0 0 var(--k-sp-3); }
+  .lead p { margin: 0 0 var(--k-sp-3); max-width: 72ch; }
   .lead a { color: var(--k-richka); text-underline-offset: 3px; }
 
-  .bit { max-width: 72ch; margin: var(--k-sp-10) auto 0; padding: 0 var(--k-sp-5); }
-  .bit--wide { max-width: 1120px; }
+  .bit { max-width: 1120px; margin: var(--k-sp-10) auto 0; padding: 0 var(--k-sp-5); }
   .bit h2 {
     margin: 0 0 var(--k-sp-2);
     font-family: var(--k-font-display); font-weight: var(--k-w-semi);
@@ -54,7 +57,7 @@
     font-size: var(--k-t-xs); letter-spacing: var(--k-ls-label);
     text-transform: uppercase; color: var(--k-polyn);
   }
-  .bit > p { margin: 0 0 var(--k-sp-4); color: var(--k-polyn); font-size: var(--k-t-sm); }
+  .bit > p { margin: 0 0 var(--k-sp-4); max-width: 72ch; color: var(--k-polyn); font-size: var(--k-t-sm); }
   /* Інлайновий код: вирізняється накресленням, а не плашкою. Тінт тут був
      кольоровою коробкою з 2 px повітря всередині — на 12 px у рядку 16/1.6
      більше вертикального відступу не вміщається, тож коробку знято. */
@@ -64,10 +67,13 @@
     overflow-wrap: anywhere;
   }
   /* Коробка, в якій стоїть сам компонент */
+  /* Компонент, що живе в тексті, і коробку має з текст завширшки.
+     .bit--wide каже, що демонстрації потрібна вся ширина сторінки. */
   .demo {
     border: var(--k-b-hair); border-radius: var(--k-r-lg); overflow: hidden;
-    background: var(--k-tuman);
+    background: var(--k-tuman); max-width: 72ch;
   }
+  .bit--wide .demo { max-width: none; }
   .demo + .demo { margin-top: var(--k-sp-4); }
   .demo--pad { padding: var(--k-sp-4); }
   .demo--paper { background: var(--k-papir); }
