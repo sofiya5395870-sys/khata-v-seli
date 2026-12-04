@@ -122,27 +122,21 @@
   --photo-room:    url("https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=900&h=600&fit=crop&q=80"); /* кімната: вітальня, денне світло */
   --photo-person:  url("https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&h=400&fit=crop&q=80"); /* людина: портрет, природне світло */
 
+  /* Додано 03.12.2026, коли напрямок переїхав з двох екранів на всі 42.
+     Усі п'ять — із перевіреного набору references.md, жодного нового.
+     Збіги й розбіжності з підписами в макеті — там же, окремою таблицею. */
+  --photo-card-4:  url("https://images.unsplash.com/photo-1587061949409-02df41d5e562?w=900&h=600&fit=crop&q=80"); /* зруб серед високих сосен */
+  --photo-room-2:  url("https://images.unsplash.com/photo-1531835551805-16d864c8d311?w=900&h=600&fit=crop&q=80"); /* спальня, ранкове світло */
+  --photo-room-3:  url("https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=900&h=600&fit=crop&q=80"); /* вітальня з диваном і рослинами */
+  --photo-lake:    url("https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=900&h=600&fit=crop&q=80"); /* зруб біля води, присмерк */
+  --photo-hero:    url("https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=1600&h=900&fit=crop&q=80"); /* хата на зеленому схилі, небо над нею */
+
   /* ── Іконки Solar, накреслення bold ───────────────────────
-     Лежать у concept/icons/, завантажені один раз. Підставляються маскою,
-     тому колір бере currentColor. Локальні навмисно: на зовнішньому CDN
-     екран помилки втрачав єдиний червоний елемент і ставав схожим на порожній. */
-  --icon-home:     url("./icons/home-smile.svg");
-  --icon-book:     url("./icons/notebook.svg");
-  --icon-heart:    url("./icons/heart.svg");
-  --icon-user:     url("./icons/user-circle.svg");
-  --icon-search:   url("./icons/magnifer.svg");
-  --icon-back:     url("./icons/alt-arrow-left.svg");
-  --icon-arrow:    url("./icons/alt-arrow-right.svg");
-  --icon-calendar: url("./icons/calendar.svg");
-  --icon-map:      url("./icons/map-point.svg");
-  --icon-check:    url("./icons/check-circle.svg");
-  --icon-shield:   url("./icons/shield-check.svg");
-  --icon-alert:    url("./icons/danger-triangle.svg");
-  --icon-clock:    url("./icons/clock-circle.svg");
-  --icon-filter:   url("./icons/tuning-2.svg");
-  --icon-key:      url("./icons/key.svg");
-  --icon-road:     url("./icons/signpost-2.svg");
-  --icon-chat:     url("./icons/chat-round-dots.svg");
+     Файли лежать у concept/icons/, підставляються маскою, колір беруть
+     із currentColor. Самих шляхів тут немає: відносний URL у значенні
+     CSS-змінної браузер рахує від сторінки, а не від цього файлу, тому
+     один спільний шлях не може бути правильним для сторінок із різних
+     тек. Шлях стоїть у єдиного споживача — wireframes/wire.css. */
 
   /* ── Розміри іконок ───────────────────────────────────────── */
   --i-sm: 17px;
