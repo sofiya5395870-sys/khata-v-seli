@@ -264,7 +264,9 @@ def main():
     key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
     keyfile = OUT / ".key"
     if not key and keyfile.exists():
-        key = keyfile.read_text(encoding="utf-8").strip()
+        # Рядки з '#' — підказка всередині файлу, а не ключ.
+        key = next((ln.strip() for ln in keyfile.read_text(encoding="utf-8").splitlines()
+                    if ln.strip() and not ln.lstrip().startswith("#")), "")
     if not key:
         sys.exit("Ключа немає. Два способи:\n"
                  "  1. покласти його одним рядком у %s\n"
