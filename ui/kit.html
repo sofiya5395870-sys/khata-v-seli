@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../assets/sidebar.css">
 <link rel="stylesheet" href="kit.css">
 <script src="../assets/nav.js" defer></script>
+<script src="kit-photos.js" defer></script>
 <style>
   /* Риштування самої цієї сторінки. У продукт воно не йде: тут тільки
      те, чим стенд підписує компоненти й розводить їх один від одного. */
@@ -78,7 +79,7 @@
 
   /* Стрічка галереї — теж стенд: показати, що «ще N знімків» не порожнє слово */
   .strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--k-sp-3); }
-  .strip img {
+  .strip img, .strip .k-shot-missing {
     width: 100%; aspect-ratio: var(--k-ratio-card); object-fit: cover;
     border-radius: var(--k-r-md); background: var(--k-verba);
   }

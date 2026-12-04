@@ -252,11 +252,60 @@ def save_jpeg(raw, mime, dst):
         tmp.unlink(missing_ok=True)
 
 
+def dimensions(path):
+    """Розмір JPEG або PNG без сторонніх бібліотек."""
+    b = path.read_bytes()
+    if b[:8] == b"\x89PNG\r\n\x1a\n":
+        return int.from_bytes(b[16:20], "big"), int.from_bytes(b[20:24], "big")
+    i = 2
+    while i < len(b) - 9:
+        if b[i] != 0xFF:
+            i += 1; continue
+        m = b[i + 1]
+        if m in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7,
+                 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+            return (int.from_bytes(b[i + 7:i + 9], "big"),
+                    int.from_bytes(b[i + 5:i + 7], "big"))
+        if m in (0xD8, 0x01) or 0xD0 <= m <= 0xD7:
+            i += 2; continue
+        i += 2 + int.from_bytes(b[i + 2:i + 4], "big")
+    return None, None
+
+
+def check():
+    """Що з набору вже лежить, а чого бракує. Для ручної збірки."""
+    jobs = ([("room", n, "4:3", 4 / 3) for n, _ in ROOMS]
+            + [("portrait", n, "1:1", 1.0) for n, _ in PORTRAITS])
+    missing = wrong = 0
+    for kind, name, ratio, want in jobs:
+        f = OUT / (name + ".jpg")
+        if not f.exists():
+            print("·  немає   %-28s треба %s" % (name + ".jpg", ratio)); missing += 1
+            continue
+        w, h = dimensions(f)
+        if not w:
+            print("?  %-28s не вдалось прочитати розмір" % (name + ".jpg",)); continue
+        got = w / h
+        ok = abs(got - want) / want < 0.06
+        if not ok: wrong += 1
+        print("%s %-28s %4d×%-4d  %s" % ("✓ " if ok else "⚠ ", name + ".jpg", w, h,
+              "кадр той" if ok else "кадр НЕ ТОЙ — треба %s" % ratio))
+    print("\nЗ %d: на місці %d, бракує %d%s"
+          % (len(jobs), len(jobs) - missing, missing,
+             ", із чужим кадром %d" % wrong if wrong else ""))
+    return 1 if (missing or wrong) else 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="gemini-2.5-flash-image")
     ap.add_argument("--only", action="append", default=[])
+    ap.add_argument("--check", action="store_true",
+                    help="не генерувати: показати, яких кадрів бракує і чи той у них кадр")
     args = ap.parse_args()
+
+    if args.check:
+        sys.exit(check())
 
     # Ключ беремо зі середовища, а як його там немає — з visuals/.key.
     # Файл у .gitignore: так ключ не треба щоразу писати в командний рядок
@@ -275,8 +324,8 @@ def main():
                  % (keyfile, pathlib.Path(__file__).name))
     if key.endswith("...") or key in ("ваш_ключ", "your_key", "КЛЮЧ") or len(key) < 30:
         sys.exit("Це підказка з інструкції, а не ключ: %r\n"
-                 "Справжній ключ Gemini — суцільний рядок близько 39 символів,\n"
-                 "починається на AIza і не має трьох крапок у кінці.\n"
+                 "Справжній ключ — суцільний рядок без пробілів і крапок у кінці.\n"
+                 "AI Studio видає два формати: AIza... і AQ... — обидва робочі.\n"
                  "Узяти: https://aistudio.google.com/apikey" % key)
 
     try:
