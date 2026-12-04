@@ -347,8 +347,11 @@ h1, h2, h3 { letter-spacing: -0.01em; }
   .phone .search .row,
   .phone.w-tablet .search .row,
   .phone.w-desktop .search .row { grid-template-columns: 1fr; }
+  /* Меню повертається, але сіткою, а не flex: flex дає кожному пункту
+     ширину за його підписом, і чотири пункти збиваються вліво, лишаючи
+     порожнечу справа. Сітка базового шару ділить смугу на чотири рівні. */
   .phone.w-tablet .tabbar-bottom,
-  .phone.w-desktop .tabbar-bottom { display: flex; }
+  .phone.w-desktop .tabbar-bottom { display: grid; }
   .phone.w-tablet .top,
   .phone.w-desktop .top { display: block; }
   .phone.w-tablet .top nav,
@@ -899,8 +902,21 @@ h1, h2, h3 { letter-spacing: -0.01em; }
 .hifi .screen .tabbar-bottom a[aria-current="page"] {
   color: var(--c-lyst); background: var(--c-trava); font-weight: var(--w-semi);
 }
+/* Обгортка іконки тримає бейдж, тож вона мусить бути того самого розміру,
+   що й сам значок. Інакше лічильник висне над іконкою, а не в її куті. */
+.hifi .screen .tabbar-bottom .ic { width: var(--i-lg); height: var(--i-lg); }
 .hifi .screen .tabbar-bottom .badge {
   background: var(--c-papir); color: var(--c-lyst); border: 1px solid var(--c-lyst);
+  top: -5px; right: -6px;
+}
+/* Відступ однаковий у всіх чотирьох, а не тільки в активного: тоді підсвітка
+   не торкається країв смуги, а колонки лишаються однакової ширини. */
+.hifi .screen .tabbar-bottom a { margin: var(--sp-1); border-radius: var(--r-sm); }
+/* Поля з боків — такі самі, як проміжок між пунктами, щоб крайні не
+   притискались до краю екрана. Знизу — місце під домашню смужку телефона. */
+.hifi .screen .tabbar-bottom {
+  padding-left: var(--sp-1); padding-right: var(--sp-1);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 /* ── 16 · кабінет: кадр там, де розмітка не має місця під знімок ───────
