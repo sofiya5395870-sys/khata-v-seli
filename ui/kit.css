@@ -1,0 +1,641 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   КІТ «Хата в селі» · один плаский файл
+   Складено 03.12.2026 з шести пофарбованих екранів:
+   listings · -empty · -error · -loading, account · -empty.
+
+   ЩО ТУТ Є
+   1. Змінні — усі в :root, одним рівнем. Класи не пишуть значень у себе:
+      якщо в класі стоїть ДИЗАЙН-значення — колір, кегль, відступ, радіус,
+      пропорція — а не var(), це помилка. Поза правилом лишається тільки
+      те, що змінною бути не може: число колонок у сітці, z-index, 0, 100%
+      і пороги @media — медіа-запит не читає змінних, це межа самого CSS.
+   2. Класи компонентів — названі за РОЛЛЮ на екрані, не за класом вайрфрейма.
+
+   ЗВІДКИ ЗНАЧЕННЯ
+   Еталон — concept/tokens.css і блок .hifi у wireframes/wire.css.
+   Мова системи — /DESIGN.md. Поки крок 8 не звів усе в один файл, значення
+   стоять у двох місцях: міняєш тут — перевір tokens.css, і навпаки.
+
+   ЧОГО ТУТ НЕМАЄ НАВМИСНО
+   Каркаса вайрфреймів: .tree, .meta, .zone, .states, .devicebar, .note,
+   .statelink і рамки .phone/.device. Це риштування макета, не продукт.
+
+   ДРЕЙФ НАЗВ, ЗВЕДЕНИЙ ТУТ В ОДИН API
+   У вайрфреймах один клас тягне кілька ролей. Кіт їх розводить:
+     .card      → .k-card (оселя) · .k-panel (блок-повідомлення) · .k-review
+     .guarantee → .k-card__mood (рядок настрою) · .k-note (пояснення в панелі)
+                  · .k-guarantee (поле гарантії)
+     .count     → .k-h1 (заголовок екрана) · .k-count (лічильник над списком)
+                  · .k-section (службовий розділ)
+     .filters   → .k-chips (смуга фільтрів) · .k-actionbar (смуга дії внизу)
+     .first     → .k-chip--pinned (закріплений чіп) · .k-btn (головна дія смуги)
+     «… ✓»      → .k-chip--on (галочка з тексту стала властивістю)
+     .bottom    → .k-links (перелік виходів посиланнями)
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Unbounded:wght@400;600;700&display=swap');
+
+:root {
+
+  /* ── Колір: кожен названий тим, чим він є в природі ─────────────── */
+  --k-lyst:        #2E6B45;  /* головна дія, кант оселі, доказ, активний пункт */
+  --k-lyst-press:  #245437;  /* натиснута й наведена залита кнопка */
+  --k-richka:      #3C7A8C;  /* інформаційне посилання. Тільки на тумані, папері, склі */
+  --k-tuman:       #F8FAF7;  /* полотно екрана */
+  --k-papir:       #FFFFFF;  /* усе, що піднімається над полотном */
+  --k-verba:       #E6EEE4;  /* рух і очікування: наведення, заглушки */
+  --k-trava:       #DCEBDA;  /* те, що дано, а не вибрано: гарантія, активний таб */
+  --k-chornylo:    #14201A;  /* текст, заголовки, ціна */
+  --k-polyn:       #55625A;  /* підписи, метадані, неактивні пункти */
+  --k-liniya:      #CBD5C8;  /* волосінь: усі межі, що не кант */
+  --k-kalyna:      #B3261E;  /* помилка */
+  --k-kalyna-tlo:  #FBEAE8;  /* поверхня помилки */
+
+  /* Роса — скло. Стоїть тільки поверх фотографії. */
+  --k-rosa:        rgba(248, 250, 247, 0.86);
+  --k-rosa-blur:   blur(20px) saturate(1.25);
+  --k-shimmer:     linear-gradient(100deg, rgba(255,255,255,0) 20%, rgba(255,255,255,0.75) 50%, rgba(255,255,255,0) 80%);
+
+  /* ── Шрифт ───────────────────────────────────────────────────────── */
+  --k-font-display: "Unbounded", system-ui, sans-serif;
+  --k-font-text:    "Commissioner", system-ui, sans-serif;
+  --k-w-regular: 400;
+  --k-w-medium:  500;
+  --k-w-semi:    600;
+  --k-w-bold:    700;
+
+  --k-t-xs:    0.75rem;    /* 12 — підписи полів, смуга доказу */
+  --k-t-sm:    0.875rem;   /* 14 — факти, лічильники, кнопки, чіпи */
+  --k-t-base:  1rem;       /* 16 — текст, поля, гарантія */
+  --k-t-md:    1.125rem;   /* 18 — ціна */
+  --k-t-lg:    1.375rem;   /* 22 — назва оселі, заголовок панелі */
+  --k-t-xl:    1.75rem;    /* 28 — заголовок екрана */
+
+  --k-t-brand: 17px;       /* марка в шапці */
+  --k-lh-head: 1.25;
+  --k-lh-snug: 1.5;
+  --k-lh-text: 1.6;
+  --k-lh-tight: 1.35;
+  --k-ls-head: -0.03em;
+  --k-ls-label: 0.04em;
+  --k-measure: 62ch;       /* рядок, який не доводиться вести очима */
+
+  /* ── Відступи · крок 4 px ────────────────────────────────────────── */
+  --k-sp-1:  4px;   --k-sp-2:  8px;   --k-sp-3: 12px;  --k-sp-4: 16px;
+  --k-sp-5: 20px;   --k-sp-6: 24px;   --k-sp-8: 32px;  --k-sp-10: 40px;
+  /* Два значення поза кроком 4 px — такі вони в еталоні, і округлення
+     зсунуло б висоту шапки й чіпа. Записані, щоб не блукали по класах. */
+  --k-sp-chip: 10px;       /* вертикальний відступ чіпа й пункта меню */
+  --k-sp-head: 14px;       /* вертикальний відступ шапки */
+
+  /* ── Форма: п'ять щаблів, гострого кута немає ────────────────────── */
+  --k-r-xs:   6px;    /* заглушки, рамка фокуса */
+  --k-r-sm:  10px;    /* поля, смуга гарантії */
+  --k-r-md:  18px;    /* фото */
+  --k-r-lg:  26px;    /* картка, панель */
+  --k-r-pill: 999px;  /* кнопки, чіпи, лічильник, портрет */
+
+  /* ── Межі: дві, і вони означають різне ───────────────────────────── */
+  --k-b-hair:  1px solid var(--k-liniya);  /* усе, за що ніхто не відповідає грошима */
+  --k-b-error: 1px solid var(--k-kalyna);  /* поверхня помилки */
+  --k-b-kant: 2px solid var(--k-lyst);     /* тільки оселя */
+  --k-ring:   inset 0 0 0 2px var(--k-lyst); /* кільце замість межі: не займає місця в коробці */
+
+  /* ── Висоти дотику ───────────────────────────────────────────────── */
+  --k-tap:     44px;   /* кнопки, поля */
+  --k-tap-sm:  40px;   /* чіпи */
+  --k-tap-tab: 56px;   /* пункт нижнього меню */
+  --k-card-h:   600px; /* висота картки; її тримає заглушка, щоб список не стрибав */
+  --k-portrait:  64px; /* людина — коло, і невелике: це гість, а не оселя */
+  --k-shot-max: 260px; /* кадр оселі в панелі не росте на всю ширину */
+
+  /* ── Пропорції кадру ─────────────────────────────────────────────── */
+  --k-ratio-card: 4 / 3;   /* фото в стрічці */
+  --k-ratio-shot: 3 / 2;   /* кадр оселі в кабінеті */
+
+  /* ── Заглушка ────────────────────────────────────────────────────── */
+  --k-skel-h:      14px;   /* смужка рядка */
+  --k-skel-h-head: 22px;   /* смужка заголовка */
+  --k-skel-60: 60%;  --k-skel-40: 40%;  --k-skel-80: 80%;
+
+  /* ── Лічильник ───────────────────────────────────────────────────── */
+  --k-badge-size: 15px;
+  --k-badge-text: 10px;
+  --k-badge-r:     8px;
+  --k-badge-lh:   13px;
+  --k-badge-pad:   3px;
+
+  /* ── Рух: один авторський момент — чекання ───────────────────────── */
+  --k-ease:  cubic-bezier(0.4, 0, 0.2, 1);
+  --k-fast:  180ms;
+  --k-shim:  1.9s;
+
+  /* ── Іконки Solar, накреслення bold ──────────────────────────────── */
+  --k-i-sm: 17px;  --k-i-md: 20px;  --k-i-lg: 26px;
+}
+
+/* ═══ Основа ═══════════════════════════════════════════════════════ */
+
+.k-screen *, .k-screen *::before, .k-screen *::after { box-sizing: border-box; }
+
+.k-screen {
+  display: flex; flex-direction: column;
+  background: var(--k-tuman);
+  color: var(--k-chornylo);
+  font: var(--k-w-regular) var(--k-t-base) / var(--k-lh-text) var(--k-font-text);
+  font-feature-settings: 'tnum' 1;
+  -webkit-font-smoothing: antialiased;
+}
+.k-screen > * { flex: 0 0 auto; }
+
+/* Поверхні, які ми не малювали, теж несуть систему. */
+.k-screen ::selection { background: var(--k-lyst); color: var(--k-papir); }
+.k-screen :focus-visible {
+  outline: 2px solid var(--k-lyst); outline-offset: 2px; border-radius: var(--k-r-xs);
+}
+
+/* ═══ Іконка ══════════════════════════════════════════════════════════
+   Ніколи не стоїть сама — завжди при підписі. Якщо файл не дійде,
+   екран лишається читабельним: іконка нічого не несе одна.
+   Шлях стоїть тут, а не у змінній: відносний URL у значенні CSS-змінної
+   браузер рахує від сторінки, а не від файлу стилів. ═══════════════ */
+
+.k-i {
+  display: inline-block; flex: none;
+  width: var(--k-i-md); height: var(--k-i-md);
+  background: currentColor;
+  -webkit-mask: var(--k-m) center / contain no-repeat;
+          mask: var(--k-m) center / contain no-repeat;
+}
+.k-i--sm { width: var(--k-i-sm); height: var(--k-i-sm); }
+.k-i--lg { width: var(--k-i-lg); height: var(--k-i-lg); }
+
+.k-i[data-ic="home"]     { --k-m: url("../concept/icons/home-smile.svg"); }
+.k-i[data-ic="book"]     { --k-m: url("../concept/icons/notebook.svg"); }
+.k-i[data-ic="heart"]    { --k-m: url("../concept/icons/heart.svg"); }
+.k-i[data-ic="user"]     { --k-m: url("../concept/icons/user-circle.svg"); }
+.k-i[data-ic="search"]   { --k-m: url("../concept/icons/magnifer.svg"); }
+.k-i[data-ic="back"]     { --k-m: url("../concept/icons/alt-arrow-left.svg"); }
+.k-i[data-ic="arrow"]    { --k-m: url("../concept/icons/alt-arrow-right.svg"); }
+.k-i[data-ic="calendar"] { --k-m: url("../concept/icons/calendar.svg"); }
+.k-i[data-ic="map"]      { --k-m: url("../concept/icons/map-point.svg"); }
+.k-i[data-ic="check"]    { --k-m: url("../concept/icons/check-circle.svg"); }
+.k-i[data-ic="shield"]   { --k-m: url("../concept/icons/shield-check.svg"); }
+.k-i[data-ic="alert"]    { --k-m: url("../concept/icons/danger-triangle.svg"); }
+.k-i[data-ic="clock"]    { --k-m: url("../concept/icons/clock-circle.svg"); }
+.k-i[data-ic="filter"]   { --k-m: url("../concept/icons/tuning-2.svg"); }
+.k-i[data-ic="key"]      { --k-m: url("../concept/icons/key.svg"); }
+.k-i[data-ic="road"]     { --k-m: url("../concept/icons/signpost-2.svg"); }
+.k-i[data-ic="chat"]     { --k-m: url("../concept/icons/chat-round-dots.svg"); }
+
+/* ═══ Шапка · двошарова ═══════════════════════════════════════════════
+   Шар 1 — марка, головне меню, службове меню. Шар 2 — рядок запиту.
+   Шапка НЕ липне: приклеєна смуга фільтрів під нею, і дві липкі смуги
+   накривали б одна одну. ══════════════════════════════════════════ */
+
+.k-header {
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  align-items: center; gap: var(--k-sp-4);
+  padding: var(--k-sp-head) var(--k-sp-5);
+  background: var(--k-papir);
+  border-bottom: var(--k-b-hair);
+}
+.k-header__brand {
+  justify-self: start;
+  font-family: var(--k-font-display);
+  font-weight: var(--k-w-semi); font-size: var(--k-t-brand);
+  letter-spacing: var(--k-ls-head); color: var(--k-chornylo);
+}
+.k-nav  { justify-self: center; }
+.k-util { justify-self: end; }
+.k-nav ul, .k-util ul {
+  display: flex; flex-wrap: wrap; gap: var(--k-sp-2) var(--k-sp-4);
+  list-style: none; margin: 0; padding: 0;
+}
+.k-nav a, .k-util a {
+  display: inline-flex; align-items: center; min-height: var(--k-tap);
+  color: var(--k-chornylo); text-decoration: none;
+}
+.k-nav a:hover, .k-util a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.k-nav a[aria-current="page"], .k-util a[aria-current="page"] {
+  color: var(--k-lyst); font-weight: var(--k-w-semi);
+}
+/* Шар 2: рядок запиту тягнеться на всю ширину шапки */
+.k-query {
+  grid-column: 1 / -1; margin: 0;
+  color: var(--k-polyn); font-size: var(--k-t-sm);
+}
+
+/* ═══ Смуга чіпів · приклеєна зверху ═══════════════════════════════ */
+
+.k-chips {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; flex-wrap: wrap; gap: var(--k-sp-2);
+  padding: var(--k-sp-3) var(--k-sp-4);
+  background: var(--k-papir);
+  border-bottom: var(--k-b-hair);
+}
+.k-chip {
+  display: inline-flex; align-items: center; gap: var(--k-sp-2);
+  min-height: var(--k-tap-sm); padding: var(--k-sp-chip) var(--k-sp-4);
+  border: var(--k-b-hair); border-radius: var(--k-r-pill);
+  background: var(--k-papir); color: var(--k-chornylo);
+  font: var(--k-w-medium) var(--k-t-sm) / 1 var(--k-font-text);
+  white-space: nowrap; cursor: pointer;
+  transition: background var(--k-fast) var(--k-ease);
+}
+.k-chip:hover { background: var(--k-verba); }
+/* Закріплений чіп — строк і дати: стоїть першим і не знімається.
+   У вайрфреймі це була позиція (.first); тут — названа властивість:
+   порядок у розмітці можна переставити, зміст закріплення — ні. */
+.k-chip--pinned {
+  border: var(--k-b-kant); color: var(--k-lyst); font-weight: var(--k-w-semi);
+}
+/* Обране — ВЛАСТИВІСТЬ чіпа, не галочка, вшита в текст підпису.
+   Так це й записане відкритим питанням у voice/microcopy.md.
+   Одягу обране саме по собі не міняє: у пофарбованому каталозі
+   «До 2 годин від Києва ✓» стоїть у звичайному одязі, з самою галочкою.
+   Закріплення й обране — різні властивості й можуть стояти разом. */
+.k-chip--on::after {
+  --k-m: url("../concept/icons/check-circle.svg");
+  content: ""; width: var(--k-i-sm); height: var(--k-i-sm);
+  background: currentColor;
+  -webkit-mask: var(--k-m) center / contain no-repeat;
+          mask: var(--k-m) center / contain no-repeat;
+}
+/* Перемикач вигляду — не фільтр: інший одяг, щоб не плутали */
+.k-chip--view {
+  border: 0; background: transparent; box-shadow: var(--k-ring);
+  color: var(--k-lyst); font-weight: var(--k-w-semi);
+}
+
+/* ═══ Заголовки й лічильники ══════════════════════════════════════ */
+
+.k-h1 {
+  margin: 0; padding: var(--k-sp-4) var(--k-sp-4) var(--k-sp-2);
+  font-family: var(--k-font-display); font-weight: var(--k-w-bold);
+  font-size: var(--k-t-xl); line-height: var(--k-lh-head);
+  letter-spacing: var(--k-ls-head); color: var(--k-chornylo);
+}
+.k-count {
+  margin: 0; padding: 0 var(--k-sp-4) var(--k-sp-4);
+  color: var(--k-polyn); font-size: var(--k-t-sm);
+}
+.k-count strong { color: var(--k-chornylo); font-weight: var(--k-w-semi); }
+
+/* Службовий розділ: «Місцевості» */
+.k-section { padding: var(--k-sp-4); border-top: var(--k-b-hair); }
+.k-section__h {
+  margin: 0 0 var(--k-sp-2);
+  font-family: var(--k-font-display); font-weight: var(--k-w-semi);
+  font-size: var(--k-t-base); line-height: var(--k-lh-head);
+  letter-spacing: var(--k-ls-head); color: var(--k-chornylo);
+}
+
+/* Перелік виходів посиланнями */
+.k-links {
+  display: flex; flex-wrap: wrap; gap: var(--k-sp-2) var(--k-sp-4);
+  list-style: none; margin: 0; padding: 0; font-size: var(--k-t-sm);
+}
+.k-links a { color: var(--k-richka); text-underline-offset: 3px; }
+
+/* ═══ Поле гарантії ═══════════════════════════════════════════════════
+   Гарантований набір стоїть НАД списком, а не дрібним у підвалі.
+   Трава каже: це дано, а не вибрано. ══════════════════════════════ */
+
+.k-guarantee {
+  display: flex; align-items: flex-start; gap: var(--k-sp-2);
+  margin: 0 var(--k-sp-4) var(--k-sp-4); max-width: var(--k-measure);
+  padding: var(--k-sp-3) var(--k-sp-4);
+  background: var(--k-trava); color: var(--k-chornylo);
+  border-radius: var(--k-r-sm); font-size: var(--k-t-base); line-height: var(--k-lh-snug);
+}
+.k-guarantee .k-i { color: var(--k-lyst); margin-top: 2px; }
+
+/* ═══ Список ══════════════════════════════════════════════════════ */
+
+.k-list {
+  list-style: none; margin: 0; padding: var(--k-sp-4);
+  display: grid; gap: var(--k-sp-6); align-items: stretch;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 700px)  { .k-list { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .k-list { grid-template-columns: repeat(3, 1fr); } }
+
+/* ═══ Картка оселі ════════════════════════════════════════════════════
+   Єдиний елемент із кантом: кант обводить те, за що платформа
+   відповідає грошима. ═════════════════════════════════════════════ */
+
+.k-card {
+  height: 100%;
+  background: var(--k-papir);
+  border: var(--k-b-kant); border-radius: var(--k-r-lg);
+  padding: var(--k-sp-3) var(--k-sp-3) var(--k-sp-4);
+}
+.k-card__body {
+  display: grid; height: 100%; gap: var(--k-sp-3);
+  grid-template-columns: 1fr;
+  grid-template-areas: "shot" "name" "line" "facts" "foot";
+  grid-template-rows: auto auto auto 1fr auto;
+}
+.k-card__shot {
+  grid-area: shot; position: relative;
+  aspect-ratio: var(--k-ratio-card); border-radius: var(--k-r-md); overflow: hidden;
+  background: var(--k-verba) center / cover no-repeat;
+  display: flex; align-items: flex-end;
+}
+/* Сам знімок — <img>, а не тло. Фото тут несе зміст: воно показує, по що
+   людина їде, і мусить мати альтернативний текст. Верба лишається під ним
+   як тло кадру до того, як знімок прийде. */
+.k-shot__img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; border-radius: inherit;
+}
+.k-card__name {
+  grid-area: name; margin: 0;
+  font-family: var(--k-font-display); font-weight: var(--k-w-semi);
+  font-size: var(--k-t-lg); line-height: var(--k-lh-head);
+  letter-spacing: var(--k-ls-head); color: var(--k-chornylo);
+}
+.k-card__name a { color: inherit; text-decoration: none; }
+.k-card__name a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.k-card__mood {
+  grid-area: line; margin: 0;
+  color: var(--k-polyn); font-size: var(--k-t-sm);
+}
+.k-card .k-facts   { grid-area: facts; align-self: start; }
+.k-card .k-actions { grid-area: foot;  align-self: end; }
+
+/* ═══ Смуга доказу ════════════════════════════════════════════════════
+   Лежить НА фото, по нижньому краю, на всю ширину кадру. Не пігулка в
+   кутку: наш доказ — дата, автор і факт — довший, і пігулка його різала.
+   Роса стоїть тут, бо під нею справді є кадр. ═════════════════════ */
+
+.k-proof {
+  position: relative;   /* інакше абсолютний .k-shot__img намалюється поверх неї */
+  display: flex; align-items: flex-start; gap: var(--k-sp-2);
+  width: 100%; margin: 0; padding: var(--k-sp-2) var(--k-sp-3);
+  background: var(--k-rosa);
+  -webkit-backdrop-filter: var(--k-rosa-blur); backdrop-filter: var(--k-rosa-blur);
+  border-radius: 0 0 var(--k-r-md) var(--k-r-md);
+  color: var(--k-chornylo); font-size: var(--k-t-xs); line-height: var(--k-lh-tight);
+}
+.k-proof .k-i { color: var(--k-lyst); }
+/* Поза фотографією скло нічого не показує — там доказ лягає на траву. */
+.k-proof--flat {
+  background: var(--k-trava); backdrop-filter: none; -webkit-backdrop-filter: none;
+  border-radius: var(--k-r-sm);
+}
+
+/* Підпис кадру лишається в розмітці для читачів екрана, а з екрана йде.
+   Clip, а не text-indent: -9999px — той хак ламається на довгому рядку
+   й тягне за собою горизонтальний скрол. */
+.k-vh {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* ═══ Таблиця фактів ══════════════════════════════════════════════ */
+
+.k-facts {
+  margin: 0; display: grid; grid-template-columns: max-content 1fr;
+  gap: var(--k-sp-1) var(--k-sp-3);
+  font-size: var(--k-t-sm); font-variant-numeric: tabular-nums;
+}
+.k-facts dt { color: var(--k-polyn); }
+.k-facts dd { margin: 0; color: var(--k-chornylo); }
+/* Ціна більша за підпис. За класом, а не за місцем у списку. */
+.k-facts .k-price {
+  font-size: var(--k-t-md); font-weight: var(--k-w-semi); color: var(--k-chornylo);
+}
+
+/* ═══ Кнопки ══════════════════════════════════════════════════════════
+   Залита на блок одна: друга дія й далі — контурні. ════════════════ */
+
+.k-actions { display: flex; flex-wrap: wrap; gap: var(--k-sp-2); justify-content: flex-start; }
+
+.k-btn {
+  display: inline-flex; align-items: center; gap: var(--k-sp-2);
+  min-height: var(--k-tap); padding: var(--k-sp-3) var(--k-sp-4);
+  border: 0; border-radius: var(--k-r-pill);
+  background: var(--k-lyst); color: var(--k-papir);
+  font: var(--k-w-semi) var(--k-t-sm) / 1 var(--k-font-text);
+  text-decoration: none; cursor: pointer;
+  transition: background var(--k-fast) var(--k-ease);
+}
+.k-btn:hover  { background: var(--k-lyst-press); }
+.k-btn:active { background: var(--k-lyst-press); }
+
+.k-btn--ghost {
+  background: transparent; color: var(--k-lyst); box-shadow: var(--k-ring);
+}
+.k-btn--ghost:hover, .k-btn--ghost:active { background: var(--k-verba); }
+
+.k-btn[disabled], .k-btn[aria-disabled="true"] {
+  background: var(--k-verba); color: var(--k-polyn);
+  box-shadow: none; cursor: not-allowed;
+}
+
+/* Друга ЗАЛИТА в одному підвалі сама стає контурною — правило діє без
+   уважності того, хто пише розмітку. Контурна, що стоїть попереду, залитою
+   не рахується: інакше «Забронювати» після «Подивитись оселю» гасне. */
+.k-actions .k-btn:not(.k-btn--ghost) ~ .k-btn:not(.k-btn--ghost) {
+  background: transparent; color: var(--k-lyst); box-shadow: var(--k-ring);
+}
+.k-actions .k-btn:not(.k-btn--ghost) ~ .k-btn:not(.k-btn--ghost):hover {
+  background: var(--k-verba);
+}
+
+/* ═══ Смуга дії внизу ═════════════════════════════════════════════════
+   Структура — з сірого вайрфрейма booking.html: section[aria-label="Дія"].
+   Вигляд — з мови DESIGN.md: папір, волосінь згори, одна залита дія. ══ */
+
+.k-actionbar {
+  position: sticky; bottom: 0; z-index: 2;
+  display: flex; flex-wrap: wrap; gap: var(--k-sp-2);
+  padding: var(--k-sp-3) var(--k-sp-4);
+  background: var(--k-papir); border-top: var(--k-b-hair);
+}
+
+/* ═══ Панель-блок ═════════════════════════════════════════════════════
+   Повідомлення, порожній стан, блок кабінету. Та сама форма, що картка
+   оселі, але волосінь замість канта: за панель ніхто 50% доби не
+   повертає. ═══════════════════════════════════════════════════════ */
+
+.k-panel {
+  display: grid; gap: var(--k-sp-3);
+  margin: 0 var(--k-sp-4) var(--k-sp-4);
+  padding: var(--k-sp-3) var(--k-sp-3) var(--k-sp-4);
+  background: var(--k-papir);
+  border: var(--k-b-hair); border-radius: var(--k-r-lg);
+}
+.k-panel__h {
+  display: flex; align-items: center; gap: var(--k-sp-2); margin: 0;
+  font-family: var(--k-font-display); font-weight: var(--k-w-semi);
+  font-size: var(--k-t-lg); line-height: var(--k-lh-head);
+  letter-spacing: var(--k-ls-head); color: var(--k-chornylo);
+}
+.k-panel__h .k-i { color: var(--k-lyst); }
+/* Пояснення в панелі: другорядне, але не дрібне до нечитабельності */
+.k-note {
+  margin: 0; max-width: var(--k-measure);
+  color: var(--k-polyn); font-size: var(--k-t-sm); line-height: var(--k-lh-snug);
+}
+.k-panel .k-actions { align-self: start; justify-self: start; }
+
+/* Помилка має власну поверхню й читається без іконки. */
+.k-panel--error { background: var(--k-kalyna-tlo); border: var(--k-b-error); }
+.k-panel--error .k-panel__h { color: var(--k-kalyna); }
+.k-panel--error .k-panel__h .k-i { color: var(--k-kalyna); }
+.k-panel--error .k-note { color: var(--k-chornylo); }
+
+/* Очікування — той самий блок, синій годинник замість зеленої галочки. */
+.k-panel--wait .k-panel__h .k-i { color: var(--k-richka); }
+
+/* Портрет людини — круглий і невеликий: це гість, а не оселя. */
+.k-portrait {
+  width: var(--k-portrait); height: var(--k-portrait); border-radius: var(--k-r-pill);
+  background: var(--k-verba) center / cover no-repeat;
+  object-fit: cover;
+}
+/* Кадр оселі в панелі — 3:2, не на всю ширину картки */
+.k-panel__shot {
+  aspect-ratio: var(--k-ratio-shot); max-height: var(--k-shot-max); max-width: 100%;
+  border-radius: var(--k-r-md);
+  background: var(--k-verba) center / cover no-repeat;
+  object-fit: cover;
+}
+
+/* ═══ Картка відгуку ══════════════════════════════════════════════════
+   Структура — з сірого review.html. Текст відгуку пишуть люди, і ми
+   його не правимо: тому в нього немає ні обрізання, ні многоточок. ══ */
+
+.k-review {
+  display: grid; gap: var(--k-sp-3);
+  padding: var(--k-sp-3) var(--k-sp-3) var(--k-sp-4);
+  background: var(--k-papir);
+  border: var(--k-b-hair); border-radius: var(--k-r-lg);
+}
+.k-review__name {
+  margin: 0;
+  font-family: var(--k-font-display); font-weight: var(--k-w-semi);
+  font-size: var(--k-t-lg); line-height: var(--k-lh-head);
+  letter-spacing: var(--k-ls-head); color: var(--k-chornylo);
+}
+.k-review__text { margin: 0; max-width: var(--k-measure); font-size: var(--k-t-base); }
+
+/* ═══ Поля форми ══════════════════════════════════════════════════ */
+
+.k-row { display: grid; gap: var(--k-sp-3); }
+@media (min-width: 700px) { .k-row--3 { grid-template-columns: repeat(3, 1fr); } }
+
+.k-field { display: grid; gap: var(--k-sp-1); margin: 0; }
+.k-label {
+  font-size: var(--k-t-xs); font-weight: var(--k-w-semi);
+  letter-spacing: var(--k-ls-label); color: var(--k-polyn);
+}
+.k-input {
+  min-height: var(--k-tap); padding: var(--k-sp-3) var(--k-sp-4);
+  background: var(--k-papir); color: var(--k-chornylo);
+  border: var(--k-b-hair); border-radius: var(--k-r-sm);
+  font: var(--k-w-regular) var(--k-t-base) / 1.4 var(--k-font-text);
+}
+.k-input::placeholder { color: var(--k-polyn); }
+.k-input:hover { border-color: var(--k-polyn); }
+
+/* Випадний список: те саме поле, стрілка намальована маскою, не гліфом. */
+select.k-input {
+  appearance: none; padding-right: var(--k-sp-10);
+  background-image: url("../concept/icons/alt-arrow-right.svg");
+  background-repeat: no-repeat;
+  background-position: right var(--k-sp-4) center;
+  background-size: var(--k-i-md);
+}
+
+/* Помилка поля. Валідації на 42 екранах немає жодної — це перше, що
+   треба дописати; кіт тримає для неї місце, але тексту не вигадує. */
+.k-input[aria-invalid="true"] { border: var(--k-b-error); }
+.k-error {
+  display: flex; align-items: center; gap: var(--k-sp-1);
+  margin: 0; color: var(--k-kalyna); font-size: var(--k-t-xs);
+}
+
+/* ═══ Заглушка очікування ═════════════════════════════════════════════
+   Повторює форму справжньої картки й тримає її висоту, інакше список
+   стрибне, коли прийдуть дані. ════════════════════════════════════ */
+
+.k-skel-card {
+  display: grid; gap: var(--k-sp-3); align-content: start;
+  min-height: var(--k-card-h);
+  background: var(--k-papir);
+  border: var(--k-b-kant); border-radius: var(--k-r-lg);
+  padding: var(--k-sp-3) var(--k-sp-3) var(--k-sp-4);
+}
+.k-skel-card__shot { aspect-ratio: var(--k-ratio-card); border-radius: var(--k-r-md); }
+.k-skel { height: var(--k-skel-h); margin: 0; border-radius: var(--k-r-xs); }
+.k-skel--h  { height: var(--k-skel-h-head); }
+.k-skel--60 { width: var(--k-skel-60); }
+.k-skel--40 { width: var(--k-skel-40); }
+.k-skel--80 { width: var(--k-skel-80); }
+
+.k-skel, .k-skel-card__shot {
+  background-color: var(--k-verba);
+  background-image: var(--k-shimmer);
+  background-size: 220% 100%; background-repeat: no-repeat;
+  animation: k-shimmer var(--k-shim) ease-in-out infinite;
+}
+@keyframes k-shimmer {
+  from { background-position: 180% 0; }
+  to   { background-position: -60% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k-skel, .k-skel-card__shot { animation: none; background-image: none; }
+}
+
+/* ═══ Нижнє меню ══════════════════════════════════════════════════════
+   Сітка minmax(0, 1fr), не 1fr: інакше жирний підпис активного пункту
+   розштовхує сусідів при кожному перемиканні. ═════════════════════ */
+
+.k-tabbar {
+  position: sticky; bottom: 0; z-index: 2;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  text-align: center;
+  background: var(--k-papir); border-top: var(--k-b-hair);
+}
+.k-tab {
+  display: grid; align-content: center; justify-items: center; gap: var(--k-sp-1);
+  min-height: var(--k-tap-tab); min-width: 0; padding: var(--k-sp-chip) var(--k-sp-1);
+  color: var(--k-polyn); font-size: var(--k-t-xs); line-height: 1.2;
+  text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.k-tab[aria-current="page"] {
+  color: var(--k-lyst); background: var(--k-trava); font-weight: var(--k-w-semi);
+}
+.k-tab__ic { position: relative; display: block; }
+/* Лічильник — контуром, не заливкою: акцент витрачається на дію. */
+.k-badge {
+  position: absolute; top: -6px; right: -8px;
+  min-width: var(--k-badge-size); height: var(--k-badge-size);
+  padding: 0 var(--k-badge-pad);
+  background: var(--k-papir); color: var(--k-lyst);
+  border: 1px solid var(--k-lyst); border-radius: var(--k-badge-r);
+  font-size: var(--k-badge-text); line-height: var(--k-badge-lh); font-style: normal;
+  font-weight: var(--k-w-semi);
+}
+
+/* ═══ Оболонка на телефоні ════════════════════════════════════════════
+   Меню з шапки переїжджає вниз; шапка стає в один стовпець. ════════ */
+
+.k-main { display: flex; flex-direction: column; }
+
+@media (max-width: 699px) {
+  .k-header { display: block; padding: var(--k-sp-3) var(--k-sp-4); }
+  .k-header__brand { display: block; margin-bottom: var(--k-sp-2); }
+  .k-nav { display: none; }
+  .k-util ul { gap: var(--k-sp-2) var(--k-sp-3); }
+  .k-query { margin-top: var(--k-sp-2); }
+  .k-chips { flex-wrap: nowrap; overflow-x: auto; }
+}
+@media (min-width: 700px) {
+  .k-tabbar { display: none; }
+}

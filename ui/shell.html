@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кіт · Оболонка</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+  /* Тільки для цієї сторінки: показати оболонку на повний зріст
+     і підписати, де в ній отвір під вміст. У продукт це не йде. */
+  body { margin: 0; background: var(--k-tuman); }
+  .k-screen { min-height: 100vh; }
+  .slot {
+    flex: 1; margin: var(--k-sp-4); padding: var(--k-sp-8) var(--k-sp-4);
+    display: grid; place-items: center; gap: var(--k-sp-2);
+    border: 2px dashed var(--k-liniya); border-radius: var(--k-r-lg);
+    color: var(--k-polyn); font-size: var(--k-t-sm); text-align: center;
+  }
+  .slot code { font-size: var(--k-t-xs); }
+</style>
+</head>
+
+<!--
+  ОБОЛОНКА «Хати в селі» — розмітка, не лише стилі.
+
+  Кіт-лише-CSS не вдягне того, що не має скелета, тому скелет лежить тут.
+  Сірий екран бере оболонку звідси: копіює <header>, <nav class="k-tabbar">
+  і обгортку .k-screen / .k-main, а свій вміст кладе на місце .slot.
+
+  ЩО ТУТ ДВОШАРОВОГО
+  Шар 1 — марка, головне меню, службове меню (Збережені · Кабінет · English).
+  Шар 2 — рядок запиту: за яким запитом зараз видача.
+  Обидва шари живуть в одному <header class="k-header">: на десктопі це
+  сітка 1fr auto 1fr, і рядок запиту займає всю її ширину (grid-column: 1/-1).
+  На телефоні шапка стає стовпцем, головне меню ховається, і його роботу
+  бере нижнє меню.
+
+  ЩО МІНЯЄТЬСЯ ВІД ЕКРАНА ДО ЕКРАНА
+  · aria-current="page" — на одному пункті в шапці й на одному в нижньому меню;
+  · <p class="k-query"> — є на Каталозі, Чаті й Моїй поїздці, на решті його немає;
+  · <i class="k-badge"> — є, поки збережених більше нуля.
+
+  ЧОГО ТУТ НЕМАЄ
+  Смуги фільтрів: вона належить екрану, а не оболонці — стоїть на Каталозі,
+  Добірці, Журналі й Збережених, і на кожному має свої чіпи. Зразок —
+  у kit.html, розділ «Смуга чіпів».
+-->
+
+<body>
+
+<div class="k-screen">
+
+  <!-- ─────────── Шапка · два шари ─────────── -->
+  <header class="k-header">
+
+    <!-- Шар 1 -->
+    <span class="k-header__brand">Хата в селі</span>
+
+    <nav class="k-nav" aria-label="Головне меню">
+      <ul>
+        <li><a href="#" aria-current="page">Оселі</a></li>
+        <li><a href="#">Журнал</a></li>
+      </ul>
+    </nav>
+
+    <nav class="k-util" aria-label="Кабінет і мова">
+      <ul>
+        <li><a href="#">Збережені · 2</a></li>
+        <li><a href="#">Кабінет</a></li>
+        <li><a href="#" aria-label="Switch to English">English</a></li>
+      </ul>
+    </nav>
+
+    <!-- Шар 2 -->
+    <p class="k-query">Київ · 7–9 листопада · 2 людини · 2 доби</p>
+
+  </header>
+
+  <!-- ─────────── Вміст екрана ─────────── -->
+  <main class="k-main">
+
+    <p class="slot">
+      Сюди стає вміст екрана: заголовок, лічильник, поле гарантії, список.<br>
+      <code>&lt;main class="k-main"&gt; … &lt;/main&gt;</code>
+    </p>
+
+  </main>
+
+  <!-- ─────────── Нижнє меню · чотири пункти ─────────── -->
+  <nav class="k-tabbar" aria-label="Головне меню">
+
+    <a class="k-tab" href="#" aria-current="page">
+      <span class="k-i k-i--lg" data-ic="home" aria-hidden="true"></span>
+      <span>Оселі</span>
+    </a>
+
+    <a class="k-tab" href="#">
+      <span class="k-i k-i--lg" data-ic="book" aria-hidden="true"></span>
+      <span>Журнал</span>
+    </a>
+
+    <a class="k-tab" href="#">
+      <span class="k-tab__ic">
+        <span class="k-i k-i--lg" data-ic="heart" aria-hidden="true"></span>
+        <i class="k-badge">2</i>
+      </span>
+      <span>Збережені</span>
+    </a>
+
+    <a class="k-tab" href="#">
+      <span class="k-i k-i--lg" data-ic="user" aria-hidden="true"></span>
+      <span>Кабінет</span>
+    </a>
+
+  </nav>
+
+</div>
+
+</body>
+</html>

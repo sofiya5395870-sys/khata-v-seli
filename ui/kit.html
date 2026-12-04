@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кіт · Збірка UI · Хата в селі</title>
+<meta name="description" content="Крок 7 — кіт компонентів: кожен клас системи у роботі, на власних знімках.">
+<link rel="stylesheet" href="../assets/sidebar.css">
+<link rel="stylesheet" href="kit.css">
+<script src="../assets/nav.js" defer></script>
+<style>
+  /* Риштування самої цієї сторінки. У продукт воно не йде: тут тільки
+     те, чим стенд підписує компоненти й розводить їх один від одного. */
+
+  /* Змінні панелі кейсу. Їх чекає assets/sidebar.css, і вони навмисно ті
+     самі, що на решті сторінок кроку: панель однакова скрізь, а в її
+     отворі вже живе зелена система продукту. */
+  :root {
+    --bg: #faf8f5;  --surface: #ffffff;  --line: #e4ded4;
+    --ink: #1c1917; --muted: #6b6560;    --dim: #9b948c;
+    --accent: #b5502e;
+  }
+  body {
+    margin: 0;
+    /* не скорочення padding: інакше воно стирає padding-left, яким
+       sidebar.css відсуває сторінку з-під лівого меню */
+    padding-bottom: var(--k-sp-10);
+    background: var(--k-tuman); color: var(--k-chornylo);
+    font: var(--k-w-regular) var(--k-t-base) / var(--k-lh-text) var(--k-font-text);
+    -webkit-font-smoothing: antialiased;
+  }
+  .lead { max-width: 72ch; margin: 0 auto; padding: var(--k-sp-10) var(--k-sp-5) 0; }
+  .lead h1 {
+    margin: 0 0 var(--k-sp-4);
+    font-family: var(--k-font-display); font-weight: var(--k-w-bold);
+    font-size: var(--k-t-xl); line-height: var(--k-lh-head);
+    letter-spacing: var(--k-ls-head);
+  }
+  .lead p { margin: 0 0 var(--k-sp-3); }
+  .lead a { color: var(--k-richka); text-underline-offset: 3px; }
+
+  .bit { max-width: 72ch; margin: var(--k-sp-10) auto 0; padding: 0 var(--k-sp-5); }
+  .bit--wide { max-width: 1120px; }
+  .bit h2 {
+    margin: 0 0 var(--k-sp-2);
+    font-family: var(--k-font-display); font-weight: var(--k-w-semi);
+    font-size: var(--k-t-lg); line-height: var(--k-lh-head);
+    letter-spacing: var(--k-ls-head);
+  }
+  .bit h2 small {
+    display: block; margin-top: var(--k-sp-1);
+    font-family: var(--k-font-text); font-weight: var(--k-w-regular);
+    font-size: var(--k-t-xs); letter-spacing: var(--k-ls-label);
+    text-transform: uppercase; color: var(--k-polyn);
+  }
+  .bit > p { margin: 0 0 var(--k-sp-4); color: var(--k-polyn); font-size: var(--k-t-sm); }
+  /* Інлайновий код: вирізняється накресленням, а не плашкою. Тінт тут був
+     кольоровою коробкою з 2 px повітря всередині — на 12 px у рядку 16/1.6
+     більше вертикального відступу не вміщається, тож коробку знято. */
+  .bit > p code, .lead code {
+    font-size: var(--k-t-xs); color: var(--k-polyn);
+    font-weight: var(--k-w-medium); letter-spacing: 0.01em;
+    overflow-wrap: anywhere;
+  }
+  /* Коробка, в якій стоїть сам компонент */
+  .demo {
+    border: var(--k-b-hair); border-radius: var(--k-r-lg); overflow: hidden;
+    background: var(--k-tuman);
+  }
+  .demo + .demo { margin-top: var(--k-sp-4); }
+  .demo--pad { padding: var(--k-sp-4); }
+  .demo--paper { background: var(--k-papir); }
+
+  /* Ряд портретів — тільки для стенда: у продукті вони стоять поодинці */
+  .faces { display: flex; flex-wrap: wrap; gap: var(--k-sp-6); }
+  .face { display: grid; justify-items: center; gap: var(--k-sp-2); width: 96px; }
+  .face figcaption { font-size: var(--k-t-xs); color: var(--k-polyn); text-align: center; }
+
+  /* Стрічка галереї — теж стенд: показати, що «ще N знімків» не порожнє слово */
+  .strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--k-sp-3); }
+  .strip img {
+    width: 100%; aspect-ratio: var(--k-ratio-card); object-fit: cover;
+    border-radius: var(--k-r-md); background: var(--k-verba);
+  }
+</style>
+</head>
+
+<body data-page="07" data-base="../">
+
+<div class="lead" id="main" tabindex="-1">
+  <h1>Кіт «Хати в селі» · компоненти</h1>
+  <p>Сторінка показує кожен клас із <code>kit.css</code> у роботі. Оболонка —
+     шапка, нижнє меню й обгортка — лежить окремо, у
+     <a href="shell.html">shell.html</a>; тут те, що стає всередину неї.</p>
+  <p>Склад і стани взято з <a href="inventory.md">inventory.md</a>, текст — із
+     сорока двох вайрфреймів і <code>voice/microcopy.md</code>. Знімки — власні,
+     з <a href="../visuals/README.md">visuals/</a>: стокових фотографій у продукті
+     немає. Правило розставляння одне й без винятків — <strong>картка оселі бере
+     інтер'єр, кружок бере портрет</strong>.</p>
+</div>
+
+<!-- ═══════════════ Смуга чіпів ═══════════════ -->
+<section class="bit bit--wide" id="chips">
+  <h2>Смуга чіпів<small>.k-chips · .k-chip · .k-chip--pinned · .k-chip--on · .k-chip--view</small></h2>
+  <p>Приклеєна зверху. Обране — властивість чіпа, а не галочка, вшита в текст
+     підпису. Закріплення й обране — дві різні властивості: <code>.k-chip--pinned</code>
+     тримає строк і дати, що не знімаються (у вайрфреймі це була позиція
+     <code>.first</code>), <code>.k-chip--on</code> ставить галочку й одягу не міняє.
+     Перший чіп несе обидві.</p>
+  <div class="demo">
+    <div class="k-screen">
+      <div class="k-chips">
+        <button class="k-chip k-chip--pinned k-chip--on" type="button" aria-pressed="true">7–9 листопада · 2 людини</button>
+        <button class="k-chip k-chip--on" type="button" aria-pressed="true">до 2 годин від Києва</button>
+        <button class="k-chip" type="button">З чаном</button>
+        <button class="k-chip" type="button">Розповіді господарів · 2</button>
+        <button class="k-chip k-chip--view" type="button">Мапа</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ Заголовок, лічильник, гарантія ═══════════════ -->
+<section class="bit bit--wide">
+  <h2>Заголовок, лічильник і поле гарантії<small>.k-h1 · .k-count · .k-guarantee</small></h2>
+  <p>Гарантований набір стоїть над списком, а не дрібним у підвалі: трава каже
+     «це дано, а не вибрано».</p>
+  <div class="demo">
+    <div class="k-screen">
+      <h1 class="k-h1">Оселі</h1>
+      <p class="k-count"><strong>3 оселі</strong> зі знятими фільтрами — 12.
+         Фільтр «до 2 годин від Києва» ховає 9 осель.</p>
+      <p class="k-guarantee">
+        <span class="k-i k-i--sm" data-ic="shield" aria-hidden="true"></span>
+        Світло, вода, тепло, інтернет і паркомісце є в кожній оселі — це гарантія,
+        а не фільтр. Якщо чогось не буде, повертаємо 50% вартості доби.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ Картка оселі ═══════════════ -->
+<section class="bit bit--wide" id="card">
+  <h2>Картка оселі<small>.k-list · .k-card · .k-card__shot · .k-shot__img · .k-proof</small></h2>
+  <p>Єдиний елемент із кантом: кант обводить те, за що платформа відповідає
+     грошима. Кадр 4:3, усередині канта. Смуга доказу лежить <em>на</em> фото
+     по нижньому краю — роса ставиться тільки туди, де під нею справді кадр.</p>
+  <div class="demo">
+    <div class="k-screen">
+      <ul class="k-list">
+
+        <li>
+          <article class="k-card">
+            <div class="k-card__body">
+              <div class="k-card__shot">
+                <img class="k-shot__img" src="../visuals/room-vytachiv-vitalnia.jpg"
+                     alt="Вітальня «Тихої Хати»: біла піч у кутку, дерев'яний стіл під вікном, ранкове світло з боку саду" loading="lazy">
+                <p class="k-proof">
+                  <span class="k-i k-i--sm" data-ic="check" aria-hidden="true"></span>
+                  Перевірено 12.09.2026, куратором. Є дрова й генератор.
+                </p>
+              </div>
+              <h3 class="k-card__name"><a href="#">Тиха Хата</a></h3>
+              <p class="k-card__mood">Дім під вербами, де вночі чути тільки річку</p>
+              <dl class="k-facts">
+                <dt>Де</dt><dd>Витачів, Київська область</dd>
+                <dt>Дорога</dt><dd>1 год 10 хв від Києва</dd>
+                <dt>Ціна</dt><dd class="k-price">2 700 ₴ за добу</dd>
+                <dt>Зручності</dt><dd>камін, мангал, 2 кімнати, до 4 людей</dd>
+              </dl>
+              <footer class="k-actions">
+                <a class="k-btn" href="#">
+                  <span class="k-i k-i--sm" data-ic="arrow" aria-hidden="true"></span>Забронювати</a>
+                <a class="k-btn" href="#">Подивитись оселю</a>
+              </footer>
+            </div>
+          </article>
+        </li>
+
+        <li>
+          <article class="k-card">
+            <div class="k-card__body">
+              <div class="k-card__shot">
+                <img class="k-shot__img" src="../visuals/room-kaniv-vitalnia.jpg"
+                     alt="Вітальня «Старої Груші»: стара канапа з вовняним пледом, низький стіл із чашкою чаю, денне світло з двох вікон" loading="lazy">
+                <p class="k-proof">
+                  <span class="k-i k-i--sm" data-ic="check" aria-hidden="true"></span>
+                  Перевірено 28.08.2026, куратором. Резервне живлення на 8 годин.
+                </p>
+              </div>
+              <h3 class="k-card__name"><a href="#">Стара Груша</a></h3>
+              <p class="k-card__mood">Хата з чаном, де можна не розмовляти три дні</p>
+              <dl class="k-facts">
+                <dt>Де</dt><dd>Канів, Черкаська область</dd>
+                <dt>Дорога</dt><dd>1 год 50 хв від Києва</dd>
+                <dt>Ціна</dt><dd class="k-price">3 400 ₴ за добу</dd>
+                <dt>Зручності</dt><dd>чан, камін, 3 кімнати, до 6 людей</dd>
+              </dl>
+              <footer class="k-actions">
+                <a class="k-btn" href="#">
+                  <span class="k-i k-i--sm" data-ic="arrow" aria-hidden="true"></span>Забронювати</a>
+                <a class="k-btn" href="#">Подивитись оселю</a>
+              </footer>
+            </div>
+          </article>
+        </li>
+
+        <li>
+          <article class="k-card">
+            <div class="k-card__body">
+              <div class="k-card__shot">
+                <img class="k-shot__img" src="../visuals/room-bohuslav-veranda.jpg"
+                     alt="Засклена веранда «Під Лісом»: довгий стіл під склінням, плед на лаві, за шибкою — край лісу" loading="lazy">
+                <p class="k-proof">
+                  <span class="k-i k-i--sm" data-ic="check" aria-hidden="true"></span>
+                  Перевірено 03.10.2026, куратором. Інтернет 180 Мбіт, оптоволокно.
+                </p>
+              </div>
+              <h3 class="k-card__name"><a href="#">Під Лісом</a></h3>
+              <p class="k-card__mood">Найдальша з трьох — і найтихіша</p>
+              <dl class="k-facts">
+                <dt>Де</dt><dd>Богуслав, Київська область</dd>
+                <dt>Дорога</dt><dd>1 год 55 хв від Києва</dd>
+                <dt>Ціна</dt><dd class="k-price">4 200 ₴ за добу</dd>
+                <dt>Зручності</dt><dd>сауна, мангал, 2 кімнати, до 4 людей</dd>
+              </dl>
+              <footer class="k-actions">
+                <a class="k-btn" href="#">
+                  <span class="k-i k-i--sm" data-ic="arrow" aria-hidden="true"></span>Забронювати</a>
+                <a class="k-btn" href="#">Подивитись оселю</a>
+              </footer>
+            </div>
+          </article>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ Смуга доказу поза фото ═══════════════ -->
+<section class="bit">
+  <h2>Смуга доказу<small>.k-proof · .k-proof--flat</small></h2>
+  <p>На фото — скло: роса 86% із розмиттям. Поза фотографією скло нічого не
+     показує, тому там той самий рядок лягає на траву.</p>
+  <div class="demo demo--pad demo--paper">
+    <div class="k-screen">
+      <p class="k-proof k-proof--flat">
+        <span class="k-i k-i--sm" data-ic="check" aria-hidden="true"></span>
+        Ціна й опис ті самі, що були, коли ви зберігали.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ Місце для фото: галерея ═══════════════ -->
+<section class="bit bit--wide" id="photo">
+  <h2>Місце для фото<small>знімки оселі · 4:3</small></h2>
+  <p>Компонент, який в інвентарі стоїть на одинадцяти екранах. Тут він у стані
+     «ще 5 знімків»: решта кадрів тієї ж оселі, той самий колорит.</p>
+  <div class="demo demo--pad demo--paper">
+    <div class="strip">
+      <img src="../visuals/room-vytachiv-spalnia.jpg" alt="Спальня «Тихої Хати»: дерев'яне ліжко з білою постіллю, книжка на стільці біля ліжка, вузьке вікно в сад" loading="lazy">
+      <img src="../visuals/room-vytachiv-klunia.jpg" alt="Клуня зсередини: голі дерев'яні стіни й крокви, світло широкими смугами з-під даху, ліжко на дощаній підлозі" loading="lazy">
+      <img src="../visuals/room-kaniv-kukhnia.jpg" alt="Кухня «Старої Груші»: дерев'яна стільниця, емальовані каструлі, сушені трави на цвяху, вікно в старий сад" loading="lazy">
+      <img src="../visuals/room-bohuslav-spalnia.jpg" alt="Спальня під дахом «Під Лісом»: голі крокви, біла постіль, відкинутий вовняний плед, мансардне вікно в крони" loading="lazy">
+      <img src="../visuals/room-bohuslav-robocha.jpg" alt="Робочий куток «Під Лісом»: простий стіл присунуто до вікна, закритий ноутбук, зошит і горня, за шибкою — дерева" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ Заглушка ═══════════════ -->
+<section class="bit bit--wide">
+  <h2>Заглушка очікування<small>.k-skel-card · .k-skel</small></h2>
+  <p>Повторює форму справжньої картки й тримає її висоту, інакше список стрибне,
+     коли прийдуть дані. Місце під знімок лишається на місці — це воно й є.
+     Під <code>prefers-reduced-motion</code> мерехтіння знімається.</p>
+  <div class="demo">
+    <div class="k-screen">
+      <ul class="k-list">
+        <li>
+          <div class="k-skel-card">
+            <p class="k-skel-card__shot"></p>
+            <p class="k-skel k-skel--h k-skel--60"></p>
+            <p class="k-skel k-skel--40"></p>
+            <p class="k-skel k-skel--80"></p>
+          </div>
+        </li>
+        <li>
+          <div class="k-skel-card">
+            <p class="k-skel-card__shot"></p>
+            <p class="k-skel k-skel--h k-skel--60"></p>
+            <p class="k-skel k-skel--40"></p>
+            <p class="k-skel k-skel--80"></p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ Панель: господиня ═══════════════ -->
+<section class="bit" id="panel">
+  <h2>Панель-блок про господиню<small>.k-panel · .k-portrait</small></h2>
+  <p>Та сама форма, що картка оселі, але волосінь замість канта: за панель ніхто
+     50% доби не повертає. Портрет круглий і невеликий — людина ніколи не
+     подається в тій самій формі, що оселя.</p>
+  <div class="demo demo--pad">
+    <div class="k-screen">
+      <section class="k-panel" style="margin:0">
+        <img class="k-portrait" src="../visuals/person-mariia.jpg"
+             alt="Марія, господиня «Тихої Хати», на подвір'ї біля білої стіни" loading="lazy">
+        <h2 class="k-panel__h">Марія</h2>
+        <p class="k-note">Стайки, Київська область — за сім кілометрів від Витачева.
+           Приймає гостей із 2021 року.</p>
+        <div class="k-actions">
+          <a class="k-btn" href="#">Хто господиня</a>
+          <a class="k-btn" href="#">Прочитати розповідь</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ Кадр оселі в панелі ═══════════════ -->
+<section class="bit">
+  <h2>Кадр оселі в панелі<small>.k-panel__shot · 3:2</small></h2>
+  <p>У кабінеті оселя подається кадром 3:2 з обмеженням висоти 260 px, а не на
+     всю ширину картки: тут головне — поїздка, а не знімок.</p>
+  <div class="demo demo--pad">
+    <div class="k-screen">
+      <section class="k-panel" style="margin:0">
+        <h2 class="k-panel__h">Тиха Хата · 7–9 листопада</h2>
+        <img class="k-panel__shot" src="../visuals/room-vytachiv-spalnia.jpg"
+             alt="Спальня «Тихої Хати»: дерев'яне ліжко з білою постіллю під вузьким вікном" loading="lazy">
+        <dl class="k-facts">
+          <dt>Де</dt><dd>Витачів, Київська область</dd>
+          <dt>Заїзд</dt><dd>7 листопада, після 14:00</dd>
+          <dt>Сплачено</dt><dd class="k-price">5 400 ₴</dd>
+        </dl>
+        <div class="k-actions">
+          <a class="k-btn" href="#">Моя поїздка</a>
+          <button class="k-btn" type="button">
+            <span class="k-i k-i--sm" data-ic="chat" aria-hidden="true"></span>Написати Марії</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ Портрет людини ═══════════════ -->
+<section class="bit bit--wide" id="portrait">
+  <h2>Портрет людини<small>.k-portrait · 1:1, коло 64 px</small></h2>
+  <p>Шість портретів набору поруч, щоб було видно один колорит. У сорока двох
+     вайрфреймах кружок стоїть тільки в блоці про господиню: чи стане він і
+     над відгуком — відкрите питання інвентаря, рішення кроку компонентів.
+     Імена — демонстраційні, обличчя нікому не належать.</p>
+  <div class="demo demo--pad demo--paper">
+    <div class="k-screen">
+      <div class="faces">
+        <figure class="face" style="margin:0">
+          <img class="k-portrait" src="../visuals/person-mariia.jpg" alt="Марія, господиня «Тихої Хати»" loading="lazy">
+          <figcaption>Марія<br>господиня</figcaption>
+        </figure>
+        <figure class="face" style="margin:0">
+          <img class="k-portrait" src="../visuals/person-halyna.jpg" alt="Галина, господиня «Старої Груші»" loading="lazy">
+          <figcaption>Галина<br>господиня</figcaption>
+        </figure>
+        <figure class="face" style="margin:0">
+          <img class="k-portrait" src="../visuals/person-oksana.jpg" alt="Оксана, авторка відгуку" loading="lazy">
+          <figcaption>Оксана<br>гостя</figcaption>
+        </figure>
+        <figure class="face" style="margin:0">
+          <img class="k-portrait" src="../visuals/person-andrii.jpg" alt="Андрій, автор відгуку" loading="lazy">
+          <figcaption>Андрій<br>гість</figcaption>
+        </figure>
+        <figure class="face" style="margin:0">
+          <img class="k-portrait" src="../visuals/person-tetiana.jpg" alt="Тетяна, авторка відгуку" loading="lazy">
+          <figcaption>Тетяна<br>гостя</figcaption>
+        </figure>
+        <figure class="face" style="margin:0">
+          <img class="k-portrait" src="../visuals/person-ihor.jpg" alt="Ігор, автор відгуку" loading="lazy">
+          <figcaption>Ігор<br>гість</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ Панель: помилка, порожньо, очікування ═══════════════ -->
+<section class="bit">
+  <h2>Панель-повідомлення<small>.k-panel--error · .k-panel--wait</small></h2>
+  <p>Помилка має власну поверхню й читається без іконки. Очікування — той самий
+     блок, синій годинник замість зеленої галочки. Банера немає: усе це картка
+     всередині колонки, а не смуга на всю ширину.</p>
+  <div class="demo demo--pad">
+    <div class="k-screen">
+      <section class="k-panel k-panel--error" style="margin:0 0 16px">
+        <h2 class="k-panel__h">
+          <span class="k-i k-i--sm" data-ic="alert" aria-hidden="true"></span>
+          Платіж не пройшов. Гроші не списані.</h2>
+        <p class="k-note">Оселя тримається за вами ще 20 хвилин. Спробуйте іншу
+           картку або інший спосіб оплати.</p>
+        <div class="k-actions"><a class="k-btn" href="#">Спробувати ще раз</a></div>
+      </section>
+
+      <section class="k-panel" style="margin:0 0 16px">
+        <h2 class="k-panel__h">Тут ще нічого не збережено</h2>
+        <p class="k-note">Серце на картці оселі відкладає її сюди. Збережене видно
+           тільки вам, поки ви не поділитесь посиланням.</p>
+        <div class="k-actions"><a class="k-btn" href="#">Усі оселі</a></div>
+      </section>
+
+      <section class="k-panel k-panel--wait" style="margin:0">
+        <h2 class="k-panel__h">
+          <span class="k-i k-i--sm" data-ic="clock" aria-hidden="true"></span>
+          Вантажимо галерею й кадри з перевірки…</h2>
+        <p class="k-skel k-skel--80"></p>
+        <p class="k-skel k-skel--40"></p>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ Картка відгуку ═══════════════ -->
+<section class="bit">
+  <h2>Картка відгуку<small>.k-review</small></h2>
+  <p>Текст відгуку пишуть люди, і ми його не правимо: тут немає ні обрізання, ні
+     многоточок. Зірок і рейтингу немає — тільки те, що написано словами.</p>
+  <div class="demo demo--pad">
+    <div class="k-screen">
+      <article class="k-review" style="margin-bottom:16px">
+        <h3 class="k-review__name">Оксана</h3>
+        <dl class="k-facts">
+          <dt>Коли жила</dt><dd><time datetime="2026-09-14">14 вересня 2026</time></dd>
+          <dt>Скільки</dt><dd>4 доби</dd>
+          <dt>Звідки відгук</dt><dd>Booking.com</dd>
+        </dl>
+        <p class="k-review__text">Їхали на три дні, лишились на чотири. Вночі справді
+           тихо — тільки собака десь за річкою. Вода гаряча, піч розпалюється з
+           першого разу, дрова під навісом і сухі. Марія лишила хліб і молоко й
+           більше не турбувала, про що я окремо просила.</p>
+      </article>
+
+      <article class="k-review">
+        <h3 class="k-review__name">Андрій</h3>
+        <dl class="k-facts">
+          <dt>Коли жив</dt><dd><time datetime="2026-08-02">2 серпня 2026</time></dd>
+          <dt>Скільки</dt><dd>2 доби</dd>
+          <dt>Звідки відгук</dt><dd>Instagram господині</dd>
+        </dl>
+        <p class="k-review__text">Працював звідти два дні, дзвінки тримало без
+           обривів — перевіряв на відео, не на словах. Кухня мала, удвох не
+           розминутись. За ці гроші чесно.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ Кнопки ═══════════════ -->
+<section class="bit" id="forms">
+  <h2>Кнопки<small>.k-btn · .k-btn--ghost · [disabled]</small></h2>
+  <p>Залита на блок одна: друга дія й далі — контурні. Правило записане
+     селектором <code>.k-btn ~ .k-btn</code>, тож воно діє само, а не тримається
+     на уважності того, хто пише розмітку.</p>
+  <div class="demo demo--pad demo--paper">
+    <div class="k-screen">
+      <div class="k-actions">
+        <a class="k-btn" href="#">
+          <span class="k-i k-i--sm" data-ic="arrow" aria-hidden="true"></span>Забронювати · 5 400 ₴</a>
+        <button class="k-btn" type="button">
+          <span class="k-i k-i--sm" data-ic="heart" aria-hidden="true"></span>Зберегти</button>
+        <button class="k-btn" type="button">
+          <span class="k-i k-i--sm" data-ic="map" aria-hidden="true"></span>Мапа</button>
+        <button class="k-btn" type="button" disabled>Недоступно</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ Поля форми ═══════════════ -->
+<section class="bit">
+  <h2>Поля форми<small>.k-row · .k-field · .k-label · .k-input · .k-error</small></h2>
+  <p>Чекбокса й радіокнопки в сорока двох файлах немає жодного — фільтри
+     зроблені чіпами. Текст помилки поля кіт тримає місцем, але не вигадує:
+     валідації у вайрфреймах теж немає.</p>
+  <div class="demo demo--pad demo--paper">
+    <div class="k-screen">
+      <form class="k-row k-row--3">
+        <p class="k-field">
+          <label class="k-label" for="f-where">Куди</label>
+          <input class="k-input" id="f-where" type="text" value="Київська область">
+        </p>
+        <p class="k-field">
+          <label class="k-label" for="f-when">Строк</label>
+          <input class="k-input" id="f-when" type="text" placeholder="7–9 листопада">
+        </p>
+        <p class="k-field">
+          <label class="k-label" for="f-who">Скільки людей</label>
+          <select class="k-input" id="f-who">
+            <option>2 людини</option>
+            <option>Інше — опишу словами</option>
+          </select>
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ Смуга дії внизу ═══════════════ -->
+<section class="bit bit--wide">
+  <h2>Смуга дії внизу<small>.k-actionbar</small></h2>
+  <p>Папір, волосінь згори, одна залита дія. Стоїть на чотирнадцяти файлах.</p>
+  <div class="demo">
+    <div class="k-screen">
+      <div class="k-actionbar" style="position:static">
+        <a class="k-btn" href="#">
+          <span class="k-i k-i--sm" data-ic="arrow" aria-hidden="true"></span>Забронювати · 5 400 ₴</a>
+        <button class="k-btn" type="button">
+          <span class="k-i k-i--sm" data-ic="heart" aria-hidden="true"></span>Зберегти</button>
+        <button class="k-btn" type="button">
+          <span class="k-i k-i--sm" data-ic="chat" aria-hidden="true"></span>Написати Марії</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ Виходи посиланнями ═══════════════ -->
+<section class="bit bit--wide">
+  <h2>Перелік виходів<small>.k-section · .k-links</small></h2>
+  <p>Річка — інформаційне посилання: за ним нічого не відбувається, воно лише
+     веде. Стоїть тільки на тумані, папері або склі.</p>
+  <div class="demo">
+    <div class="k-screen">
+      <section class="k-section">
+        <h2 class="k-section__h">Місцевості</h2>
+        <ul class="k-links">
+          <li><a href="#">Витачів</a></li>
+          <li><a href="#">Ржищів</a></li>
+          <li><a href="#">Трипілля</a></li>
+          <li><a href="#">Канів</a></li>
+          <li><a href="#">Богуслав</a></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
