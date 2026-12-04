@@ -258,12 +258,24 @@ def main():
     ap.add_argument("--only", action="append", default=[])
     args = ap.parse_args()
 
+    # Ключ беремо зі середовища, а як його там немає — з visuals/.key.
+    # Файл у .gitignore: так ключ не треба щоразу писати в командний рядок
+    # і він не лишається ні в історії оболонки, ні в репозиторії.
     key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+    keyfile = OUT / ".key"
+    if not key and keyfile.exists():
+        key = keyfile.read_text(encoding="utf-8").strip()
     if not key:
-        sys.exit("Немає GEMINI_API_KEY у середовищі.")
-    if key in ("ваш_ключ", "your_key", "...", "КЛЮЧ") or len(key) < 20:
-        sys.exit("GEMINI_API_KEY виглядає як підказка, а не ключ: %r\n"
-                 "Підставте справжній ключ із aistudio.google.com/apikey." % key)
+        sys.exit("Ключа немає. Два способи:\n"
+                 "  1. покласти його одним рядком у %s\n"
+                 "  2. або передати так: GEMINI_API_KEY=... python3 -I %s\n"
+                 "Узяти ключ: https://aistudio.google.com/apikey"
+                 % (keyfile, pathlib.Path(__file__).name))
+    if key.endswith("...") or key in ("ваш_ключ", "your_key", "КЛЮЧ") or len(key) < 30:
+        sys.exit("Це підказка з інструкції, а не ключ: %r\n"
+                 "Справжній ключ Gemini — суцільний рядок близько 39 символів,\n"
+                 "починається на AIza і не має трьох крапок у кінці.\n"
+                 "Узяти: https://aistudio.google.com/apikey" % key)
 
     try:
         sys.stdout.reconfigure(line_buffering=True)   # щоб видно було поступ

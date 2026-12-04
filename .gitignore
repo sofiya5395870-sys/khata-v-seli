@@ -7,3 +7,6 @@
 # робочі файли Impeccable — лишаються локально
 .impeccable/
 PRODUCT.md
+
+# ключ Gemini для visuals/generate.py — лишається локально
+visuals/.key

@@ -74,10 +74,16 @@ x-goog-api-key: $GEMINI_API_KEY
 Промпт і склад набору лежать у [`generate.py`](./generate.py) поруч — він
 читає `GEMINI_API_KEY` із середовища й кладе файли сюди ж:
 
+Ключ він шукає у двох місцях: спершу в середовищі, далі — у файлі
+`visuals/.key` одним рядком. Файл у `.gitignore`, тож ключ не лишається ні в
+репозиторії, ні в історії оболонки:
+
 ```sh
-GEMINI_API_KEY=... python3 -I visuals/generate.py            # увесь набір
-GEMINI_API_KEY=... python3 -I visuals/generate.py --only person-oksana
+python3 -I visuals/generate.py                      # увесь набір
+python3 -I visuals/generate.py --only person-oksana # перезняти один кадр
 ```
+
+Разово можна й через середовище — `GEMINI_API_KEY=… python3 -I visuals/generate.py`.
 
 Готові файли він не чіпає: щоб перезняти кадр, його спершу видаляють.
 
