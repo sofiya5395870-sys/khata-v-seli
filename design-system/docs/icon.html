@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Іконка · дизайн-система «Хата в селі»</title>
+<meta name="description" content="Сімнадцять значків набору Solar у накресленні bold. Ставляться маскою й беруть колір із тексту, при якому стоять.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232E6B45%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+
+<header class="d-top">
+  <p class="d-top__brand"><a href="index.html">Хата в селі · дизайн-система</a></p>
+  <p class="d-top__out"><a href="../../index.html">До кейсу</a> · <a href="../../ui/kit.html">Вітрина</a> · <a href="../../tokens.html">Токени</a></p>
+</header>
+
+<div class="d-wrap">
+<nav class="d-side" aria-label="Компоненти системи">
+<p class="d-side__h"><a href="index.html">Усі компоненти</a></p>
+<p class="d-side__h"><a href="patterns.html">Патерни</a></p>
+<p class="d-side__h"><a href="../examples/saved-compare.html">Екран із системи</a></p>
+<p class="d-side__h"><a href="why.html">Чому система така</a></p>
+<p class="d-side__g">Основа</p><ul class="d-side__l">
+<li><a href="base.html">Основа екрана</a></li>
+<li><a href="shell.html">Оболонка</a></li>
+<li><a href="icon.html" aria-current="page">Іконка</a></li>
+</ul>
+<p class="d-side__g">Навігація</p><ul class="d-side__l">
+<li><a href="header.html">Шапка</a></li>
+<li><a href="tabbar.html">Нижнє меню</a></li>
+<li><a href="chips.html">Смуга чіпів</a></li>
+<li><a href="heading.html">Заголовок і лічильник</a></li>
+</ul>
+<p class="d-side__g">Оселя</p><ul class="d-side__l">
+<li><a href="card.html">Картка оселі</a></li>
+<li><a href="list.html">Список осель</a></li>
+<li><a href="facts.html">Таблиця фактів</a></li>
+<li><a href="proof.html">Смуга доказу</a></li>
+<li><a href="guarantee.html">Поле гарантії</a></li>
+</ul>
+<p class="d-side__g">Дія</p><ul class="d-side__l">
+<li><a href="button.html">Кнопки</a></li>
+<li><a href="actionbar.html">Смуга дії внизу</a></li>
+</ul>
+<p class="d-side__g">Блоки</p><ul class="d-side__l">
+<li><a href="panel.html">Панель</a></li>
+<li><a href="review.html">Картка відгуку</a></li>
+</ul>
+<p class="d-side__g">Форма</p><ul class="d-side__l">
+<li><a href="field.html">Поля форми</a></li>
+</ul>
+<p class="d-side__g">Очікування</p><ul class="d-side__l">
+<li><a href="skeleton.html">Заглушка очікування</a></li>
+</ul>
+</nav>
+<main class="d-page">
+<header class="d-head">
+<p class="d-kin">Компонент</p>
+<h1>Іконка</h1>
+<p class="d-lead">Сімнадцять значків набору Solar у накресленні bold. Ставляться маскою й беруть колір із тексту, при якому стоять.</p>
+<p class="d-meta"><code>design-system/components/icon.css</code><span class="d-meta__s">.k-i · .k-i--sm · .k-i--lg · data-ic</span></p>
+</header>
+<section class="d-sec" id="anatomy"><h2>Анатомія</h2>
+<div class="d-stage">
+<p style="display:flex;gap:var(--space-4);align-items:center;margin:0;font-family:var(--font-text)">
+  <span class="k-i" data-ic="shield" aria-hidden="true"></span>
+  <span class="k-i" data-ic="check" aria-hidden="true"></span>
+  <span class="k-i" data-ic="clock" aria-hidden="true"></span>
+  <span class="k-i" data-ic="alert" aria-hidden="true"></span>
+  <span class="k-i" data-ic="heart" aria-hidden="true"></span>
+  <span class="k-i" data-ic="map" aria-hidden="true"></span>
+  <span class="k-i" data-ic="key" aria-hidden="true"></span>
+  <span class="k-i" data-ic="road" aria-hidden="true"></span>
+  <span class="k-i" data-ic="chat" aria-hidden="true"></span>
+</p>
+</div>
+<dl class="d-parts">
+<dt><code>.k-i</code></dt><dd>Сам значок. Розмір і колір — із того, що навколо: <code>currentColor</code> означає «того ж кольору, що й текст поруч».</dd>
+<dt><code>data-ic="…"</code></dt><dd>Який саме значок. Сімнадцять імен: home, book, heart, user, search, back, arrow, calendar, map, check, shield, alert, clock, filter, key, road, chat.</dd>
+<dt><code>aria-hidden="true"</code></dt><dd>Стоїть завжди. Значок дублює підпис, тож читачеві з екрана він зайвий.</dd>
+</dl></section>
+<section class="d-sec" id="variants"><h2>Варіанти й розміри</h2>
+<div class="d-grid">
+<figure class="d-var"><div class="d-stage">
+<span class="k-i k-i--sm" data-ic="check" aria-hidden="true"></span> <span style="font-family:var(--font-text)">у рядку доказу</span>
+</div><figcaption>17 px — при тексті</figcaption></figure>
+<figure class="d-var"><div class="d-stage">
+<span class="k-i" data-ic="shield" aria-hidden="true"></span> <span style="font-family:var(--font-text)">у полі гарантії</span>
+</div><figcaption>20 px — у кнопках і заголовках</figcaption></figure>
+<figure class="d-var"><div class="d-stage">
+<span class="k-i k-i--lg" data-ic="home" aria-hidden="true"></span>
+</div><figcaption>26 px — у нижньому меню</figcaption></figure>
+</div>
+</section>
+<section class="d-sec" id="states"><h2>Стани</h2>
+<p class="d-empty">Значок стану не має: він бере колір із тексту, при якому стоїть. Коли кнопка під курсором темнішає, значок у ній темнішає разом із нею — окремого правила для цього не треба.</p>
+</section>
+<section class="d-sec" id="when"><h2>Коли вживати</h2>
+<p>Значок завжди стоїть <b>при підписі</b> й ніколи сам. Це не стиль, а страховка: якщо файл не дійде, екран лишається читабельним. Так і було перевірено — поки шляхи були биті, всі шість пофарбованих екранів читались без жодного значка.</p>
+<p>Колір не задається: значок бере його з тексту, при якому стоїть. Тому в кнопці він папір, у полі гарантії — лист, у панелі помилки — калина, і жодного окремого правила на це не треба.</p>
+</section>
+<section class="d-sec" id="rules"><h2>Правило і антиправило</h2><div class="d-pair">
+<section class="d-rule d-rule--yes"><h3>Так</h3><div class="d-stage">
+<a class="k-btn" href="#"><span class="k-i k-i--sm" data-ic="arrow" aria-hidden="true"></span>Забронювати</a>
+</div><p>Значок ліворуч від підпису, з проміжком 8 px. Підпис несе зміст, значок його пришвидшує.</p></section>
+<section class="d-rule d-rule--no"><h3>Не так</h3><div class="d-stage">
+<a class="k-btn" href="#" aria-label="Забронювати"><span class="k-i k-i--sm" data-ic="arrow" aria-hidden="true"></span></a>
+</div><p>Кнопка самим значком. Коли маска не прийде, залишиться порожня пігулка, і людина не дізнається, що це була за дія.</p></section>
+</div></section>
+</main>
+</div>
+
+<footer class="d-foot">
+  <p>Компоненти на цих сторінках малює той самий <code>design-system/index.css</code>, що й продукт. Це не знімки й не копії коду: якщо система зміниться, зміниться й ця сторінка.</p>
+</footer>
+
+</body>
+</html>

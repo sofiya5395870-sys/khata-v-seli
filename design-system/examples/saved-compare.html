@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Збережені · порівняння</title>
+<link rel="stylesheet" href="../index.css">
+</head>
+
+<!--
+  ЕКРАН, ЗІБРАНИЙ ІЗ САМОЇ СИСТЕМИ · 09.12.2026
+
+  Що це. «Збережені · порівняння» — екран, якого в продукті немає.
+  Його просять два джоби з research/jtbd.md:
+    R1 «зрозуміти, чи воно мені підійде» — рішення ухвалюють, зіставляючи,
+       а зіставляти сьогодні ніде: збережені лежать списком;
+    R6 «не віддати дорозі половину вихідних» — дорога це число, і число
+       має стояти поруч із числом, інакше його не порівняти.
+  Сам список збережених веде ia/sitemap.md: «зберегти, повернутись,
+  ПОРІВНЯТИ, поділитися» — порівняння там названо, а екрана під нього немає.
+
+  Умова досліду. Нічого, крім системи: жодного <style>, жодного
+  атрибута style=, жодного класу поза .k-* і жодного значення поза
+  токенами. Усе, чого для цього забракло, не домальоване тут руками —
+  воно виписане замовленням у ../backlog.md.
+
+  З чого зібрано — патернами, не цеглинами поодинці:
+    patterns/screen-shell.html   каркас: шапка, вміст, нижнє меню
+    patterns/list-head.html      заголовок і лічильник
+    patterns/listing-feed.html   сітка карток
+    patterns/action-bar.html     підвал дії
+  Компоненти: .k-header · .k-chips · .k-h1 · .k-count · .k-guarantee
+    · .k-list · .k-card · .k-facts · .k-proof · .k-btn · .k-panel
+    · .k-links · .k-actionbar · .k-tabbar · .k-i
+-->
+
+<body>
+
+<div class="k-screen">
+
+  <header class="k-header">
+    <span class="k-header__brand">Хата в селі</span>
+    <nav class="k-nav" aria-label="Головне меню">
+      <ul>
+        <li><a href="#">Оселі</a></li>
+        <li><a href="#">Журнал</a></li>
+      </ul>
+    </nav>
+    <nav class="k-util" aria-label="Кабінет і мова">
+      <ul>
+        <li><a href="#" aria-current="page">Збережені · 3</a></li>
+        <li><a href="#">Кабінет</a></li>
+        <li><a href="#" aria-label="Switch to English">English</a></li>
+      </ul>
+    </nav>
+    <p class="k-query">7–9 листопада · 2 людини · 2 доби · дорогу рахуємо від Києва</p>
+  </header>
+
+  <section class="k-chips" aria-label="Критерії відбору">
+    <button class="k-chip k-chip--pinned k-chip--on" type="button">7–9 листопада · 2 людини</button>
+    <button class="k-chip k-chip--on" type="button">Усі три збережені</button>
+    <button class="k-chip" type="button">Тільки вільні на ці дати</button>
+    <button class="k-chip k-chip--view" type="button">
+      <span class="k-i k-i--sm" data-ic="map" aria-hidden="true"></span>Мапа</button>
+  </section>
+
+  <main class="k-main">
+
+    <h1 class="k-h1">Збережені поруч</h1>
+    <p class="k-count"><strong>3 оселі</strong> зі збережених — усі вільні на 7–9 листопада.
+      Порівнюємо за тим, що вирішує: дорога, ціна за дві доби, що всередині.</p>
+
+    <p class="k-guarantee">
+      <span class="k-i" data-ic="shield" aria-hidden="true"></span>
+      Світло, вода, тепло, інтернет і паркомісце є в усіх трьох — тому в порівнянні їх немає.
+      Якщо чогось не буде, повертаємо 50% вартості доби.
+    </p>
+
+    <ul class="k-list">
+
+      <li>
+        <article class="k-card">
+          <div class="k-card__body">
+            <div class="k-card__shot">
+              <p class="k-shot__img k-shot-missing k-shot-missing--box">Вітальня «Тихої Хати»: біла піч у кутку, дерев'яний стіл під вікном, ранкове світло з боку саду</p>
+              <p class="k-proof">
+                <span class="k-i k-i--sm" data-ic="check" aria-hidden="true"></span>
+                Перевірено 12.09.2026, куратором. Є дрова й генератор.
+              </p>
+            </div>
+            <h3 class="k-card__name"><a href="#">Тиха Хата</a></h3>
+            <p class="k-card__mood">Дім під вербами, де вночі чути тільки річку</p>
+            <dl class="k-facts">
+              <dt>Дорога</dt><dd>1 год 10 хв від Києва</dd>
+              <dt>Дві доби</dt><dd class="k-price">5 400 ₴</dd>
+              <dt>Де</dt><dd>Витачів, Київська область</dd>
+              <dt>Усередині</dt><dd>камін, мангал, 2 кімнати, до 4 людей</dd>
+              <dt>Збережено</dt><dd>3 листопада · ціна відтоді не мінялась</dd>
+            </dl>
+            <footer class="k-actions">
+              <a class="k-btn" href="#">
+                <span class="k-i k-i--sm" data-ic="arrow" aria-hidden="true"></span>Забронювати · 5 400 ₴</a>
+              <a class="k-btn" href="#">Подивитись оселю</a>
+              <button class="k-btn k-btn--ghost" type="button">
+                <span class="k-i k-i--sm" data-ic="heart" aria-hidden="true"></span>Прибрати зі збережених</button>
+            </footer>
+          </div>
+        </article>
+      </li>
+
+      <li>
+        <article class="k-card">
+          <div class="k-card__body">
+            <div class="k-card__shot">
+              <p class="k-shot__img k-shot-missing k-shot-missing--box">Подвір'я «Старої Груші»: чан під грушею, дрова складені попід стіною, вечірнє світло</p>
+              <p class="k-proof">
+                <span class="k-i k-i--sm" data-ic="check" aria-hidden="true"></span>
+                Перевірено 28.09.2026, куратором. Чан топиться дровами, вода з криниці.
+              </p>
+            </div>
+            <h3 class="k-card__name"><a href="#">Стара Груша</a></h3>
+            <p class="k-card__mood">Хата з чаном, де можна не розмовляти три дні</p>
+            <dl class="k-facts">
+              <dt>Дорога</dt><dd>1 год 50 хв від Києва</dd>
+              <dt>Дві доби</dt><dd class="k-price">6 800 ₴</dd>
+              <dt>Де</dt><dd>Канів, Черкаська область</dd>
+              <dt>Усередині</dt><dd>чан, піч, 1 кімната, до 2 людей</dd>
+              <dt>Збережено</dt><dd>3 листопада · доба подорожчала з 3 200 на 3 400 ₴</dd>
+            </dl>
+            <footer class="k-actions">
+              <a class="k-btn" href="#">
+                <span class="k-i k-i--sm" data-ic="arrow" aria-hidden="true"></span>Забронювати · 6 800 ₴</a>
+              <a class="k-btn" href="#">Подивитись оселю</a>
+              <button class="k-btn k-btn--ghost" type="button">
+                <span class="k-i k-i--sm" data-ic="heart" aria-hidden="true"></span>Прибрати зі збережених</button>
+            </footer>
+          </div>
+        </article>
+      </li>
+
+      <li>
+        <article class="k-card">
+          <div class="k-card__body">
+            <div class="k-card__shot">
+              <p class="k-shot__img k-shot-missing k-shot-missing--box">Кухня «Долішньої»: довгий стіл під трьома вікнами, вид на схил і ліс за ним</p>
+              <p class="k-proof">
+                <span class="k-i k-i--sm" data-ic="check" aria-hidden="true"></span>
+                Перевірено 04.10.2026, куратором. Інтернет міряли: 48 Мбіт у кухні, 12 у спальні.
+              </p>
+            </div>
+            <h3 class="k-card__name"><a href="#">Долішня</a></h3>
+            <p class="k-card__mood">Хата на схилі, де вранці видно, як туман сходить із лугу</p>
+            <dl class="k-facts">
+              <dt>Дорога</dt><dd>2 год 40 хв від Києва</dd>
+              <dt>Дві доби</dt><dd class="k-price">4 900 ₴</dd>
+              <dt>Де</dt><dd>Богуслав, Київська область</dd>
+              <dt>Усередині</dt><dd>піч, робочий стіл, 3 кімнати, до 6 людей</dd>
+              <dt>Збережено</dt><dd>27 жовтня · ціна відтоді не мінялась</dd>
+            </dl>
+            <footer class="k-actions">
+              <a class="k-btn" href="#">
+                <span class="k-i k-i--sm" data-ic="arrow" aria-hidden="true"></span>Забронювати · 4 900 ₴</a>
+              <a class="k-btn" href="#">Подивитись оселю</a>
+              <button class="k-btn k-btn--ghost" type="button">
+                <span class="k-i k-i--sm" data-ic="heart" aria-hidden="true"></span>Прибрати зі збережених</button>
+            </footer>
+          </div>
+        </article>
+      </li>
+
+    </ul>
+
+    <section class="k-panel">
+      <h2 class="k-panel__h">
+        <span class="k-i" data-ic="road" aria-hidden="true"></span>Що тут вирішує</h2>
+      <p class="k-note">Найдешевша з трьох найдальша: «Долішня» економить 500 ₴ і коштує зайвої години
+        в дорозі в кожен бік. «Стара Груша» одна бере двох, решта — більше.</p>
+      <p class="k-note">Ціни показані за дві доби, бо строк уже обрано. Переставите дати —
+        переставляться й числа.</p>
+    </section>
+
+    <section class="k-section">
+      <h2 class="k-section__h">Куди далі</h2>
+      <ul class="k-links">
+        <li><a href="#">Усі збережені списком</a></li>
+        <li><a href="#">Критерії відбору</a></li>
+        <li><a href="#">Оселі за годину від Києва</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <section class="k-actionbar" aria-label="Дія">
+    <a class="k-btn" href="#">
+      <span class="k-i k-i--sm" data-ic="arrow" aria-hidden="true"></span>Забронювати «Долішню» · 4 900 ₴</a>
+    <a class="k-btn k-btn--ghost" href="#">Поділитися порівнянням</a>
+  </section>
+
+  <nav class="k-tabbar" aria-label="Головне меню">
+    <a class="k-tab" href="#">
+      <span class="k-i k-i--lg" data-ic="home" aria-hidden="true"></span><span>Оселі</span></a>
+    <a class="k-tab" href="#">
+      <span class="k-i k-i--lg" data-ic="book" aria-hidden="true"></span><span>Журнал</span></a>
+    <a class="k-tab" href="#" aria-current="page">
+      <span class="k-tab__ic">
+        <span class="k-i k-i--lg" data-ic="heart" aria-hidden="true"></span>
+        <i class="k-badge">3</i>
+      </span><span>Збережені</span></a>
+    <a class="k-tab" href="#">
+      <span class="k-i k-i--lg" data-ic="user" aria-hidden="true"></span><span>Кабінет</span></a>
+  </nav>
+
+</div>
+
+</body>
+</html>

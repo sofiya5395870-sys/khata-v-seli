@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кнопки · дизайн-система «Хата в селі»</title>
+<meta name="description" content="Пігулка 44 px. Залита на блок одна — друга дія й далі стають контурними самі, селектором, а не уважністю того, хто пише розмітку.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232E6B45%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+
+<header class="d-top">
+  <p class="d-top__brand"><a href="index.html">Хата в селі · дизайн-система</a></p>
+  <p class="d-top__out"><a href="../../index.html">До кейсу</a> · <a href="../../ui/kit.html">Вітрина</a> · <a href="../../tokens.html">Токени</a></p>
+</header>
+
+<div class="d-wrap">
+<nav class="d-side" aria-label="Компоненти системи">
+<p class="d-side__h"><a href="index.html">Усі компоненти</a></p>
+<p class="d-side__h"><a href="patterns.html">Патерни</a></p>
+<p class="d-side__h"><a href="../examples/saved-compare.html">Екран із системи</a></p>
+<p class="d-side__h"><a href="why.html">Чому система така</a></p>
+<p class="d-side__g">Основа</p><ul class="d-side__l">
+<li><a href="base.html">Основа екрана</a></li>
+<li><a href="shell.html">Оболонка</a></li>
+<li><a href="icon.html">Іконка</a></li>
+</ul>
+<p class="d-side__g">Навігація</p><ul class="d-side__l">
+<li><a href="header.html">Шапка</a></li>
+<li><a href="tabbar.html">Нижнє меню</a></li>
+<li><a href="chips.html">Смуга чіпів</a></li>
+<li><a href="heading.html">Заголовок і лічильник</a></li>
+</ul>
+<p class="d-side__g">Оселя</p><ul class="d-side__l">
+<li><a href="card.html">Картка оселі</a></li>
+<li><a href="list.html">Список осель</a></li>
+<li><a href="facts.html">Таблиця фактів</a></li>
+<li><a href="proof.html">Смуга доказу</a></li>
+<li><a href="guarantee.html">Поле гарантії</a></li>
+</ul>
+<p class="d-side__g">Дія</p><ul class="d-side__l">
+<li><a href="button.html" aria-current="page">Кнопки</a></li>
+<li><a href="actionbar.html">Смуга дії внизу</a></li>
+</ul>
+<p class="d-side__g">Блоки</p><ul class="d-side__l">
+<li><a href="panel.html">Панель</a></li>
+<li><a href="review.html">Картка відгуку</a></li>
+</ul>
+<p class="d-side__g">Форма</p><ul class="d-side__l">
+<li><a href="field.html">Поля форми</a></li>
+</ul>
+<p class="d-side__g">Очікування</p><ul class="d-side__l">
+<li><a href="skeleton.html">Заглушка очікування</a></li>
+</ul>
+</nav>
+<main class="d-page">
+<header class="d-head">
+<p class="d-kin">Компонент</p>
+<h1>Кнопки</h1>
+<p class="d-lead">Пігулка 44 px. Залита на блок одна — друга дія й далі стають контурними самі, селектором, а не уважністю того, хто пише розмітку.</p>
+<p class="d-meta"><code>design-system/components/button.css</code><span class="d-meta__s">.k-actions · .k-btn · .k-btn--ghost</span></p>
+</header>
+<section class="d-sec" id="anatomy"><h2>Анатомія</h2>
+<div class="d-stage">
+<div class="k-screen" style="padding:var(--space-4)"><footer class="k-actions">
+  <a class="k-btn" href="#"><span class="k-i k-i--sm" data-ic="arrow" aria-hidden="true"></span>Забронювати</a>
+  <a class="k-btn" href="#">Подивитись оселю</a>
+  <button class="k-btn" type="button">Прибрати</button>
+</footer></div>
+</div>
+<dl class="d-parts">
+<dt><code>.k-actions</code></dt><dd>Підвал із діями. Рядок із проміжком 8 px, що переносить кнопки, коли не вміщаються.</dd>
+<dt><code>.k-btn</code></dt><dd>Пігулка: заливка листом, папір 14 px / 600, висота 44 px, значок ліворуч.</dd>
+<dt><code>.k-btn--ghost</code></dt><dd>Контурна: кільце всередині замість межі. Кільце не займає місця, тож контурна й залита однакової висоти стоять поруч без зсуву.</dd>
+<dt><code>.k-btn[disabled]</code></dt><dd>Недоступна: власного вигляду не має. Її глушить прозорість <code>--opacity-disabled</code> з base.css — одне правило на всі компоненти.</dd>
+</dl></section>
+<section class="d-sec" id="variants"><h2>Варіанти й розміри</h2>
+<div class="d-grid">
+<figure class="d-var"><div class="d-stage">
+<a class="k-btn" href="#"><span class="k-i k-i--sm" data-ic="arrow" aria-hidden="true"></span>Забронювати</a>
+</div><figcaption>Залита</figcaption></figure>
+<figure class="d-var"><div class="d-stage">
+<a class="k-btn k-btn--ghost" href="#">Написати Марії</a>
+</div><figcaption>Контурна</figcaption></figure>
+<figure class="d-var"><div class="d-stage">
+<button class="k-btn" type="button" disabled>Оплатити</button>
+</div><figcaption>Недоступна</figcaption></figure>
+<figure class="d-var"><div class="d-stage">
+<div class="k-screen" style="padding:var(--space-4)"><footer class="k-actions"><a class="k-btn" href="#">Забронювати</a><a class="k-btn" href="#">Подивитись оселю</a></footer></div>
+</div><figcaption>Дві в підвалі — друга гасне сама</figcaption></figure>
+<figure class="d-var"><div class="d-stage">
+<div class="k-screen" style="padding:var(--space-4)"><footer class="k-actions"><a class="k-btn k-btn--ghost" href="#">Подивитись оселю</a><a class="k-btn" href="#">Забронювати</a></footer></div>
+</div><figcaption>Контурна попереду залитою не рахується</figcaption></figure>
+</div>
+</section>
+<section class="d-sec" id="states"><h2>Стани</h2>
+<p>Усі чотири. Наведення й натиск залитої кнопки однакові: натиснутий зелений у палітрі один — це межа палітри, а не недогляд, і вона виписана замовленням у backlog.md. Контурна кнопка їх розрізняє, бо її стан малює тло, а в тла обидва щаблі є.</p>
+<div class="d-themes">
+<figure class="d-theme"><div class="d-stage"><div class="d-cells">
+<div class="d-cell"><a class="k-btn" href="#">Забронювати</a><span>спокій</span></div>
+<div class="d-cell"><a class="k-btn" href="#" data-state="hover">Забронювати</a><span>під курсором</span></div>
+<div class="d-cell"><a class="k-btn" href="#" data-state="press">Забронювати</a><span>під пальцем</span></div>
+<div class="d-cell"><a class="k-btn" href="#" data-state="focus">Забронювати</a><span>з клавіатури</span></div>
+<div class="d-cell"><a class="k-btn" href="#" data-state="off">Забронювати</a><span>недоступно</span></div>
+</div></div><figcaption>Світла тема</figcaption></figure>
+<figure class="d-theme"><div class="d-stage" data-theme="dark"><div class="d-cells">
+<div class="d-cell"><a class="k-btn" href="#">Забронювати</a><span>спокій</span></div>
+<div class="d-cell"><a class="k-btn" href="#" data-state="hover">Забронювати</a><span>під курсором</span></div>
+<div class="d-cell"><a class="k-btn" href="#" data-state="press">Забронювати</a><span>під пальцем</span></div>
+<div class="d-cell"><a class="k-btn" href="#" data-state="focus">Забронювати</a><span>з клавіатури</span></div>
+<div class="d-cell"><a class="k-btn" href="#" data-state="off">Забронювати</a><span>недоступно</span></div>
+</div></div><figcaption>Темна тема</figcaption></figure>
+</div>
+<div class="d-themes">
+<figure class="d-theme"><div class="d-stage"><div class="d-cells">
+<div class="d-cell"><a class="k-btn k-btn--ghost" href="#">Написати Марії</a><span>контурна — спокій</span></div>
+<div class="d-cell"><a class="k-btn k-btn--ghost" href="#" data-state="hover">Написати Марії</a><span>контурна — під курсором</span></div>
+<div class="d-cell"><a class="k-btn k-btn--ghost" href="#" data-state="press">Написати Марії</a><span>контурна — під пальцем</span></div>
+<div class="d-cell"><a class="k-btn k-btn--ghost" href="#" data-state="focus">Написати Марії</a><span>контурна — з клавіатури</span></div>
+<div class="d-cell"><a class="k-btn k-btn--ghost" href="#" data-state="off">Написати Марії</a><span>контурна — недоступна</span></div>
+</div></div><figcaption>Світла тема</figcaption></figure>
+<figure class="d-theme"><div class="d-stage" data-theme="dark"><div class="d-cells">
+<div class="d-cell"><a class="k-btn k-btn--ghost" href="#">Написати Марії</a><span>контурна — спокій</span></div>
+<div class="d-cell"><a class="k-btn k-btn--ghost" href="#" data-state="hover">Написати Марії</a><span>контурна — під курсором</span></div>
+<div class="d-cell"><a class="k-btn k-btn--ghost" href="#" data-state="press">Написати Марії</a><span>контурна — під пальцем</span></div>
+<div class="d-cell"><a class="k-btn k-btn--ghost" href="#" data-state="focus">Написати Марії</a><span>контурна — з клавіатури</span></div>
+<div class="d-cell"><a class="k-btn k-btn--ghost" href="#" data-state="off">Написати Марії</a><span>контурна — недоступна</span></div>
+</div></div><figcaption>Темна тема</figcaption></figure>
+</div>
+<dl class="d-parts">
+<dt><code>:hover / :active</code></dt><dd>Заливка міняється на <code>--color-action-pressed</code>. Кнопка не їде й не більшає.</dd>
+<dt><code>контурна</code></dt><dd>Наведення — <code>--bg-hover</code>, натиск — <code>--bg-pressed</code>. Кільце лишається на місці.</dd>
+<dt><code>:focus-visible</code></dt><dd>Рамка з base.css, поверх кільця контурної. Кнопка однакової висоти в усіх станах.</dd>
+<dt><code>[disabled]</code></dt><dd>Глушиться прозорістю. Залита лишається зеленою, тільки тьмяною: видно, що це та сама кнопка.</dd>
+</dl>
+</section>
+<section class="d-sec" id="when"><h2>Коли вживати</h2>
+<p>Стоїть на всіх екранах, де є дія: шістнадцять із вісімнадцяти.</p>
+<p><b>Правило одного листа.</b> На блок рівно одна залита зелена кнопка. Правило записане селектором <code>.k-btn ~ .k-btn</code>, тож діє саме собою — хто пише розмітку, про нього може не пам'ятати.</p>
+<p>Значок ніколи не стоїть у кнопці сам. Підпис несе дію, значок її лише пришвидшує.</p>
+</section>
+<section class="d-sec" id="rules"><h2>Правило і антиправило</h2><div class="d-pair">
+<section class="d-rule d-rule--yes"><h3>Так</h3><div class="d-stage">
+<div class="k-screen" style="padding:var(--space-4)"><footer class="k-actions"><a class="k-btn" href="#"><span class="k-i k-i--sm" data-ic="arrow" aria-hidden="true"></span>Забронювати</a><a class="k-btn" href="#">Подивитись оселю</a></footer></div>
+</div><p>Головна дія залита, решта — контурні. Акцент витрачається один раз і на те, по що людина прийшла.</p></section>
+<section class="d-rule d-rule--no"><h3>Не так</h3><div class="d-stage">
+<div class="k-screen" style="padding:var(--space-4)"><ul class="k-links"><li><a href="#">Витачів</a></li><li><a href="#">Канів</a></li><li><a href="#">Богуслав</a></li></ul></div>
+</div><p>Перехід між розділами — це посилання, а не кнопка. Кнопка означає дію з наслідком: забронювати, надіслати, прибрати.</p></section>
+</div></section>
+</main>
+</div>
+
+<footer class="d-foot">
+  <p>Компоненти на цих сторінках малює той самий <code>design-system/index.css</code>, що й продукт. Це не знімки й не копії коду: якщо система зміниться, зміниться й ця сторінка.</p>
+</footer>
+
+</body>
+</html>

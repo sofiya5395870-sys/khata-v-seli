@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дизайн-система «Хата в селі»</title>
+<meta name="description" content="Вісімнадцять компонентів системи «Хата в селі», кожен — живим, тим самим кодом, що й продукт.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232E6B45%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+
+<header class="d-top">
+  <p class="d-top__brand"><a href="index.html">Хата в селі · дизайн-система</a></p>
+  <p class="d-top__out"><a href="../../index.html">До кейсу</a> · <a href="../../ui/kit.html">Вітрина</a> · <a href="../../tokens.html">Токени</a></p>
+</header>
+
+<div class="d-wrap">
+<nav class="d-side" aria-label="Компоненти системи">
+<p class="d-side__h"><a href="index.html" aria-current="page">Усі компоненти</a></p>
+<p class="d-side__h"><a href="patterns.html">Патерни</a></p>
+<p class="d-side__h"><a href="../examples/saved-compare.html">Екран із системи</a></p>
+<p class="d-side__h"><a href="why.html">Чому система така</a></p>
+<p class="d-side__g">Основа</p><ul class="d-side__l">
+<li><a href="base.html">Основа екрана</a></li>
+<li><a href="shell.html">Оболонка</a></li>
+<li><a href="icon.html">Іконка</a></li>
+</ul>
+<p class="d-side__g">Навігація</p><ul class="d-side__l">
+<li><a href="header.html">Шапка</a></li>
+<li><a href="tabbar.html">Нижнє меню</a></li>
+<li><a href="chips.html">Смуга чіпів</a></li>
+<li><a href="heading.html">Заголовок і лічильник</a></li>
+</ul>
+<p class="d-side__g">Оселя</p><ul class="d-side__l">
+<li><a href="card.html">Картка оселі</a></li>
+<li><a href="list.html">Список осель</a></li>
+<li><a href="facts.html">Таблиця фактів</a></li>
+<li><a href="proof.html">Смуга доказу</a></li>
+<li><a href="guarantee.html">Поле гарантії</a></li>
+</ul>
+<p class="d-side__g">Дія</p><ul class="d-side__l">
+<li><a href="button.html">Кнопки</a></li>
+<li><a href="actionbar.html">Смуга дії внизу</a></li>
+</ul>
+<p class="d-side__g">Блоки</p><ul class="d-side__l">
+<li><a href="panel.html">Панель</a></li>
+<li><a href="review.html">Картка відгуку</a></li>
+</ul>
+<p class="d-side__g">Форма</p><ul class="d-side__l">
+<li><a href="field.html">Поля форми</a></li>
+</ul>
+<p class="d-side__g">Очікування</p><ul class="d-side__l">
+<li><a href="skeleton.html">Заглушка очікування</a></li>
+</ul>
+</nav>
+<main class="d-page">
+<header class="d-head">
+<p class="d-kin">Крок 9 · дизайн-система</p>
+<h1>Вісімнадцять компонентів</h1>
+<p class="d-lead">Усе, з чого складаються сорок дві сторінки продукту. Нижче кожен компонент стоїть живим — його малює той самий <code>design-system/index.css</code>, що й продукт, а не знімок і не копія коду.</p>
+<p class="d-meta"><code>design-system/index.css</code><span class="d-meta__s">tokens.css + components/ одним пакетом</span></p>
+</header>
+<section class="d-sec"><h2>Як це підключити</h2>
+<p>Сторінка підключає один файл — і дістає значення й компоненти разом:</p>
+<div class="d-stage"><p style="margin:0;font-family:ui-monospace,Menlo,monospace;font-size:var(--type-sm)">&lt;link rel="stylesheet" href="design-system/index.css"&gt;</p></div>
+<p style="margin-top:var(--space-4)">Усередині <code>index.css</code> лежить два рядки: спершу <code>tokens.css</code> зі значеннями, потім <code>components/index.css</code> з класами. Порядок не переставляється — компонент, який прочитає роль раніше, ніж її оголосили, мовчки візьме порожнечу.</p>
+<p>Далі екран починається з <code>.k-screen</code>, і всередину нього стають компоненти. Нове питання розробника, яке не про клас, а про те, чому система саме така, — на сторінці <a href="why.html">Чому система така</a>.</p>
+</section>
+<section class="d-sec"><h2>Основа</h2><div class="d-show">
+<figure class="d-item">
+<h3><a href="base.html">Основа екрана</a></h3>
+<div class="d-stage">
+<div class="k-screen" style="min-height:160px">
+  <p style="margin:var(--space-4)">Текст на полотні. Спробуйте <b>виділити цей рядок</b> — виділення теж належить системі.</p>
+  <p style="margin:0 var(--space-4) var(--space-4)"><a class="k-btn k-btn--ghost" href="#">Перейдіть сюди клавішею Tab</a></p>
+</div>
+</div>
+<p>Полотно, на якому стоїть усе інше. Задає тон сторінки, шрифт, порядок блоків згори вниз, вигляд виділення, межу фокуса й те, як глушиться недоступне.</p>
+</figure>
+<figure class="d-item d-item--wide">
+<h3><a href="shell.html">Оболонка</a></h3>
+<div class="d-stage d-stage--phone">
+<iframe src="frames/f-402fa26b.html" title="Зразок системи на ширині телефона, 390 px" height="300" loading="lazy"></iframe>
+</div>
+<p>Те, як система переставляє себе на телефоні. Власних елементів не має — тільки правила, за якими міняються інші.</p>
+</figure>
+<figure class="d-item">
+<h3><a href="icon.html">Іконка</a></h3>
+<div class="d-stage">
+<p style="display:flex;gap:var(--space-4);align-items:center;margin:0;font-family:var(--font-text)">
+  <span class="k-i" data-ic="shield" aria-hidden="true"></span>
+  <span class="k-i" data-ic="check" aria-hidden="true"></span>
+  <span class="k-i" data-ic="clock" aria-hidden="true"></span>
+  <span class="k-i" data-ic="alert" aria-hidden="true"></span>
+  <span class="k-i" data-ic="heart" aria-hidden="true"></span>
+  <span class="k-i" data-ic="map" aria-hidden="true"></span>
+  <span class="k-i" data-ic="key" aria-hidden="true"></span>
+  <span class="k-i" data-ic="road" aria-hidden="true"></span>
+  <span class="k-i" data-ic="chat" aria-hidden="true"></span>
+</p>
+</div>
+<p>Сімнадцять значків набору Solar у накресленні bold. Ставляться маскою й беруть колір із тексту, при якому стоять.</p>
+</figure>
+</div></section>
+<section class="d-sec"><h2>Навігація</h2><div class="d-show">
+<figure class="d-item d-item--wide">
+<h3><a href="header.html">Шапка</a></h3>
+<div class="d-stage">
+<div class="k-screen"><header class="k-header">
+  <span class="k-header__brand">Хата в селі</span>
+  <nav class="k-nav" aria-label="Головне меню"><ul>
+    <li><a href="#" aria-current="page">Оселі</a></li><li><a href="#">Журнал</a></li></ul></nav>
+  <nav class="k-util" aria-label="Кабінет і мова"><ul>
+    <li><a href="#">Збережені · 2</a></li><li><a href="#">Кабінет</a></li>
+    <li><a href="#" aria-label="Switch to English">English</a></li></ul></nav>
+  <p class="k-query">Київ · 7–9 листопада · 2 людини · 2 доби</p>
+</header></div>
+</div>
+<p>Два шари: марка з меню згори, рядок запиту під ними. Не приклеюється — приклеєна смуга чіпів, і двом липким смугам на екрані тісно.</p>
+</figure>
+<figure class="d-item d-item--wide">
+<h3><a href="tabbar.html">Нижнє меню</a></h3>
+<div class="d-stage d-stage--phone">
+<iframe src="frames/f-c297231e.html" title="Зразок системи на ширині телефона, 390 px" height="92" loading="lazy"></iframe>
+</div>
+<p>Чотири пункти, приклеєні донизу телефона. Сітка з рівних часток — жирний підпис активного пункту не розштовхує сусідів.</p>
+</figure>
+<figure class="d-item d-item--wide">
+<h3><a href="chips.html">Смуга чіпів</a></h3>
+<div class="d-stage">
+<div class="k-screen"><section class="k-chips" aria-label="Критерії відбору">
+  <button class="k-chip k-chip--pinned k-chip--on" type="button">7–9 листопада · 2 людини</button>
+  <button class="k-chip k-chip--on" type="button">до 2 годин від Києва</button>
+  <button class="k-chip" type="button">з чаном</button>
+  <button class="k-chip" type="button">Розповіді господарів · 2</button>
+  <button class="k-chip k-chip--view" type="button"><span class="k-i k-i--sm" data-ic="map" aria-hidden="true"></span>Мапа</button>
+</section></div>
+</div>
+<p>Фільтри пігулками, приклеєні до верху екрана. Обране позначене галочкою, закріплене — кантом; це дві різні властивості й вони можуть стояти разом.</p>
+</figure>
+<figure class="d-item">
+<h3><a href="heading.html">Заголовок і лічильник</a></h3>
+<div class="d-stage">
+<div class="k-screen">
+  <h1 class="k-h1">Оселі</h1>
+  <p class="k-count"><strong>3 оселі</strong> зі знятими фільтрами — 12. Фільтр «до 2 годин від Києва» ховає 9 осель.</p>
+  <section class="k-section">
+    <h2 class="k-section__h">Місцевості</h2>
+    <ul class="k-links"><li><a href="#">Витачів</a></li><li><a href="#">Канів</a></li><li><a href="#">Богуслав</a></li></ul>
+  </section>
+</div>
+</div>
+<p>Перші два рядки екрана: що це за розділ і скільки в ньому всього. Сюди ж — службовий розділ і перелік виходів посиланнями.</p>
+</figure>
+</div></section>
+<section class="d-sec"><h2>Оселя</h2><div class="d-show">
+<figure class="d-item">
+<h3><a href="card.html">Картка оселі</a></h3>
+<div class="d-stage">
+<div class="k-screen" style="padding:var(--space-4);max-width:420px"><article class="k-card">
+  <div class="k-card__body">
+    <div class="k-card__shot"><p class="k-shot__img k-shot-missing k-shot-missing--box">Вітальня «Тихої Хати»: біла піч у кутку, дерев'яний стіл під вікном, ранкове світло з боку саду</p>
+      <p class="k-proof"><span class="k-i k-i--sm" data-ic="check" aria-hidden="true"></span>
+        Перевірено 12.09.2026, куратором. Є дрова й генератор.</p>
+    </div>
+    <h3 class="k-card__name"><a href="#">Тиха Хата</a></h3>
+    <p class="k-card__mood">Дім під вербами, де вночі чути тільки річку</p>
+    <dl class="k-facts">
+      <dt>Де</dt><dd>Витачів, Київська область</dd>
+      <dt>Дорога</dt><dd>1 год 10 хв від Києва</dd>
+      <dt>Ціна</dt><dd class="k-price">2 700 ₴ за добу</dd>
+      <dt>Зручності</dt><dd>камін, мангал, 2 кімнати, до 4 людей</dd>
+    </dl>
+    <footer class="k-actions">
+      <a class="k-btn" href="#"><span class="k-i k-i--sm" data-ic="arrow" aria-hidden="true"></span>Забронювати</a>
+      <a class="k-btn" href="#">Подивитись оселю</a>
+    </footer>
+  </div>
+</article></div>
+</div>
+<p>Єдиний елемент системи з кантом. Кант обводить рівно те, за що платформа відповідає грошима.</p>
+</figure>
+<figure class="d-item d-item--wide">
+<h3><a href="list.html">Список осель</a></h3>
+<div class="d-stage">
+<div class="k-screen"><ul class="k-list"><li><article class="k-card">
+  <div class="k-card__body">
+    <div class="k-card__shot"><p class="k-shot__img k-shot-missing k-shot-missing--box">Вітальня «Тихої Хати»: біла піч у кутку, дерев'яний стіл під вікном, ранкове світло з боку саду</p>
+      <p class="k-proof"><span class="k-i k-i--sm" data-ic="check" aria-hidden="true"></span>
+        Перевірено 12.09.2026, куратором. Є дрова й генератор.</p>
+    </div>
+    <h3 class="k-card__name"><a href="#">Тиха Хата</a></h3>
+    <p class="k-card__mood">Дім під вербами, де вночі чути тільки річку</p>
+    <dl class="k-facts">
+      <dt>Де</dt><dd>Витачів, Київська область</dd>
+      <dt>Дорога</dt><dd>1 год 10 хв від Києва</dd>
+      <dt>Ціна</dt><dd class="k-price">2 700 ₴ за добу</dd>
+      <dt>Зручності</dt><dd>камін, мангал, 2 кімнати, до 4 людей</dd>
+    </dl>
+    <footer class="k-actions">
+      <a class="k-btn" href="#"><span class="k-i k-i--sm" data-ic="arrow" aria-hidden="true"></span>Забронювати</a>
+      <a class="k-btn" href="#">Подивитись оселю</a>
+    </footer>
+  </div>
+</article></li><li><article class="k-card">
+  <div class="k-card__body">
+    <div class="k-card__shot"><p class="k-shot__img k-shot-missing k-shot-missing--box">Вітальня «Тихої Хати»: біла піч у кутку, дерев'яний стіл під вікном, ранкове світло з боку саду</p>
+      <p class="k-proof"><span class="k-i k-i--sm" data-ic="check" aria-hidden="true"></span>
+        Перевірено 12.09.2026, куратором. Є дрова й генератор.</p>
+    </div>
+    <h3 class="k-card__name"><a href="#">Стара Груша</a></h3>
+    <p class="k-card__mood">Хата з чаном, де можна не розмовляти три дні</p>
+    <dl class="k-facts">
+      <dt>Де</dt><dd>Витачів, Київська область</dd>
+      <dt>Дорога</dt><dd>1 год 10 хв від Києва</dd>
+      <dt>Ціна</dt><dd class="k-price">3 400 ₴ за добу</dd>
+      <dt>Зручності</dt><dd>камін, мангал, 2 кімнати, до 4 людей</dd>
+    </dl>
+    <footer class="k-actions">
+      <a class="k-btn" href="#"><span class="k-i k-i--sm" data-ic="arrow" aria-hidden="true"></span>Забронювати</a>
+      <a class="k-btn" href="#">Подивитись оселю</a>
+    </footer>
+  </div>
+</article></li></ul></div>
+</div>
+<p>Сітка, у якій стоять картки. Одна колонка на телефоні, дві на планшеті, три на десктопі — і картки в ряду рівної висоти.</p>
+</figure>
+<figure class="d-item">
+<h3><a href="facts.html">Таблиця фактів</a></h3>
+<div class="d-stage">
+<div class="k-screen" style="padding:var(--space-4);max-width:420px"><dl class="k-facts">
+  <dt>Де</dt><dd>Витачів, Київська область</dd>
+  <dt>Дорога</dt><dd>1 год 10 хв від Києва</dd>
+  <dt>Ціна</dt><dd class="k-price">2 700 ₴ за добу</dd>
+  <dt>Зручності</dt><dd>камін, мангал, 2 кімнати, до 4 людей</dd>
+</dl></div>
+</div>
+<p>Два стовпці: підпис і значення. Цифри табличні, тому ціни в сусідніх картках стоять одна під одною й порівнюються очима.</p>
+</figure>
+<figure class="d-item">
+<h3><a href="proof.html">Смуга доказу</a></h3>
+<div class="d-stage">
+<div class="k-screen" style="padding:var(--space-4);max-width:420px"><div class="k-card"><div class="k-card__body"><div class="k-card__shot"><p class="k-shot__img k-shot-missing k-shot-missing--box">Вітальня «Тихої Хати»: біла піч у кутку, дерев'яний стіл під вікном, ранкове світло з боку саду</p>
+  <p class="k-proof"><span class="k-i k-i--sm" data-ic="check" aria-hidden="true"></span>
+    Перевірено 12.09.2026, куратором. Є дрова й генератор.</p></div></div></div></div>
+</div>
+<p>Те, чим продукт відповідає на головне обмеження: чат відкривається після оплати, спитати нема в кого — доказ мусить працювати мовчки.</p>
+</figure>
+<figure class="d-item">
+<h3><a href="guarantee.html">Поле гарантії</a></h3>
+<div class="d-stage">
+<div class="k-screen"><p class="k-guarantee">
+  <span class="k-i" data-ic="shield" aria-hidden="true"></span>
+  Світло, вода, тепло, інтернет і паркомісце є в кожній оселі — це гарантія, а не фільтр.
+  Якщо чогось не буде, повертаємо 50% вартості доби.
+</p></div>
+</div>
+<p>Смуга на траві над списком: що є в кожній оселі й що буде, якщо чогось не буде. Власний компонент продукту.</p>
+</figure>
+</div></section>
+<section class="d-sec"><h2>Дія</h2><div class="d-show">
+<figure class="d-item">
+<h3><a href="button.html">Кнопки</a></h3>
+<div class="d-stage">
+<div class="k-screen" style="padding:var(--space-4)"><footer class="k-actions">
+  <a class="k-btn" href="#"><span class="k-i k-i--sm" data-ic="arrow" aria-hidden="true"></span>Забронювати</a>
+  <a class="k-btn" href="#">Подивитись оселю</a>
+  <button class="k-btn" type="button">Прибрати</button>
+</footer></div>
+</div>
+<p>Пігулка 44 px. Залита на блок одна — друга дія й далі стають контурними самі, селектором, а не уважністю того, хто пише розмітку.</p>
+</figure>
+<figure class="d-item d-item--wide">
+<h3><a href="actionbar.html">Смуга дії внизу</a></h3>
+<div class="d-stage">
+<div class="k-screen" style="min-height:160px">
+  <p style="margin:var(--space-4);color:var(--text-muted)">Вміст екрана прокручується, смуга лишається.</p>
+  <section class="k-actionbar" aria-label="Дія">
+    <a class="k-btn" href="#"><span class="k-i k-i--sm" data-ic="arrow" aria-hidden="true"></span>Забронювати · 5 400 ₴</a>
+    <a class="k-btn k-btn--ghost" href="#">Написати Марії</a>
+  </section>
+</div>
+</div>
+<p>Приклеєна донизу смуга з головною дією екрана. Папір, волосінь згори, одна залита кнопка.</p>
+</figure>
+</div></section>
+<section class="d-sec"><h2>Блоки</h2><div class="d-show">
+<figure class="d-item">
+<h3><a href="panel.html">Панель</a></h3>
+<div class="d-stage">
+<div class="k-screen" style="padding-top:var(--space-4)"><section class="k-panel">
+  <h2 class="k-panel__h"><span class="k-i" data-ic="check" aria-hidden="true"></span>Хто господиня</h2>
+  <p class="k-note">Марія живе в сусідньому дворі. Ключі віддає сама, показує, де дрова,
+    і більше не заходить, поки ви не попросите.</p>
+  <footer class="k-actions"><a class="k-btn k-btn--ghost" href="#">Написати Марії</a></footer>
+</section></div>
+</div>
+<p>Та сама форма, що картка оселі, але волосінь замість канта: за панель ніхто 50% доби не повертає. Нею говорять повідомлення, порожні стани й блоки кабінету.</p>
+</figure>
+<figure class="d-item">
+<h3><a href="review.html">Картка відгуку</a></h3>
+<div class="d-stage">
+<div class="k-screen" style="padding:var(--space-4);max-width:520px"><article class="k-review">
+  <h3 class="k-review__name">Олена, листопад 2026</h3>
+  <p class="k-review__text">Приїхали втомлені, думали поспимо і поїдемо. Залишились на три доби. Піч справді топиться, Марія показала як. Вночі чути річку, як і написано.</p>
+</article></div>
+</div>
+<p>Відгук гостя. Текст пишуть люди, і ми його не правимо — тому тут немає ні обрізання, ні трьох крапок.</p>
+</figure>
+</div></section>
+<section class="d-sec"><h2>Форма</h2><div class="d-show">
+<figure class="d-item d-item--wide">
+<h3><a href="field.html">Поля форми</a></h3>
+<div class="d-stage">
+<div class="k-screen" style="padding:var(--space-4)"><div class="k-row k-row--3">
+  <p class="k-field"><label class="k-label" for="d1">Заїзд</label><input class="k-input" id="d1" type="text" value="7 листопада"></p>
+  <p class="k-field"><label class="k-label" for="d2">Виїзд</label><input class="k-input" id="d2" type="text" value="9 листопада"></p>
+  <p class="k-field"><label class="k-label" for="d3">Людей</label>
+    <select class="k-input" id="d3"><option>2</option><option>3</option><option>4</option></select></p>
+</div></div>
+</div>
+<p>Поле, підпис над ним і рядок помилки під ним. Висота 44 px, текст 16 px — кегль, на якому мобільні браузери не наближають поле.</p>
+</figure>
+</div></section>
+<section class="d-sec"><h2>Очікування</h2><div class="d-show">
+<figure class="d-item">
+<h3><a href="skeleton.html">Заглушка очікування</a></h3>
+<div class="d-stage">
+<div class="k-screen" style="padding:var(--space-4);max-width:400px"><div class="k-skel-card">
+  <p class="k-skel-card__shot"></p>
+  <p class="k-skel k-skel--h k-skel--60"></p>
+  <p class="k-skel k-skel--80"></p>
+  <p class="k-skel k-skel--40"></p>
+</div></div>
+</div>
+<p>Повторює форму справжньої картки й тримає її висоту — інакше список стрибне, коли прийдуть дані.</p>
+</figure>
+</div></section>
+</main>
+</div>
+
+<footer class="d-foot">
+  <p>Компоненти на цих сторінках малює той самий <code>design-system/index.css</code>, що й продукт. Це не знімки й не копії коду: якщо система зміниться, зміниться й ця сторінка.</p>
+</footer>
+
+</body>
+</html>

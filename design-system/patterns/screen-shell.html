@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Патерн · Каркас екрана</title>
+<link rel="stylesheet" href="../index.css">
+</head>
+
+<!--
+  ПАТЕРН · Каркас екрана
+  Шапка згори, вміст посередині, нижнє меню знизу. Нічого більше: усе, чим екран відрізняється від сусіда, стає в середину.
+
+  Стоїть на: усі 18 екранів (42 сторінки).
+  Зібраний з компонентів: Шапка, Оболонка, Нижнє меню.
+  Власних стилів не має й не може мати: файл підключає тільки
+  design-system/index.css. Якщо патернові знадобився новий вигляд —
+  це замовлення компонентові, а не виняток тут.
+
+  Що в ньому вирішено:
+    · Шапка не приклеєна, нижнє меню — приклеєне. Від 700 px меню знизу зникає, і його роботу бере на себе .k-nav у шапці: дві навігації ніколи не стоять разом.
+    · Рядок запиту в шапці стоїть тільки там, де видача залежить від запиту. На Головній його немає.
+
+  Коли брати не патерн, а окремі компоненти:
+  Окремо шапку чи нижнє меню беруть лише для показу — на справжньому екрані вони ходять парою, і пара ця тут.
+
+  Розмітка нижче — і є патерн. Її копіюють цілою, а потім міняють текст.
+-->
+
+<body>
+
+<div class="k-screen">
+  <header class="k-header">
+    <span class="k-header__brand">Хата в селі</span>
+    <nav class="k-nav" aria-label="Головне меню">
+      <ul>
+        <li><a href="#" aria-current="page">Оселі</a></li>
+        <li><a href="#">Журнал</a></li>
+      </ul>
+    </nav>
+    <nav class="k-util" aria-label="Кабінет і мова">
+      <ul>
+        <li><a href="#">Збережені · 2</a></li>
+        <li><a href="#">Кабінет</a></li>
+        <li><a href="#" aria-label="Switch to English">English</a></li>
+      </ul>
+    </nav>
+    <p class="k-query">Київ · 7–9 листопада · 2 людини · 2 доби</p>
+  </header>
+  <main class="k-main">
+    <h1 class="k-h1">Оселі</h1>
+    <p class="k-count">
+      <strong>3 оселі</strong>
+      зі знятими фільтрами — 12. Фільтр «до 2 годин від Києва» ховає 9 осель.
+    </p>
+  </main>
+  <nav class="k-tabbar" aria-label="Головне меню">
+    <a class="k-tab" href="#" aria-current="page">
+      <span class="k-i k-i--lg" data-ic="home" aria-hidden="true"></span>
+      <span>Оселі</span>
+    </a>
+    <a class="k-tab" href="#">
+      <span class="k-i k-i--lg" data-ic="book" aria-hidden="true"></span>
+      <span>Журнал</span>
+    </a>
+    <a class="k-tab" href="#">
+      <span class="k-tab__ic">
+        <span class="k-i k-i--lg" data-ic="heart" aria-hidden="true"></span>
+        <i class="k-badge">2</i>
+      </span>
+      <span>Збережені</span>
+    </a>
+    <a class="k-tab" href="#">
+      <span class="k-i k-i--lg" data-ic="user" aria-hidden="true"></span>
+      <span>Кабінет</span>
+    </a>
+  </nav>
+</div>
+
+</body>
+</html>

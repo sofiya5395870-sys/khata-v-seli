@@ -25,9 +25,18 @@
   color: var(--text-muted); font-size: var(--type-xs); line-height: 1.2;
   text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+/* Наведення й натиск — тлом у межах підкладки, яка в пункту вже є.
+   Пункт під курсором не піднімається й не більшає: смуга знизу мусить
+   лишатись рівною, інакше чотири колонки почнуть стрибати. */
+.k-tab:hover,  .k-tab[data-state~="hover"] { background: var(--bg-hover); }
+.k-tab:active, .k-tab[data-state~="press"] { background: var(--bg-pressed); }
 .k-tab[aria-current="page"] {
   color: var(--color-current); background: var(--bg-current); font-weight: var(--weight-semi);
 }
+/* Поточний пункт під курсором лишається поточним: трава не світлішає
+   до верби, інакше наведення читалось би як «ви вже не тут». */
+.k-tab[aria-current="page"]:hover,  .k-tab[aria-current="page"][data-state~="hover"] { background: var(--bg-current); }
+.k-tab[aria-current="page"]:active, .k-tab[aria-current="page"][data-state~="press"] { background: var(--bg-pressed); }
 .k-tab__ic { position: relative; display: block; }
 /* Лічильник — контуром, не заливкою: акцент витрачається на дію. */
 .k-badge {

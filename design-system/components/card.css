@@ -54,7 +54,8 @@
   letter-spacing: var(--tracking-head); color: var(--text-primary);
 }
 .k-card__name a { color: inherit; text-decoration: none; }
-.k-card__name a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.k-card__name a:hover,  .k-card__name a[data-state~="hover"] { text-decoration: underline; text-underline-offset: 3px; }
+.k-card__name a:active, .k-card__name a[data-state~="press"] { color: var(--color-action-pressed); }
 .k-card__mood {
   grid-area: line; margin: 0;
   color: var(--text-muted); font-size: var(--type-sm);

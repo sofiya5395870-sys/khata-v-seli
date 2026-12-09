@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Поле гарантії · дизайн-система «Хата в селі»</title>
+<meta name="description" content="Смуга на траві над списком: що є в кожній оселі й що буде, якщо чогось не буде. Власний компонент продукту.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232E6B45%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+
+<header class="d-top">
+  <p class="d-top__brand"><a href="index.html">Хата в селі · дизайн-система</a></p>
+  <p class="d-top__out"><a href="../../index.html">До кейсу</a> · <a href="../../ui/kit.html">Вітрина</a> · <a href="../../tokens.html">Токени</a></p>
+</header>
+
+<div class="d-wrap">
+<nav class="d-side" aria-label="Компоненти системи">
+<p class="d-side__h"><a href="index.html">Усі компоненти</a></p>
+<p class="d-side__h"><a href="patterns.html">Патерни</a></p>
+<p class="d-side__h"><a href="../examples/saved-compare.html">Екран із системи</a></p>
+<p class="d-side__h"><a href="why.html">Чому система така</a></p>
+<p class="d-side__g">Основа</p><ul class="d-side__l">
+<li><a href="base.html">Основа екрана</a></li>
+<li><a href="shell.html">Оболонка</a></li>
+<li><a href="icon.html">Іконка</a></li>
+</ul>
+<p class="d-side__g">Навігація</p><ul class="d-side__l">
+<li><a href="header.html">Шапка</a></li>
+<li><a href="tabbar.html">Нижнє меню</a></li>
+<li><a href="chips.html">Смуга чіпів</a></li>
+<li><a href="heading.html">Заголовок і лічильник</a></li>
+</ul>
+<p class="d-side__g">Оселя</p><ul class="d-side__l">
+<li><a href="card.html">Картка оселі</a></li>
+<li><a href="list.html">Список осель</a></li>
+<li><a href="facts.html">Таблиця фактів</a></li>
+<li><a href="proof.html">Смуга доказу</a></li>
+<li><a href="guarantee.html" aria-current="page">Поле гарантії</a></li>
+</ul>
+<p class="d-side__g">Дія</p><ul class="d-side__l">
+<li><a href="button.html">Кнопки</a></li>
+<li><a href="actionbar.html">Смуга дії внизу</a></li>
+</ul>
+<p class="d-side__g">Блоки</p><ul class="d-side__l">
+<li><a href="panel.html">Панель</a></li>
+<li><a href="review.html">Картка відгуку</a></li>
+</ul>
+<p class="d-side__g">Форма</p><ul class="d-side__l">
+<li><a href="field.html">Поля форми</a></li>
+</ul>
+<p class="d-side__g">Очікування</p><ul class="d-side__l">
+<li><a href="skeleton.html">Заглушка очікування</a></li>
+</ul>
+</nav>
+<main class="d-page">
+<header class="d-head">
+<p class="d-kin">Компонент</p>
+<h1>Поле гарантії</h1>
+<p class="d-lead">Смуга на траві над списком: що є в кожній оселі й що буде, якщо чогось не буде. Власний компонент продукту.</p>
+<p class="d-meta"><code>design-system/components/guarantee.css</code><span class="d-meta__s">.k-guarantee</span></p>
+</header>
+<section class="d-sec" id="anatomy"><h2>Анатомія</h2>
+<div class="d-stage">
+<div class="k-screen"><p class="k-guarantee">
+  <span class="k-i" data-ic="shield" aria-hidden="true"></span>
+  Світло, вода, тепло, інтернет і паркомісце є в кожній оселі — це гарантія, а не фільтр.
+  Якщо чогось не буде, повертаємо 50% вартості доби.
+</p></div>
+</div>
+<dl class="d-parts">
+<dt><code>.k-guarantee</code></dt><dd>Смуга: трава, радіус 10 px, чорнило 16 px. Ширина обмежена мірою читання — це смуга, а не плашка на всю сторінку.</dd>
+<dt><code>.k-i[data-ic="shield"]</code></dt><dd>Щит листом. Як і скрізь, значок дублює текст і один нічого не несе.</dd>
+</dl></section>
+<section class="d-sec" id="variants"><h2>Варіанти й розміри</h2>
+<div class="d-grid">
+<figure class="d-var"><div class="d-stage">
+<div class="k-screen"><p class="k-guarantee"><span class="k-i" data-ic="shield" aria-hidden="true"></span>Світло, вода, тепло, інтернет і паркомісце є в кожній оселі — це гарантія, а не фільтр.</p></div>
+</div><figcaption>Над списком</figcaption></figure>
+<figure class="d-var"><div class="d-stage">
+<div class="k-screen"><p class="k-guarantee"><span class="k-i" data-ic="shield" aria-hidden="true"></span>Якщо чогось із гарантованого не буде, повернемо 1 350 ₴ — половину вартості доби.</p></div>
+</div><figcaption>В оселі, із сумою</figcaption></figure>
+</div>
+</section>
+<section class="d-sec" id="states"><h2>Стани</h2>
+<p class="d-empty">Поле гарантії нічого не робить — воно повідомляє. Натиснути на ньому нема на що, тож станів у нього немає.</p>
+</section>
+<section class="d-sec" id="when"><h2>Коли вживати</h2>
+<p>Стоїть на дев'яти екранах, і скрізь — <b>над</b> тим, про що говорить: третім елементом після заголовка й лічильника, а не дрібним у підвалі.</p>
+<p>Трава каже те, чого не каже текст: це <b>дано, а не вибрано</b>. Гарантований набір не можна зняти фільтром, бо він є всюди.</p>
+<p>Одне поле на екран. Коли гарантія повторювалась у кожній картці, вона переставала читатись як обіцянка платформи й ставала властивістю оселі.</p>
+</section>
+<section class="d-sec" id="rules"><h2>Правило і антиправило</h2><div class="d-pair">
+<section class="d-rule d-rule--yes"><h3>Так</h3><div class="d-stage">
+<div class="k-screen"><h1 class="k-h1">Оселі</h1><p class="k-count"><strong>3 оселі</strong></p><p class="k-guarantee"><span class="k-i" data-ic="shield" aria-hidden="true"></span>Світло, вода, тепло, інтернет і паркомісце є в кожній оселі. Якщо чогось не буде, повертаємо 50% вартості доби.</p></div>
+</div><p>Обіцянка названа механізмом, числом і наслідком — і стоїть до того, як людина почала вибирати.</p></section>
+<section class="d-rule d-rule--no"><h3>Не так</h3><div class="d-stage">
+<div class="k-screen"><p class="k-proof k-proof--flat"><span class="k-i k-i--sm" data-ic="check" aria-hidden="true"></span>Перевірено 12.09.2026, куратором. Є дрова й генератор.</p></div>
+</div><p>Про цю конкретну оселю говорить смуга доказу — з датою й автором. Поле гарантії говорить про всі одразу, тому воно одне й стоїть вище.</p></section>
+</div></section>
+</main>
+</div>
+
+<footer class="d-foot">
+  <p>Компоненти на цих сторінках малює той самий <code>design-system/index.css</code>, що й продукт. Це не знімки й не копії коду: якщо система зміниться, зміниться й ця сторінка.</p>
+</footer>
+
+</body>
+</html>

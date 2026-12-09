@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нижнє меню · дизайн-система «Хата в селі»</title>
+<meta name="description" content="Чотири пункти, приклеєні донизу телефона. Сітка з рівних часток — жирний підпис активного пункту не розштовхує сусідів.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232E6B45%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+
+<header class="d-top">
+  <p class="d-top__brand"><a href="index.html">Хата в селі · дизайн-система</a></p>
+  <p class="d-top__out"><a href="../../index.html">До кейсу</a> · <a href="../../ui/kit.html">Вітрина</a> · <a href="../../tokens.html">Токени</a></p>
+</header>
+
+<div class="d-wrap">
+<nav class="d-side" aria-label="Компоненти системи">
+<p class="d-side__h"><a href="index.html">Усі компоненти</a></p>
+<p class="d-side__h"><a href="patterns.html">Патерни</a></p>
+<p class="d-side__h"><a href="../examples/saved-compare.html">Екран із системи</a></p>
+<p class="d-side__h"><a href="why.html">Чому система така</a></p>
+<p class="d-side__g">Основа</p><ul class="d-side__l">
+<li><a href="base.html">Основа екрана</a></li>
+<li><a href="shell.html">Оболонка</a></li>
+<li><a href="icon.html">Іконка</a></li>
+</ul>
+<p class="d-side__g">Навігація</p><ul class="d-side__l">
+<li><a href="header.html">Шапка</a></li>
+<li><a href="tabbar.html" aria-current="page">Нижнє меню</a></li>
+<li><a href="chips.html">Смуга чіпів</a></li>
+<li><a href="heading.html">Заголовок і лічильник</a></li>
+</ul>
+<p class="d-side__g">Оселя</p><ul class="d-side__l">
+<li><a href="card.html">Картка оселі</a></li>
+<li><a href="list.html">Список осель</a></li>
+<li><a href="facts.html">Таблиця фактів</a></li>
+<li><a href="proof.html">Смуга доказу</a></li>
+<li><a href="guarantee.html">Поле гарантії</a></li>
+</ul>
+<p class="d-side__g">Дія</p><ul class="d-side__l">
+<li><a href="button.html">Кнопки</a></li>
+<li><a href="actionbar.html">Смуга дії внизу</a></li>
+</ul>
+<p class="d-side__g">Блоки</p><ul class="d-side__l">
+<li><a href="panel.html">Панель</a></li>
+<li><a href="review.html">Картка відгуку</a></li>
+</ul>
+<p class="d-side__g">Форма</p><ul class="d-side__l">
+<li><a href="field.html">Поля форми</a></li>
+</ul>
+<p class="d-side__g">Очікування</p><ul class="d-side__l">
+<li><a href="skeleton.html">Заглушка очікування</a></li>
+</ul>
+</nav>
+<main class="d-page">
+<header class="d-head">
+<p class="d-kin">Компонент</p>
+<h1>Нижнє меню</h1>
+<p class="d-lead">Чотири пункти, приклеєні донизу телефона. Сітка з рівних часток — жирний підпис активного пункту не розштовхує сусідів.</p>
+<p class="d-meta"><code>design-system/components/tabbar.css</code><span class="d-meta__s">.k-tabbar · .k-tab · .k-tab__ic · .k-badge</span></p>
+</header>
+<section class="d-sec" id="anatomy"><h2>Анатомія</h2>
+<div class="d-stage d-stage--phone">
+<iframe src="frames/f-c297231e.html" title="Зразок системи на ширині телефона, 390 px" height="92" loading="lazy"></iframe>
+</div>
+<dl class="d-parts">
+<dt><code>.k-tabbar</code></dt><dd>Смуга: приклеєна донизу, папір, волосінь згори. Знизу лишає місце під домашню смужку телефона.</dd>
+<dt><code>.k-tab</code></dt><dd>Пункт: значок 26 px і підпис 12 px. Відступ однаковий у всіх чотирьох, а не тільки в активного — інакше колонки різнились би шириною.</dd>
+<dt><code>.k-tab[aria-current="page"]</code></dt><dd>Поточний: лист на траві, підкладка з радіусом 10 px.</dd>
+<dt><code>.k-badge</code></dt><dd>Лічильник у куті значка: контуром, не заливкою. Акцент витрачається на дію, а не на число.</dd>
+</dl></section>
+<section class="d-sec" id="variants"><h2>Варіанти й розміри</h2>
+<div class="d-grid">
+<figure class="d-var"><div class="d-stage d-stage--phone">
+<iframe src="frames/f-5bb86817.html" title="Зразок системи на ширині телефона, 390 px" height="92" loading="lazy"></iframe>
+</div><figcaption>Поточний — Оселі</figcaption></figure>
+<figure class="d-var"><div class="d-stage d-stage--phone">
+<iframe src="frames/f-edb08697.html" title="Зразок системи на ширині телефона, 390 px" height="92" loading="lazy"></iframe>
+</div><figcaption>Поточний — Кабінет</figcaption></figure>
+<figure class="d-var"><div class="d-stage d-stage--phone">
+<iframe src="frames/f-83894a23.html" title="Зразок системи на ширині телефона, 390 px" height="92" loading="lazy"></iframe>
+</div><figcaption>Лічильник двозначний</figcaption></figure>
+</div>
+</section>
+<section class="d-sec" id="states"><h2>Стани</h2>
+<p>Три стани з чотирьох. Недоступного пункту меню в продукті немає й не передбачається: із розділу завжди можна вийти, і меню — це те, чим виходять.</p>
+<div class="d-themes">
+<figure class="d-theme"><div class="d-stage"><div class="d-cells">
+<div class="d-cell"><div class="k-screen" style="width:96px"><nav class="k-tabbar"><a class="k-tab" href="#"><span class="k-i k-i--lg" data-ic="heart" aria-hidden="true"></span><span>Збережені</span></a></nav></div><span>спокій</span></div>
+<div class="d-cell"><div class="k-screen" style="width:96px"><nav class="k-tabbar"><a class="k-tab" href="#" data-state="hover"><span class="k-i k-i--lg" data-ic="heart" aria-hidden="true"></span><span>Збережені</span></a></nav></div><span>під курсором</span></div>
+<div class="d-cell"><div class="k-screen" style="width:96px"><nav class="k-tabbar"><a class="k-tab" href="#" data-state="press"><span class="k-i k-i--lg" data-ic="heart" aria-hidden="true"></span><span>Збережені</span></a></nav></div><span>під пальцем</span></div>
+<div class="d-cell"><div class="k-screen" style="width:96px"><nav class="k-tabbar"><a class="k-tab" href="#" data-state="focus"><span class="k-i k-i--lg" data-ic="heart" aria-hidden="true"></span><span>Збережені</span></a></nav></div><span>з клавіатури</span></div>
+<div class="d-cell"><div class="k-screen" style="width:96px"><nav class="k-tabbar"><a class="k-tab" href="#" aria-current="page"><span class="k-i k-i--lg" data-ic="heart" aria-hidden="true"></span><span>Збережені</span></a></nav></div><span>поточний</span></div>
+<div class="d-cell"><div class="k-screen" style="width:96px"><nav class="k-tabbar"><a class="k-tab" href="#" aria-current="page" data-state="hover"><span class="k-i k-i--lg" data-ic="heart" aria-hidden="true"></span><span>Збережені</span></a></nav></div><span>поточний під курсором</span></div>
+</div></div><figcaption>Світла тема</figcaption></figure>
+<figure class="d-theme"><div class="d-stage" data-theme="dark"><div class="d-cells">
+<div class="d-cell"><div class="k-screen" style="width:96px"><nav class="k-tabbar"><a class="k-tab" href="#"><span class="k-i k-i--lg" data-ic="heart" aria-hidden="true"></span><span>Збережені</span></a></nav></div><span>спокій</span></div>
+<div class="d-cell"><div class="k-screen" style="width:96px"><nav class="k-tabbar"><a class="k-tab" href="#" data-state="hover"><span class="k-i k-i--lg" data-ic="heart" aria-hidden="true"></span><span>Збережені</span></a></nav></div><span>під курсором</span></div>
+<div class="d-cell"><div class="k-screen" style="width:96px"><nav class="k-tabbar"><a class="k-tab" href="#" data-state="press"><span class="k-i k-i--lg" data-ic="heart" aria-hidden="true"></span><span>Збережені</span></a></nav></div><span>під пальцем</span></div>
+<div class="d-cell"><div class="k-screen" style="width:96px"><nav class="k-tabbar"><a class="k-tab" href="#" data-state="focus"><span class="k-i k-i--lg" data-ic="heart" aria-hidden="true"></span><span>Збережені</span></a></nav></div><span>з клавіатури</span></div>
+<div class="d-cell"><div class="k-screen" style="width:96px"><nav class="k-tabbar"><a class="k-tab" href="#" aria-current="page"><span class="k-i k-i--lg" data-ic="heart" aria-hidden="true"></span><span>Збережені</span></a></nav></div><span>поточний</span></div>
+<div class="d-cell"><div class="k-screen" style="width:96px"><nav class="k-tabbar"><a class="k-tab" href="#" aria-current="page" data-state="hover"><span class="k-i k-i--lg" data-ic="heart" aria-hidden="true"></span><span>Збережені</span></a></nav></div><span>поточний під курсором</span></div>
+</div></div><figcaption>Темна тема</figcaption></figure>
+</div>
+<dl class="d-parts">
+<dt><code>:hover / :active</code></dt><dd>Тло в межах підкладки, яка в пункту вже є. Пункт не піднімається й не більшає — інакше чотири колонки стрибали б при кожному наведенні.</dd>
+<dt><code>поточний</code></dt><dd>Під курсором лишається травою: якби він світлішав до верби, наведення читалось би як «ви вже не тут».</dd>
+<dt><code>:focus-visible</code></dt><dd>Рамка по підкладці пункту, не по всій колонці.</dd>
+</dl>
+</section>
+<section class="d-sec" id="when"><h2>Коли вживати</h2>
+<p>Стоїть на всіх вісімнадцяти екранах і зникає від 700 px: там навігацію бере на себе шапка.</p>
+<p>Чотири пункти — Оселі, Журнал, Збережені, Кабінет. П'ятого немає: смуга ділиться порівну, і кожен зайвий пункт відбирає ширину в підписів, а не додає місця.</p>
+<p>У нижньому меню лічильник стоїть значком поруч, а в шапці — числом у тексті: «Збережені · 2». Та сама річ, два місця, два способи — бо в смузі на число немає рядка.</p>
+</section>
+<section class="d-sec" id="rules"><h2>Правило і антиправило</h2><div class="d-pair">
+<section class="d-rule d-rule--yes"><h3>Так</h3><div class="d-stage d-stage--phone">
+<iframe src="frames/f-5bb86817.html" title="Зразок системи на ширині телефона, 390 px" height="92" loading="lazy"></iframe>
+</div><p>Кожен пункт має значок і підпис. Підпис несе зміст: без значка меню лишається зрозумілим.</p></section>
+<section class="d-rule d-rule--no"><h3>Не так</h3><div class="d-stage">
+<div class="k-screen"><section class="k-actionbar" aria-label="Дія"><a class="k-btn" href="#">Забронювати · 5 400 ₴</a></section></div>
+</div><p>Дія на екрані — не пункт меню. Для неї є смуга дії внизу; меню водить між розділами й нічого не робить із даними.</p></section>
+</div></section>
+</main>
+</div>
+
+<footer class="d-foot">
+  <p>Компоненти на цих сторінках малює той самий <code>design-system/index.css</code>, що й продукт. Це не знімки й не копії коду: якщо система зміниться, зміниться й ця сторінка.</p>
+</footer>
+
+</body>
+</html>

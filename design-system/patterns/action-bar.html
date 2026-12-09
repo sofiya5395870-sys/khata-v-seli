@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Патерн · Підвал дії</title>
+<link rel="stylesheet" href="../index.css">
+</head>
+
+<!--
+  ПАТЕРН · Підвал дії
+  Приклеєна донизу смуга з головною дією екрана. У підпис стоїть ціна — та, за якою бронюють.
+
+  Стоїть на: Оселя — три стани · Бронювання · Звернення — чотири · Критерії відбору · Хто господиня · Відгуки — два · Розповідь — два (14 сторінок).
+  Зібраний з компонентів: Смуга дії внизу, Кнопки.
+  Власних стилів не має й не може мати: файл підключає тільки
+  design-system/index.css. Якщо патернові знадобився новий вигляд —
+  це замовлення компонентові, а не виняток тут.
+
+  Що в ньому вирішено:
+    · Одна залита кнопка на смугу — правило одного листа. Друга дія й далі стають контурними самі, селектором.
+    · На телефоні смуга стоїть над нижнім меню. Обидві приклеєні, тож вміст екрана має залишити місце під обидві.
+    · Ціна в підписі — та, за якою бронюють. Жодного «від» і жодної доплати, що з'явиться на наступному кроці.
+
+  Коли брати не патерн, а окремі компоненти:
+  Коли дія належить одному блоку, а не всьому екрану, вона лишається в підвалі цього блоку: смуга внизу — для того, по що людина прийшла на екран.
+
+  Розмітка нижче — і є патерн. Її копіюють цілою, а потім міняють текст.
+-->
+
+<body>
+
+<div class="k-screen">
+  <main class="k-main">
+    <p class="k-note" style="margin:var(--space-4)">Вміст екрана прокручується, смуга лишається.</p>
+  </main>
+  <section class="k-actionbar" aria-label="Дія">
+    <a class="k-btn" href="#">
+      <span class="k-i k-i--sm" data-ic="arrow" aria-hidden="true"></span>
+      Забронювати · 2 700 ₴ за добу
+    </a>
+    <a class="k-btn k-btn--ghost" href="#">Зберегти</a>
+    <a class="k-btn k-btn--ghost" href="#">Усі оселі</a>
+  </section>
+  <nav class="k-tabbar" aria-label="Головне меню">
+    <a class="k-tab" href="#" aria-current="page">
+      <span class="k-i k-i--lg" data-ic="home" aria-hidden="true"></span>
+      <span>Оселі</span>
+    </a>
+    <a class="k-tab" href="#">
+      <span class="k-i k-i--lg" data-ic="book" aria-hidden="true"></span>
+      <span>Журнал</span>
+    </a>
+    <a class="k-tab" href="#">
+      <span class="k-tab__ic">
+        <span class="k-i k-i--lg" data-ic="heart" aria-hidden="true"></span>
+        <i class="k-badge">2</i>
+      </span>
+      <span>Збережені</span>
+    </a>
+    <a class="k-tab" href="#">
+      <span class="k-i k-i--lg" data-ic="user" aria-hidden="true"></span>
+      <span>Кабінет</span>
+    </a>
+  </nav>
+</div>
+
+</body>
+</html>

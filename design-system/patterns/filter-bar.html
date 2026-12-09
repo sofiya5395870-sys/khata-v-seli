@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Патерн · Смуга критеріїв відбору</title>
+<link rel="stylesheet" href="../index.css">
+</head>
+
+<!--
+  ПАТЕРН · Смуга критеріїв відбору
+  Чіпи під шапкою, приклеєні до верху екрана. Перший закріплений — строк і дати; його не знімають, бо без строку немає видачі.
+
+  Стоїть на: Каталог — чотири стани · Добірка — три (7 сторінок).
+  Зібраний з компонентів: Смуга чіпів, Шапка.
+  Власних стилів не має й не може мати: файл підключає тільки
+  design-system/index.css. Якщо патернові знадобився новий вигляд —
+  це замовлення компонентові, а не виняток тут.
+
+  Що в ньому вирішено:
+    · Фільтри розгорнуті, а не сховані за кнопкою — рішення кроку 3. Людина бачить, чим можна звузити, ще не почавши.
+    · Обране позначене галочкою в підписі, а не заливкою: залите в системі одне — головна дія.
+    · Приклеєна тут смуга, а не шапка. Дві липкі смуги накривали б одна одну.
+
+  Коли брати не патерн, а окремі компоненти:
+  Коли вибір один і він із готового списку — беруть поле, а не смугу: чіпи потрібні там, де варіантів багато й їх порівнюють очима.
+
+  Розмітка нижче — і є патерн. Її копіюють цілою, а потім міняють текст.
+-->
+
+<body>
+
+<div class="k-screen">
+  <header class="k-header">
+    <span class="k-header__brand">Хата в селі</span>
+    <nav class="k-nav" aria-label="Головне меню">
+      <ul>
+        <li><a href="#" aria-current="page">Оселі</a></li>
+        <li><a href="#">Журнал</a></li>
+      </ul>
+    </nav>
+    <nav class="k-util" aria-label="Кабінет і мова">
+      <ul>
+        <li><a href="#">Збережені · 2</a></li>
+        <li><a href="#">Кабінет</a></li>
+        <li><a href="#" aria-label="Switch to English">English</a></li>
+      </ul>
+    </nav>
+    <p class="k-query">Київ · 7–9 листопада · 2 людини · 2 доби</p>
+  </header>
+  <section class="k-chips" aria-label="Критерії відбору">
+    <button class="k-chip k-chip--pinned k-chip--on" type="button">Строк: 2 доби</button>
+    <button class="k-chip k-chip--on" type="button">До 2 годин від Києва</button>
+    <button class="k-chip" type="button">До 4 000 ₴</button>
+    <button class="k-chip" type="button">Чан або сауна</button>
+    <button class="k-chip" type="button">Камін</button>
+    <button class="k-chip k-chip--view" type="button">
+      <span class="k-i k-i--sm" data-ic="map" aria-hidden="true"></span>
+      Мапа
+    </button>
+  </section>
+</div>
+
+</body>
+</html>

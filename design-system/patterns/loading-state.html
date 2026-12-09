@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Патерн · Очікування заглушками</title>
+<link rel="stylesheet" href="../index.css">
+</head>
+
+<!--
+  ПАТЕРН · Очікування заглушками
+  На місці майбутнього списку стоять заглушки тієї самої форми й висоти. Сторінка не стрибне, коли дані прийдуть.
+
+  Стоїть на: Каталог · Добірка · Журнал · Чат · Звернення · Оплата · Оселя (7 сторінок).
+  Зібраний з компонентів: Заголовок і лічильник, Список осель, Заглушка очікування.
+  Власних стилів не має й не може мати: файл підключає тільки
+  design-system/index.css. Якщо патернові знадобився новий вигляд —
+  це замовлення компонентові, а не виняток тут.
+
+  Що в ньому вирішено:
+    · Лічильник у цьому стані числа не називає: числа ще немає. Він каже, що зараз відбувається.
+    · aria-busy="true" на списку — читач з екрана чує, що список ще йде, а не що він порожній.
+    · Під prefers-reduced-motion: reduce мерехтіння знімається, форма лишається.
+
+  Коли брати не патерн, а окремі компоненти:
+  Коли чекають не даних, а людини — відповіді господині, підтвердження оплати, — заглушок не ставлять: там панель очікування, яка каже, на кого чекають і скільки це зазвичай триває.
+
+  Розмітка нижче — і є патерн. Її копіюють цілою, а потім міняють текст.
+-->
+
+<body>
+
+<div class="k-screen">
+  <main class="k-main">
+    <h1 class="k-h1">Оселі</h1>
+    <p class="k-count">Підбираємо оселі…</p>
+    <ul class="k-list" aria-busy="true" aria-label="Оселі завантажуються">
+      <li>
+        <div class="k-skel-card">
+          <p class="k-skel-card__shot"></p>
+          <p class="k-skel k-skel--h k-skel--60"></p>
+          <p class="k-skel k-skel--80"></p>
+          <p class="k-skel k-skel--40"></p>
+        </div>
+      </li>
+      <li>
+        <div class="k-skel-card">
+          <p class="k-skel-card__shot"></p>
+          <p class="k-skel k-skel--h k-skel--60"></p>
+          <p class="k-skel k-skel--80"></p>
+          <p class="k-skel k-skel--40"></p>
+        </div>
+      </li>
+      <li>
+        <div class="k-skel-card">
+          <p class="k-skel-card__shot"></p>
+          <p class="k-skel k-skel--h k-skel--60"></p>
+          <p class="k-skel k-skel--80"></p>
+          <p class="k-skel k-skel--40"></p>
+        </div>
+      </li>
+    </ul>
+  </main>
+</div>
+
+</body>
+</html>

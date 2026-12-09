@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Смуга дії внизу · дизайн-система «Хата в селі»</title>
+<meta name="description" content="Приклеєна донизу смуга з головною дією екрана. Папір, волосінь згори, одна залита кнопка.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232E6B45%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+
+<header class="d-top">
+  <p class="d-top__brand"><a href="index.html">Хата в селі · дизайн-система</a></p>
+  <p class="d-top__out"><a href="../../index.html">До кейсу</a> · <a href="../../ui/kit.html">Вітрина</a> · <a href="../../tokens.html">Токени</a></p>
+</header>
+
+<div class="d-wrap">
+<nav class="d-side" aria-label="Компоненти системи">
+<p class="d-side__h"><a href="index.html">Усі компоненти</a></p>
+<p class="d-side__h"><a href="patterns.html">Патерни</a></p>
+<p class="d-side__h"><a href="../examples/saved-compare.html">Екран із системи</a></p>
+<p class="d-side__h"><a href="why.html">Чому система така</a></p>
+<p class="d-side__g">Основа</p><ul class="d-side__l">
+<li><a href="base.html">Основа екрана</a></li>
+<li><a href="shell.html">Оболонка</a></li>
+<li><a href="icon.html">Іконка</a></li>
+</ul>
+<p class="d-side__g">Навігація</p><ul class="d-side__l">
+<li><a href="header.html">Шапка</a></li>
+<li><a href="tabbar.html">Нижнє меню</a></li>
+<li><a href="chips.html">Смуга чіпів</a></li>
+<li><a href="heading.html">Заголовок і лічильник</a></li>
+</ul>
+<p class="d-side__g">Оселя</p><ul class="d-side__l">
+<li><a href="card.html">Картка оселі</a></li>
+<li><a href="list.html">Список осель</a></li>
+<li><a href="facts.html">Таблиця фактів</a></li>
+<li><a href="proof.html">Смуга доказу</a></li>
+<li><a href="guarantee.html">Поле гарантії</a></li>
+</ul>
+<p class="d-side__g">Дія</p><ul class="d-side__l">
+<li><a href="button.html">Кнопки</a></li>
+<li><a href="actionbar.html" aria-current="page">Смуга дії внизу</a></li>
+</ul>
+<p class="d-side__g">Блоки</p><ul class="d-side__l">
+<li><a href="panel.html">Панель</a></li>
+<li><a href="review.html">Картка відгуку</a></li>
+</ul>
+<p class="d-side__g">Форма</p><ul class="d-side__l">
+<li><a href="field.html">Поля форми</a></li>
+</ul>
+<p class="d-side__g">Очікування</p><ul class="d-side__l">
+<li><a href="skeleton.html">Заглушка очікування</a></li>
+</ul>
+</nav>
+<main class="d-page">
+<header class="d-head">
+<p class="d-kin">Компонент</p>
+<h1>Смуга дії внизу</h1>
+<p class="d-lead">Приклеєна донизу смуга з головною дією екрана. Папір, волосінь згори, одна залита кнопка.</p>
+<p class="d-meta"><code>design-system/components/actionbar.css</code><span class="d-meta__s">.k-actionbar</span></p>
+</header>
+<section class="d-sec" id="anatomy"><h2>Анатомія</h2>
+<div class="d-stage">
+<div class="k-screen" style="min-height:160px">
+  <p style="margin:var(--space-4);color:var(--text-muted)">Вміст екрана прокручується, смуга лишається.</p>
+  <section class="k-actionbar" aria-label="Дія">
+    <a class="k-btn" href="#"><span class="k-i k-i--sm" data-ic="arrow" aria-hidden="true"></span>Забронювати · 5 400 ₴</a>
+    <a class="k-btn k-btn--ghost" href="#">Написати Марії</a>
+  </section>
+</div>
+</div>
+<dl class="d-parts">
+<dt><code>.k-actionbar</code></dt><dd>Смуга: приклеєна донизу, папір, волосінь згори, відступи 12×16 px.</dd>
+<dt><code>.k-btn</code></dt><dd>Усередині працює те саме правило одного листа: перша залита, решта контурні.</dd>
+</dl></section>
+<section class="d-sec" id="variants"><h2>Варіанти й розміри</h2>
+<div class="d-grid">
+<figure class="d-var"><div class="d-stage">
+<div class="k-screen"><section class="k-actionbar" aria-label="Дія"><a class="k-btn" href="#">Забронювати · 5 400 ₴</a></section></div>
+</div><figcaption>Тільки головна дія</figcaption></figure>
+<figure class="d-var"><div class="d-stage">
+<div class="k-screen"><section class="k-actionbar" aria-label="Дія"><a class="k-btn" href="#">Забронювати</a><a class="k-btn k-btn--ghost" href="#">Написати Марії</a></section></div>
+</div><figcaption>Головна й одна вторинна</figcaption></figure>
+<figure class="d-var"><div class="d-stage">
+<div class="k-screen"><section class="k-actionbar" aria-label="Дія"><a class="k-btn" href="#">Надіслати звернення</a><a class="k-btn k-btn--ghost" href="#">Зберегти чернетку</a><a class="k-btn k-btn--ghost" href="#">Скасувати</a></section></div>
+</div><figcaption>Головна й дві вторинні</figcaption></figure>
+</div>
+</section>
+<section class="d-sec" id="states"><h2>Стани</h2>
+<p class="d-empty">Смуга станів не має. Усі чотири — у кнопок, які в ній стоять.</p>
+</section>
+<section class="d-sec" id="when"><h2>Коли вживати</h2>
+<p>Стоїть на семи екранах, де в людини є одна головна дія: Оселя, Бронювання, Критерії відбору, Хто господиня, Розповідь, Відгуки, Звернення.</p>
+<p>У підпис головної кнопки ставиться ціна — та, за якою бронюють: «Забронювати · 5 400 ₴». Людина бачить суму в момент натискання, а не на наступному екрані.</p>
+<p>На телефоні смуга стоїть над нижнім меню. Обидві приклеєні, і разом вони займають дві смуги знизу — тому вміст екрана має відступ під них.</p>
+</section>
+<section class="d-sec" id="rules"><h2>Правило і антиправило</h2><div class="d-pair">
+<section class="d-rule d-rule--yes"><h3>Так</h3><div class="d-stage">
+<div class="k-screen"><section class="k-actionbar" aria-label="Дія"><a class="k-btn" href="#">Забронювати · 5 400 ₴</a><a class="k-btn k-btn--ghost" href="#">Написати Марії</a></section></div>
+</div><p>Головна дія екрана завжди на очах, із сумою в підписі. Другорядна поруч і контурна.</p></section>
+<section class="d-rule d-rule--no"><h3>Не так</h3><div class="d-stage">
+<div class="k-screen" style="padding:var(--space-4)"><section class="k-panel">
+  <h2 class="k-panel__h"><span class="k-i" data-ic="check" aria-hidden="true"></span>Хто господиня</h2>
+  <p class="k-note">Марія живе в сусідньому дворі. Ключі віддає сама, показує, де дрова,
+    і більше не заходить, поки ви не попросите.</p>
+  <footer class="k-actions"><a class="k-btn k-btn--ghost" href="#">Написати Марії</a></footer>
+</section></div>
+</div><p>Якщо дія належить одному блоку, а не всьому екрану, вона лишається в підвалі цього блоку. Смуга внизу — для того, по що людина прийшла на екран.</p></section>
+</div></section>
+</main>
+</div>
+
+<footer class="d-foot">
+  <p>Компоненти на цих сторінках малює той самий <code>design-system/index.css</code>, що й продукт. Це не знімки й не копії коду: якщо система зміниться, зміниться й ця сторінка.</p>
+</footer>
+
+</body>
+</html>

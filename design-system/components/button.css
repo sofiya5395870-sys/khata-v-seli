@@ -16,18 +16,21 @@
   text-decoration: none; cursor: pointer;
   transition: background var(--duration-fast) var(--ease);
 }
-.k-btn:hover  { background: var(--color-action-pressed); }
-.k-btn:active { background: var(--color-action-pressed); }
+/* Наведення й натиск залитої кнопки однакові: натиснутий зелений у
+   палітрі один. Це не недогляд, а межа палітри — виписана замовленням
+   у design-system/backlog.md. Контурна кнопка їх розрізняє, бо її стан
+   малює тло, а тло має обидва щаблі. */
+.k-btn:hover,  .k-btn[data-state~="hover"] { background: var(--color-action-pressed); }
+.k-btn:active, .k-btn[data-state~="press"] { background: var(--color-action-pressed); }
 
 .k-btn--ghost {
   background: transparent; color: var(--color-action); box-shadow: var(--ring-action);
 }
-.k-btn--ghost:hover, .k-btn--ghost:active { background: var(--bg-hover); }
+.k-btn--ghost:hover,  .k-btn--ghost[data-state~="hover"] { background: var(--bg-hover); }
+.k-btn--ghost:active, .k-btn--ghost[data-state~="press"] { background: var(--bg-pressed); }
 
-.k-btn[disabled], .k-btn[aria-disabled="true"] {
-  background: var(--bg-disabled); color: var(--text-disabled);
-  box-shadow: none; cursor: not-allowed;
-}
+/* Недоступна кнопка свого вигляду не має: її глушить .k-screen
+   [disabled] у base.css. Тут не стоїть нічого — і це навмисно. */
 
 /* Друга ЗАЛИТА в одному підвалі сама стає контурною — правило діє без
    уважності того, хто пише розмітку. Контурна, що стоїть попереду, залитою
@@ -35,6 +38,11 @@
 .k-actions .k-btn:not(.k-btn--ghost) ~ .k-btn:not(.k-btn--ghost) {
   background: transparent; color: var(--color-action); box-shadow: var(--ring-action);
 }
-.k-actions .k-btn:not(.k-btn--ghost) ~ .k-btn:not(.k-btn--ghost):hover {
+.k-actions .k-btn:not(.k-btn--ghost) ~ .k-btn:not(.k-btn--ghost):hover,
+.k-actions .k-btn:not(.k-btn--ghost) ~ .k-btn:not(.k-btn--ghost)[data-state~="hover"] {
   background: var(--bg-hover);
+}
+.k-actions .k-btn:not(.k-btn--ghost) ~ .k-btn:not(.k-btn--ghost):active,
+.k-actions .k-btn:not(.k-btn--ghost) ~ .k-btn:not(.k-btn--ghost)[data-state~="press"] {
+  background: var(--bg-pressed);
 }

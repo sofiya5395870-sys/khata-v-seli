@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заголовок і лічильник · дизайн-система «Хата в селі»</title>
+<meta name="description" content="Перші два рядки екрана: що це за розділ і скільки в ньому всього. Сюди ж — службовий розділ і перелік виходів посиланнями.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232E6B45%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+
+<header class="d-top">
+  <p class="d-top__brand"><a href="index.html">Хата в селі · дизайн-система</a></p>
+  <p class="d-top__out"><a href="../../index.html">До кейсу</a> · <a href="../../ui/kit.html">Вітрина</a> · <a href="../../tokens.html">Токени</a></p>
+</header>
+
+<div class="d-wrap">
+<nav class="d-side" aria-label="Компоненти системи">
+<p class="d-side__h"><a href="index.html">Усі компоненти</a></p>
+<p class="d-side__h"><a href="patterns.html">Патерни</a></p>
+<p class="d-side__h"><a href="../examples/saved-compare.html">Екран із системи</a></p>
+<p class="d-side__h"><a href="why.html">Чому система така</a></p>
+<p class="d-side__g">Основа</p><ul class="d-side__l">
+<li><a href="base.html">Основа екрана</a></li>
+<li><a href="shell.html">Оболонка</a></li>
+<li><a href="icon.html">Іконка</a></li>
+</ul>
+<p class="d-side__g">Навігація</p><ul class="d-side__l">
+<li><a href="header.html">Шапка</a></li>
+<li><a href="tabbar.html">Нижнє меню</a></li>
+<li><a href="chips.html">Смуга чіпів</a></li>
+<li><a href="heading.html" aria-current="page">Заголовок і лічильник</a></li>
+</ul>
+<p class="d-side__g">Оселя</p><ul class="d-side__l">
+<li><a href="card.html">Картка оселі</a></li>
+<li><a href="list.html">Список осель</a></li>
+<li><a href="facts.html">Таблиця фактів</a></li>
+<li><a href="proof.html">Смуга доказу</a></li>
+<li><a href="guarantee.html">Поле гарантії</a></li>
+</ul>
+<p class="d-side__g">Дія</p><ul class="d-side__l">
+<li><a href="button.html">Кнопки</a></li>
+<li><a href="actionbar.html">Смуга дії внизу</a></li>
+</ul>
+<p class="d-side__g">Блоки</p><ul class="d-side__l">
+<li><a href="panel.html">Панель</a></li>
+<li><a href="review.html">Картка відгуку</a></li>
+</ul>
+<p class="d-side__g">Форма</p><ul class="d-side__l">
+<li><a href="field.html">Поля форми</a></li>
+</ul>
+<p class="d-side__g">Очікування</p><ul class="d-side__l">
+<li><a href="skeleton.html">Заглушка очікування</a></li>
+</ul>
+</nav>
+<main class="d-page">
+<header class="d-head">
+<p class="d-kin">Компонент</p>
+<h1>Заголовок і лічильник</h1>
+<p class="d-lead">Перші два рядки екрана: що це за розділ і скільки в ньому всього. Сюди ж — службовий розділ і перелік виходів посиланнями.</p>
+<p class="d-meta"><code>design-system/components/heading.css</code><span class="d-meta__s">.k-h1 · .k-count · .k-section · .k-section__h · .k-links</span></p>
+</header>
+<section class="d-sec" id="anatomy"><h2>Анатомія</h2>
+<div class="d-stage">
+<div class="k-screen">
+  <h1 class="k-h1">Оселі</h1>
+  <p class="k-count"><strong>3 оселі</strong> зі знятими фільтрами — 12. Фільтр «до 2 годин від Києва» ховає 9 осель.</p>
+  <section class="k-section">
+    <h2 class="k-section__h">Місцевості</h2>
+    <ul class="k-links"><li><a href="#">Витачів</a></li><li><a href="#">Канів</a></li><li><a href="#">Богуслав</a></li></ul>
+  </section>
+</div>
+</div>
+<dl class="d-parts">
+<dt><code>.k-h1</code></dt><dd>Назва розділу, назва оселі або речення-подія («Оселя ваша. 7–9 листопада»). Unbounded 700, 28 px.</dd>
+<dt><code>.k-count</code></dt><dd>Рядок під заголовком: скільки знайшлося й скільки ховають фільтри. Полин 14 px.</dd>
+<dt><code>.k-count strong</code></dt><dd>Саме число — чорнилом і напівжирним. Решта рядка лишається другорядною.</dd>
+<dt><code>.k-section</code></dt><dd>Службовий розділ унизу екрана, відбитий волосінню згори.</dd>
+<dt><code>.k-links</code></dt><dd>Перелік виходів: місцевості, добірки, «куди далі» з порожнього стану. Річка на тумані або папері — і більше ніде.</dd>
+</dl></section>
+<section class="d-sec" id="variants"><h2>Варіанти й розміри</h2>
+<div class="d-grid">
+<figure class="d-var"><div class="d-stage">
+<div class="k-screen"><h1 class="k-h1">Оселі</h1></div>
+</div><figcaption>Назва розділу</figcaption></figure>
+<figure class="d-var"><div class="d-stage">
+<div class="k-screen"><h1 class="k-h1">Оселя ваша. 7–9 листопада</h1></div>
+</div><figcaption>Речення-подія</figcaption></figure>
+<figure class="d-var"><div class="d-stage">
+<div class="k-screen"><p class="k-count"><strong>3 оселі</strong> зі знятими фільтрами — 12.</p></div>
+</div><figcaption>Лічильник із числом</figcaption></figure>
+<figure class="d-var"><div class="d-stage">
+<div class="k-screen"><p class="k-count">шукаємо оселі…</p></div>
+</div><figcaption>Лічильник без числа, поки вантажиться</figcaption></figure>
+<figure class="d-var"><div class="d-stage">
+<div class="k-screen"><section class="k-section"><h2 class="k-section__h">Місцевості</h2><ul class="k-links"><li><a href="#">Витачів</a></li><li><a href="#">Канів</a></li></ul></section></div>
+</div><figcaption>Виходи посиланнями</figcaption></figure>
+</div>
+</section>
+<section class="d-sec" id="states"><h2>Стани</h2>
+<p>Стани має тільки перелік виходів — це посилання. Заголовок і лічильник не інтерактивні, і станів у них немає.</p>
+<div class="d-themes">
+<figure class="d-theme"><div class="d-stage"><div class="d-cells">
+<div class="d-cell"><div class="k-screen"><ul class="k-links"><li><a href="#">Витачів</a></li></ul></div><span>спокій</span></div>
+<div class="d-cell"><div class="k-screen"><ul class="k-links"><li><a href="#" data-state="hover">Витачів</a></li></ul></div><span>під курсором</span></div>
+<div class="d-cell"><div class="k-screen"><ul class="k-links"><li><a href="#" data-state="press">Витачів</a></li></ul></div><span>під пальцем</span></div>
+<div class="d-cell"><div class="k-screen"><ul class="k-links"><li><a href="#" data-state="focus">Витачів</a></li></ul></div><span>з клавіатури</span></div>
+</div></div><figcaption>Світла тема</figcaption></figure>
+<figure class="d-theme"><div class="d-stage" data-theme="dark"><div class="d-cells">
+<div class="d-cell"><div class="k-screen"><ul class="k-links"><li><a href="#">Витачів</a></li></ul></div><span>спокій</span></div>
+<div class="d-cell"><div class="k-screen"><ul class="k-links"><li><a href="#" data-state="hover">Витачів</a></li></ul></div><span>під курсором</span></div>
+<div class="d-cell"><div class="k-screen"><ul class="k-links"><li><a href="#" data-state="press">Витачів</a></li></ul></div><span>під пальцем</span></div>
+<div class="d-cell"><div class="k-screen"><ul class="k-links"><li><a href="#" data-state="focus">Витачів</a></li></ul></div><span>з клавіатури</span></div>
+</div></div><figcaption>Темна тема</figcaption></figure>
+</div>
+<dl class="d-parts">
+<dt><code>:hover</code></dt><dd>Підкреслення товщає до 2 px — колір річки лишається, бо саме він тримає контраст.</dd>
+<dt><code>:active</code></dt><dd><code>--color-action-pressed</code>.</dd>
+<dt><code>:focus-visible</code></dt><dd>Рамка по рядку посилання.</dd>
+</dl>
+</section>
+<section class="d-sec" id="when"><h2>Коли вживати</h2>
+<p>Заголовок стоїть на всіх вісімнадцяти екранах, лічильник — на шести, де є список: Каталог, Добірка, Журнал, Гід, Відгуки, Збережені.</p>
+<p>Лічильник називає не лише знайдене, а й сховане: «3 оселі зі знятими фільтрами — 12». Це те саме, що продукт обіцяє голосом — називати механізм і число, а не прикметник.</p>
+<p>Виходи посиланнями стоять там, де список закінчився: внизу Каталогу, у порожніх станах. Вони ведуть глибше, а не вбік.</p>
+</section>
+<section class="d-sec" id="rules"><h2>Правило і антиправило</h2><div class="d-pair">
+<section class="d-rule d-rule--yes"><h3>Так</h3><div class="d-stage">
+<div class="k-screen"><h1 class="k-h1">Оселі</h1><p class="k-count"><strong>3 оселі</strong> зі знятими фільтрами — 12. Фільтр «до 2 годин від Києва» ховає 9 осель.</p></div>
+</div><p>Заголовок називає розділ, лічильник одразу каже, скільки всього і що саме сховано. Людина бачить межі списку, не гортаючи його.</p></section>
+<section class="d-rule d-rule--no"><h3>Не так</h3><div class="d-stage">
+<section class="k-panel"><h2 class="k-panel__h">Нічого не знайшлось</h2><p class="k-note">Зніміть фільтр «з чаном» — повернеться 9 осель.</p></section>
+</div><p>Коли список порожній, лічильник із нулем не ставлять: порожнечу пояснює панель, і вона ж каже, що зробити.</p></section>
+</div></section>
+</main>
+</div>
+
+<footer class="d-foot">
+  <p>Компоненти на цих сторінках малює той самий <code>design-system/index.css</code>, що й продукт. Це не знімки й не копії коду: якщо система зміниться, зміниться й ця сторінка.</p>
+</footer>
+
+</body>
+</html>

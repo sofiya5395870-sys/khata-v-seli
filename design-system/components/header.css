@@ -30,7 +30,14 @@
   display: inline-flex; align-items: center; min-height: var(--size-control);
   color: var(--text-primary); text-decoration: none;
 }
-.k-nav a:hover, .k-util a:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* Меню — посилання, тож наведення в ньому підкреслює, а не заливає:
+   пігулка під курсором читалась би як кнопка. Натиск міняє колір. */
+.k-nav a:hover, .k-util a:hover,
+.k-nav a[data-state~="hover"], .k-util a[data-state~="hover"] {
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.k-nav a:active, .k-util a:active,
+.k-nav a[data-state~="press"], .k-util a[data-state~="press"] { color: var(--color-action-pressed); }
 .k-nav a[aria-current="page"], .k-util a[aria-current="page"] {
   color: var(--color-current); font-weight: var(--weight-semi);
 }

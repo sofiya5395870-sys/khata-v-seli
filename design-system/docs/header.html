@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шапка · дизайн-система «Хата в селі»</title>
+<meta name="description" content="Два шари: марка з меню згори, рядок запиту під ними. Не приклеюється — приклеєна смуга чіпів, і двом липким смугам на екрані тісно.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232E6B45%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+
+<header class="d-top">
+  <p class="d-top__brand"><a href="index.html">Хата в селі · дизайн-система</a></p>
+  <p class="d-top__out"><a href="../../index.html">До кейсу</a> · <a href="../../ui/kit.html">Вітрина</a> · <a href="../../tokens.html">Токени</a></p>
+</header>
+
+<div class="d-wrap">
+<nav class="d-side" aria-label="Компоненти системи">
+<p class="d-side__h"><a href="index.html">Усі компоненти</a></p>
+<p class="d-side__h"><a href="patterns.html">Патерни</a></p>
+<p class="d-side__h"><a href="../examples/saved-compare.html">Екран із системи</a></p>
+<p class="d-side__h"><a href="why.html">Чому система така</a></p>
+<p class="d-side__g">Основа</p><ul class="d-side__l">
+<li><a href="base.html">Основа екрана</a></li>
+<li><a href="shell.html">Оболонка</a></li>
+<li><a href="icon.html">Іконка</a></li>
+</ul>
+<p class="d-side__g">Навігація</p><ul class="d-side__l">
+<li><a href="header.html" aria-current="page">Шапка</a></li>
+<li><a href="tabbar.html">Нижнє меню</a></li>
+<li><a href="chips.html">Смуга чіпів</a></li>
+<li><a href="heading.html">Заголовок і лічильник</a></li>
+</ul>
+<p class="d-side__g">Оселя</p><ul class="d-side__l">
+<li><a href="card.html">Картка оселі</a></li>
+<li><a href="list.html">Список осель</a></li>
+<li><a href="facts.html">Таблиця фактів</a></li>
+<li><a href="proof.html">Смуга доказу</a></li>
+<li><a href="guarantee.html">Поле гарантії</a></li>
+</ul>
+<p class="d-side__g">Дія</p><ul class="d-side__l">
+<li><a href="button.html">Кнопки</a></li>
+<li><a href="actionbar.html">Смуга дії внизу</a></li>
+</ul>
+<p class="d-side__g">Блоки</p><ul class="d-side__l">
+<li><a href="panel.html">Панель</a></li>
+<li><a href="review.html">Картка відгуку</a></li>
+</ul>
+<p class="d-side__g">Форма</p><ul class="d-side__l">
+<li><a href="field.html">Поля форми</a></li>
+</ul>
+<p class="d-side__g">Очікування</p><ul class="d-side__l">
+<li><a href="skeleton.html">Заглушка очікування</a></li>
+</ul>
+</nav>
+<main class="d-page">
+<header class="d-head">
+<p class="d-kin">Компонент</p>
+<h1>Шапка</h1>
+<p class="d-lead">Два шари: марка з меню згори, рядок запиту під ними. Не приклеюється — приклеєна смуга чіпів, і двом липким смугам на екрані тісно.</p>
+<p class="d-meta"><code>design-system/components/header.css</code><span class="d-meta__s">.k-header · .k-header__brand · .k-nav · .k-util · .k-query</span></p>
+</header>
+<section class="d-sec" id="anatomy"><h2>Анатомія</h2>
+<div class="d-stage">
+<div class="k-screen"><header class="k-header">
+  <span class="k-header__brand">Хата в селі</span>
+  <nav class="k-nav" aria-label="Головне меню"><ul>
+    <li><a href="#" aria-current="page">Оселі</a></li><li><a href="#">Журнал</a></li></ul></nav>
+  <nav class="k-util" aria-label="Кабінет і мова"><ul>
+    <li><a href="#">Збережені · 2</a></li><li><a href="#">Кабінет</a></li>
+    <li><a href="#" aria-label="Switch to English">English</a></li></ul></nav>
+  <p class="k-query">Київ · 7–9 листопада · 2 людини · 2 доби</p>
+</header></div>
+</div>
+<dl class="d-parts">
+<dt><code>.k-header</code></dt><dd>Сітка на три зони: марка ліворуч, головне меню по центру, службове праворуч. Папір, волосінь знизу.</dd>
+<dt><code>.k-header__brand</code></dt><dd>Назва продукту: Unbounded 600, 17 px, чорнило. Не посилання на макетах — марка веде на Головну в коді.</dd>
+<dt><code>.k-nav</code></dt><dd>Головне меню. Поточний розділ — лист 600 і <code>aria-current="page"</code>.</dd>
+<dt><code>.k-util</code></dt><dd>Службове меню: Збережені з числом, Кабінет, English.</dd>
+<dt><code>.k-query</code></dt><dd>Другий шар: за яким запитом видача. Полин 14 px, на всю ширину шапки.</dd>
+</dl></section>
+<section class="d-sec" id="variants"><h2>Варіанти й розміри</h2>
+<div class="d-grid">
+<figure class="d-var"><div class="d-stage">
+<div class="k-screen"><header class="k-header"><nav class="k-nav"><ul><li><a href="#" aria-current="page">Оселі</a></li><li><a href="#">Журнал</a></li></ul></nav></header></div>
+</div><figcaption>Поточний розділ</figcaption></figure>
+<figure class="d-var"><div class="d-stage">
+<div class="k-screen"><header class="k-header"><span class="k-header__brand">Хата в селі</span><nav class="k-util"><ul><li><a href="#">Кабінет</a></li></ul></nav></header></div>
+</div><figcaption>Без рядка запиту</figcaption></figure>
+</div>
+</section>
+<section class="d-sec" id="states"><h2>Стани</h2>
+<p>Меню — посилання, тож у нього три стани: наведення, натиск і фокус. Недоступного пункту меню немає: розділ або є, або його немає в меню.</p>
+<div class="d-themes">
+<figure class="d-theme"><div class="d-stage"><div class="d-cells">
+<div class="d-cell"><div class="k-screen"><nav class="k-nav" style="justify-self:start"><ul><li><a href="#">Журнал</a></li></ul></nav></div><span>спокій</span></div>
+<div class="d-cell"><div class="k-screen"><nav class="k-nav" style="justify-self:start"><ul><li><a href="#" data-state="hover">Журнал</a></li></ul></nav></div><span>під курсором</span></div>
+<div class="d-cell"><div class="k-screen"><nav class="k-nav" style="justify-self:start"><ul><li><a href="#" data-state="press">Журнал</a></li></ul></nav></div><span>під пальцем</span></div>
+<div class="d-cell"><div class="k-screen"><nav class="k-nav" style="justify-self:start"><ul><li><a href="#" data-state="focus">Журнал</a></li></ul></nav></div><span>з клавіатури</span></div>
+</div></div><figcaption>Світла тема</figcaption></figure>
+<figure class="d-theme"><div class="d-stage" data-theme="dark"><div class="d-cells">
+<div class="d-cell"><div class="k-screen"><nav class="k-nav" style="justify-self:start"><ul><li><a href="#">Журнал</a></li></ul></nav></div><span>спокій</span></div>
+<div class="d-cell"><div class="k-screen"><nav class="k-nav" style="justify-self:start"><ul><li><a href="#" data-state="hover">Журнал</a></li></ul></nav></div><span>під курсором</span></div>
+<div class="d-cell"><div class="k-screen"><nav class="k-nav" style="justify-self:start"><ul><li><a href="#" data-state="press">Журнал</a></li></ul></nav></div><span>під пальцем</span></div>
+<div class="d-cell"><div class="k-screen"><nav class="k-nav" style="justify-self:start"><ul><li><a href="#" data-state="focus">Журнал</a></li></ul></nav></div><span>з клавіатури</span></div>
+</div></div><figcaption>Темна тема</figcaption></figure>
+</div>
+<dl class="d-parts">
+<dt><code>:hover</code></dt><dd>Підкреслення, не заливка: пігулка під курсором читалась би як кнопка.</dd>
+<dt><code>:active</code></dt><dd>Колір міняється на <code>--color-action-pressed</code>.</dd>
+<dt><code>:focus-visible</code></dt><dd>Рамка по рядку посилання.</dd>
+</dl>
+</section>
+<section class="d-sec" id="when"><h2>Коли вживати</h2>
+<p>Стоїть на всіх вісімнадцяти екранах. Нижче 700 px головне меню ховається, марка стає окремим рядком, а навігацію бере на себе нижнє меню.</p>
+<p>Рядок запиту стоїть там, де видача залежить від запиту: у Каталозі, Чаті й Моїй поїздці. На Головній його немає — запиту ще не було.</p>
+<p>Число в «Збережені · 2» зникає, коли збережених нуль. Нуль у дужках не показуємо: порожнє не рахують.</p>
+</section>
+<section class="d-sec" id="rules"><h2>Правило і антиправило</h2><div class="d-pair">
+<section class="d-rule d-rule--yes"><h3>Так</h3><div class="d-stage">
+<div class="k-screen"><header class="k-header"><span class="k-header__brand">Хата в селі</span><nav class="k-util"><ul><li><a href="#">Збережені · 2</a></li></ul></nav><p class="k-query">Київ · 7–9 листопада · 2 людини</p></header></div>
+</div><p>Шапка стоїть зверху й не липне. Під нею приклеюється смуга чіпів — вона й тримає фільтри на очах при прокручуванні.</p></section>
+<section class="d-rule d-rule--no"><h3>Не так</h3><div class="d-stage">
+<div class="k-screen"><section class="k-chips"><button class="k-chip k-chip--pinned" type="button">7–9 листопада · 2 людини</button></section></div>
+</div><p>Якщо треба, щоб рядок умов не їхав угору, це робить смуга чіпів, а не липка шапка. Дві липкі смуги накрили б одна одну.</p></section>
+</div></section>
+</main>
+</div>
+
+<footer class="d-foot">
+  <p>Компоненти на цих сторінках малює той самий <code>design-system/index.css</code>, що й продукт. Це не знімки й не копії коду: якщо система зміниться, зміниться й ця сторінка.</p>
+</footer>
+
+</body>
+</html>

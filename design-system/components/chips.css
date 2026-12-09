@@ -20,7 +20,8 @@
   white-space: nowrap; cursor: pointer;
   transition: background var(--duration-fast) var(--ease);
 }
-.k-chip:hover { background: var(--bg-hover); }
+.k-chip:hover,  .k-chip[data-state~="hover"] { background: var(--bg-hover); }
+.k-chip:active, .k-chip[data-state~="press"] { background: var(--bg-pressed); }
 /* Закріплений чіп — строк і дати: стоїть першим і не знімається.
    У вайрфреймі це була позиція (.first); тут — названа властивість:
    порядок у розмітці можна переставити, зміст закріплення — ні. */
@@ -44,3 +45,5 @@
   border: 0; background: transparent; box-shadow: var(--ring-action);
   color: var(--color-action); font-weight: var(--weight-semi);
 }
+.k-chip--view:hover,  .k-chip--view[data-state~="hover"] { background: var(--bg-hover); }
+.k-chip--view:active, .k-chip--view[data-state~="press"] { background: var(--bg-pressed); }

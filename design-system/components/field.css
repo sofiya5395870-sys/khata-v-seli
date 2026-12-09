@@ -19,7 +19,13 @@
   font: var(--weight-regular) var(--type-base) / 1.4 var(--font-text);
 }
 .k-input::placeholder { color: var(--text-muted); }
-.k-input:hover { border-color: var(--line-hover); }
+
+/* Наведення — межа темнішає. Окремого :active поле не має, і це не
+   пропуск: натиск на полі одразу переводить у нього фокус, тож
+   «натиснуте» поле — це поле з рамкою фокуса. Правило, якого ніхто
+   не побачить, у систему не пишемо.
+   Недоступне поле глушить .k-screen [disabled] у base.css. */
+.k-input:hover, .k-input[data-state~="hover"] { border-color: var(--line-hover); }
 
 /* Випадний список: те саме поле, стрілка намальована маскою, не гліфом. */
 select.k-input {

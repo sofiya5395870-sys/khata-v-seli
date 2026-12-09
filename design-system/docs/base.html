@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Основа екрана · дизайн-система «Хата в селі»</title>
+<meta name="description" content="Полотно, на якому стоїть усе інше. Задає тон сторінки, шрифт, порядок блоків згори вниз, вигляд виділення, межу фокуса й те, як глушиться недоступне.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232E6B45%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+
+<header class="d-top">
+  <p class="d-top__brand"><a href="index.html">Хата в селі · дизайн-система</a></p>
+  <p class="d-top__out"><a href="../../index.html">До кейсу</a> · <a href="../../ui/kit.html">Вітрина</a> · <a href="../../tokens.html">Токени</a></p>
+</header>
+
+<div class="d-wrap">
+<nav class="d-side" aria-label="Компоненти системи">
+<p class="d-side__h"><a href="index.html">Усі компоненти</a></p>
+<p class="d-side__h"><a href="patterns.html">Патерни</a></p>
+<p class="d-side__h"><a href="../examples/saved-compare.html">Екран із системи</a></p>
+<p class="d-side__h"><a href="why.html">Чому система така</a></p>
+<p class="d-side__g">Основа</p><ul class="d-side__l">
+<li><a href="base.html" aria-current="page">Основа екрана</a></li>
+<li><a href="shell.html">Оболонка</a></li>
+<li><a href="icon.html">Іконка</a></li>
+</ul>
+<p class="d-side__g">Навігація</p><ul class="d-side__l">
+<li><a href="header.html">Шапка</a></li>
+<li><a href="tabbar.html">Нижнє меню</a></li>
+<li><a href="chips.html">Смуга чіпів</a></li>
+<li><a href="heading.html">Заголовок і лічильник</a></li>
+</ul>
+<p class="d-side__g">Оселя</p><ul class="d-side__l">
+<li><a href="card.html">Картка оселі</a></li>
+<li><a href="list.html">Список осель</a></li>
+<li><a href="facts.html">Таблиця фактів</a></li>
+<li><a href="proof.html">Смуга доказу</a></li>
+<li><a href="guarantee.html">Поле гарантії</a></li>
+</ul>
+<p class="d-side__g">Дія</p><ul class="d-side__l">
+<li><a href="button.html">Кнопки</a></li>
+<li><a href="actionbar.html">Смуга дії внизу</a></li>
+</ul>
+<p class="d-side__g">Блоки</p><ul class="d-side__l">
+<li><a href="panel.html">Панель</a></li>
+<li><a href="review.html">Картка відгуку</a></li>
+</ul>
+<p class="d-side__g">Форма</p><ul class="d-side__l">
+<li><a href="field.html">Поля форми</a></li>
+</ul>
+<p class="d-side__g">Очікування</p><ul class="d-side__l">
+<li><a href="skeleton.html">Заглушка очікування</a></li>
+</ul>
+</nav>
+<main class="d-page">
+<header class="d-head">
+<p class="d-kin">Компонент</p>
+<h1>Основа екрана</h1>
+<p class="d-lead">Полотно, на якому стоїть усе інше. Задає тон сторінки, шрифт, порядок блоків згори вниз, вигляд виділення, межу фокуса й те, як глушиться недоступне.</p>
+<p class="d-meta"><code>design-system/components/base.css</code><span class="d-meta__s">.k-screen</span></p>
+</header>
+<section class="d-sec" id="anatomy"><h2>Анатомія</h2>
+<div class="d-stage">
+<div class="k-screen" style="min-height:160px">
+  <p style="margin:var(--space-4)">Текст на полотні. Спробуйте <b>виділити цей рядок</b> — виділення теж належить системі.</p>
+  <p style="margin:0 var(--space-4) var(--space-4)"><a class="k-btn k-btn--ghost" href="#">Перейдіть сюди клавішею Tab</a></p>
+</div>
+</div>
+<dl class="d-parts">
+<dt><code>.k-screen</code></dt><dd>Полотно: туман, чорнило, Commissioner, табличні цифри. Колонка, у якій блоки стоять згори вниз і не стискаються.</dd>
+<dt><code>.k-screen > *</code></dt><dd>Кожен прямий нащадок тримає свою висоту: <code>flex: 0 0 auto</code>. Список не стискає шапку, шапка не розтягується.</dd>
+<dt><code>.k-screen ::selection</code></dt><dd>Виділення тексту — трава з чорнилом. Поверхні, яких ми не малювали, теж несуть систему.</dd>
+<dt><code>.k-screen :focus-visible</code></dt><dd>Межа фокуса: складений токен <code>--border-focus</code> з відступом 2 px. Одне правило на все інтерактивне, а не на кожен компонент окремо.</dd>
+<dt><code>.k-screen [disabled]</code></dt><dd>Недоступне: глушиться прозорістю <code>--opacity-disabled</code> і втрачає курсор. Теж один раз на весь екран — компонент свого недоступного вигляду не має.</dd>
+</dl></section>
+<section class="d-sec" id="variants"><h2>Варіанти й розміри</h2>
+<p class="d-empty">Варіантів немає: компонент один і стоїть на екрані один раз. Усе, що з ним відбувається, задають інші — ширина рамки, тема, стан того, що в ньому лежить.</p>
+</section>
+<section class="d-sec" id="states"><h2>Стани</h2>
+<p>Два стани з чотирьох оголошені тут і діють на весь екран: рамка фокуса й глушення недоступного. Наведення й натиск належать компонентам — вони в кожного свої. Нижче ті два, що спільні; елемент для показу взято довільно, бо правило не знає, на кому воно спрацює.</p>
+<div class="d-themes">
+<figure class="d-theme"><div class="d-stage"><div class="d-cells">
+<div class="d-cell"><a class="k-btn k-btn--ghost" href="#">Написати Марії</a><span>спокій</span></div>
+<div class="d-cell"><a class="k-btn k-btn--ghost" href="#" data-state="focus">Написати Марії</a><span>з клавіатури</span></div>
+<div class="d-cell"><a class="k-btn k-btn--ghost" href="#" data-state="off">Написати Марії</a><span>недоступно</span></div>
+</div></div><figcaption>Світла тема</figcaption></figure>
+<figure class="d-theme"><div class="d-stage" data-theme="dark"><div class="d-cells">
+<div class="d-cell"><a class="k-btn k-btn--ghost" href="#">Написати Марії</a><span>спокій</span></div>
+<div class="d-cell"><a class="k-btn k-btn--ghost" href="#" data-state="focus">Написати Марії</a><span>з клавіатури</span></div>
+<div class="d-cell"><a class="k-btn k-btn--ghost" href="#" data-state="off">Написати Марії</a><span>недоступно</span></div>
+</div></div><figcaption>Темна тема</figcaption></figure>
+</div>
+<dl class="d-parts">
+<dt><code>:focus-visible</code></dt><dd>Рамка <code>--border-focus</code> з відступом 2 px. Одна на всі компоненти; контраст до кожної поверхні, на якій вона стоїть, — не нижче 5.12:1 в обох темах.</dd>
+<dt><code>[disabled]</code></dt><dd>Прозорість <code>--opacity-disabled</code> і курсор заборони. 0.45 у світлій, 0.55 у темній: у темряві та сама прозорість з'їдає напис зовсім.</dd>
+<dt><code>data-state</code></dt><dd>Кожне правило стану в системі має другий селектор — <code>data-state~="hover|press|focus|off"</code>. Саме ним намальовані стенди на цій сторінці, тож документація не може показати того, чого немає в коді.</dd>
+</dl>
+</section>
+<section class="d-sec" id="when"><h2>Коли вживати</h2>
+<p>Стоїть один раз на екран і обіймає все: шапку, вміст, нижнє меню. Усередині нього працюють інші компоненти — поза ним вони візьмуть шрифт і колір сторінки, на якій опинились.</p>
+<p>Це єдине місце в системі, де оголошено <code>box-sizing: border-box</code> і згладжування шрифту. Компонент цього не повторює.</p>
+</section>
+<section class="d-sec" id="rules"><h2>Правило і антиправило</h2><div class="d-pair">
+<section class="d-rule d-rule--yes"><h3>Так</h3><div class="d-stage">
+<div class="k-screen" style="padding:var(--space-4)"><p style="margin:0">Усе, що належить продукту, лежить усередині <code>.k-screen</code>.</p></div>
+</div><p>Екран починається з <code>.k-screen</code>, і далі компоненти просто стають усередину.</p></section>
+<section class="d-rule d-rule--no"><h3>Не так</h3><div class="d-stage">
+<p style="margin:0;font-family:var(--font-text)">Компонент поставлений просто в <code>body</code> сторінки документації чи кейсу.</p>
+</div><p>Поза полотном компонент бере шрифт і тон чужої сторінки. Виділення й фокус теж будуть чужі — вони оголошені тільки всередині <code>.k-screen</code>.</p></section>
+</div></section>
+</main>
+</div>
+
+<footer class="d-foot">
+  <p>Компоненти на цих сторінках малює той самий <code>design-system/index.css</code>, що й продукт. Це не знімки й не копії коду: якщо система зміниться, зміниться й ця сторінка.</p>
+</footer>
+
+</body>
+</html>
