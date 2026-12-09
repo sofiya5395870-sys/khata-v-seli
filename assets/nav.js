@@ -135,7 +135,13 @@
 
   (function () {
     var root = document.documentElement;
+    /* Мало того, щоб токени були підключені: на сторінці має стояти
+       щось, що їх читає. Екрани кроку 4 підключають систему пакетом,
+       але намальовані ще попереднім шаром, і кнопка на них нічого б не
+       перемикала. Кнопка, яка нічого не робить, гірша за її відсутність.
+       Тому сторінка просить кнопку сама: data-theme-switch на body. */
     if (!getComputedStyle(root).getPropertyValue('--bg-page').trim()) return;
+    if (!document.body.hasAttribute('data-theme-switch')) return;
 
     var saved = null;
     try { saved = localStorage.getItem('theme'); } catch (e) {}

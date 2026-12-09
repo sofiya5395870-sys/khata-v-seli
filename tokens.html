@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/sidebar.css">
-<link rel="stylesheet" href="tokens/tokens.css">
+<link rel="stylesheet" href="design-system/index.css">
 <script src="assets/nav.js" defer></script>
 <style>
   /* Сторінку про токени малюють самі токени: інших значень тут немає.
@@ -87,13 +87,13 @@
   footer { color: var(--text-muted) }
 </style>
 </head>
-<body data-page="08">
+<body data-page="08" data-theme-switch>
 
 <header class="top" id="overview" tabindex="-1">
   <div class="wrap"><div class="pane">
     <h1>Токени: два рівні</h1>
     <p class="lede">Значення системи більше не лежать одним списком. Між сирим кольором і класом, який його малює, стоїть <b>роль</b> — те, чим цей колір працює на екрані. Компонент не знає, що кнопка зелена; він знає, що вона <code>--color-action</code>.</p>
-    <p class="lede">Усе, що описано нижче, живе у <code>tokens/tokens.css</code>, а класи, які це читають, — у <code>tokens/components/</code>, по файлу на компонент.</p>
+    <p class="lede">Усе, що описано нижче, живе у <code>design-system/tokens.css</code>, а класи, які це читають, — у <code>design-system/components/</code>, по файлу на компонент.</p>
   </div></div>
 </header>
 
@@ -358,7 +358,7 @@
 
 <footer>
   <div class="wrap"><div class="pane" style="padding:var(--space-6) var(--space-10)">
-    <p>Значення — у <code>tokens/tokens.css</code>, класи — у <code>tokens/components/</code>. Кожен клас системи в роботі видно на <a href="ui/kit.html">вітрині компонентів</a>.</p>
+    <p>Значення — у <code>design-system/tokens.css</code>, класи — у <code>design-system/components/</code>. Кожен клас системи в роботі видно на <a href="ui/kit.html">вітрині компонентів</a>.</p>
     <p>Що стояло в коті до розколу й куди поділась кожна змінна — у <code>tokens/tokens-audit.md</code>. Що знайшла прискіплива перевірка — у <code>tokens/defects.md</code>.</p>
   </div></div>
 </footer>
