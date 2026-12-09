@@ -58,7 +58,16 @@
       ['#portrait', 'Портрет людини'],
       ['#forms', 'Кнопки й поля']
     ] },
-    { n: '08', t: 'Design Tokens' },
+    { n: '08', t: 'Design Tokens', href: 'tokens.html', sub: [
+      ['#overview', 'Два рівні'],
+      ['#primitive', 'Колір'],
+      ['#scales', 'Геометрія'],
+      ['#semantic', 'Ролі кольору'],
+      ['#motion', 'Рух'],
+      ['#contrast', 'Контраст'],
+      ['#fixes', 'Правки'],
+      ['#decision', 'Що відкрито']
+    ] },
     { n: '09', t: 'Дизайн-система' },
     { n: '10', t: 'Responsive' },
     { n: '11', t: 'Анімація' },
