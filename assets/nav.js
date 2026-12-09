@@ -117,6 +117,40 @@
 
   /* --- поведінка --- */
 
+  /* --- перемикач теми ---
+     Стоїть у панелі, а не на вітрині: так тему видно на будь-якому
+     екрані, де підключений /tokens.css. Де токенів немає — кнопки теж
+     немає: перемикати нічого, і обіцяти людині те, чого не станеться,
+     не треба. Тема перевизначає лише ролі кольору, тож сама панель
+     кейсу лишається світлою: вона риштування, а не продукт. */
+
+  (function () {
+    var root = document.documentElement;
+    if (!getComputedStyle(root).getPropertyValue('--bg-page').trim()) return;
+
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    if (saved === 'dark') root.setAttribute('data-theme', 'dark');
+
+    var box = document.createElement('div');
+    box.className = 'themeswitch';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = 'Темна тема';
+    btn.setAttribute('aria-pressed', saved === 'dark' ? 'true' : 'false');
+    btn.addEventListener('click', function () {
+      var dark = root.getAttribute('data-theme') !== 'dark';
+      if (dark) { root.setAttribute('data-theme', 'dark'); }
+      else { root.removeAttribute('data-theme'); }
+      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+    });
+    box.appendChild(btn);
+    var aside = document.getElementById('sidebar');
+    var foot = aside && aside.querySelector('.foot');
+    if (foot) aside.insertBefore(box, foot);
+  })();
+
   var sb = document.getElementById('sidebar');
   var tg = document.querySelector('.sbtoggle');
   var sc = document.querySelector('.sbscrim');

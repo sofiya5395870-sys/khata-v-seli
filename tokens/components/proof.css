@@ -14,14 +14,19 @@
   background: var(--glass-on-photo);
   -webkit-backdrop-filter: var(--sklo-blur); backdrop-filter: var(--sklo-blur);
   border-radius: 0 0 var(--radius-md) var(--radius-md);
-  color: var(--text-primary); font-size: var(--type-xs); line-height: var(--leading-tight);
+  color: var(--text-on-glass); font-size: var(--type-xs); line-height: var(--leading-tight);
 }
-.k-proof .k-i { color: var(--color-verified); }
+.k-proof .k-i { color: var(--color-verified-on-glass); }
 /* Поза фотографією скло нічого не показує — там доказ лягає на траву. */
 .k-proof--flat {
   background: var(--bg-given); backdrop-filter: none; -webkit-backdrop-filter: none;
   border-radius: var(--radius-sm);
+  /* Трава — поверхня теми, тож і напис на ній іде за темою, а не
+     за склом. Світла тема обох варіантів цього не розрізняла:
+     чорнило там і там. Темна розвела. */
+  color: var(--text-primary);
 }
+.k-proof--flat .k-i { color: var(--color-verified); }
 
 /* Підпис кадру лишається в розмітці для читачів екрана, а з екрана йде.
    Clip, а не text-indent: -9999px — той хак ламається на довгому рядку

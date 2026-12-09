@@ -24,7 +24,7 @@
 /* Випадний список: те саме поле, стрілка намальована маскою, не гліфом. */
 select.k-input {
   appearance: none; padding-right: var(--space-10);
-  background-image: url("../concept/icons/alt-arrow-right.svg");
+  background-image: url("../../concept/icons/alt-arrow-right.svg");
   background-repeat: no-repeat;
   background-position: right var(--space-4) center;
   background-size: var(--size-icon-md);

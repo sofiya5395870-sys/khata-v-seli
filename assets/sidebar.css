@@ -44,6 +44,18 @@
 
 .sb .foot { padding: 1.3rem 1.4rem 0; margin-top: 0.6rem; border-top: 1px solid var(--line); font-size: 0.76rem; color: var(--dim); line-height: 1.5; }
 
+/* Перемикач теми. Малюється палітрою панелі, не продукту: панель від
+   теми не міняється, бо тема — властивість продукту, а не кейсу. */
+.sb .themeswitch { padding: 1rem 1.4rem 0; margin-top: 0.6rem; border-top: 1px solid var(--line); }
+.sb .themeswitch button {
+  width: 100%; min-height: 40px; padding: 0.5rem 0.9rem;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 999px;
+  font: inherit; font-size: 0.8rem; cursor: pointer; text-align: center;
+}
+.sb .themeswitch button:hover { border-color: var(--muted); }
+.sb .themeswitch button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+
 .sbtoggle { display: none; }
 
 @media (min-width: 901px) {

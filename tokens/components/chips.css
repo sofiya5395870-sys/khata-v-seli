@@ -33,7 +33,7 @@
    «До 2 годин від Києва ✓» стоїть у звичайному одязі, з самою галочкою.
    Закріплення й обране — різні властивості й можуть стояти разом. */
 .k-chip--on::after {
-  --icon-mask: url("../concept/icons/check-circle.svg");
+  --icon-mask: url("../../concept/icons/check-circle.svg");
   content: ""; width: var(--size-icon-sm); height: var(--size-icon-sm);
   background: currentColor;
   -webkit-mask: var(--icon-mask) center / contain no-repeat;

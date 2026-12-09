@@ -1,0 +1,37 @@
+/* Іконка. Ніколи не стоїть сама — завжди при підписі.
+   Значення — з /tokens.css: колір тільки через роль, геометрія з primitive.
+   Розмітка компонента — у вітрині ui/kit.html. */
+
+/* ═══ Іконка ══════════════════════════════════════════════════════════
+   Ніколи не стоїть сама — завжди при підписі. Якщо файл не дійде,
+   екран лишається читабельним: іконка нічого не несе одна.
+   Шлях стоїть тут, а не у змінній: відносний URL у значенні CSS-змінної
+   браузер рахує від сторінки, а не від файлу стилів. ═══════════════ */
+
+.k-i {
+  display: inline-block; flex: none;
+  width: var(--size-icon-md); height: var(--size-icon-md);
+  background: currentColor;
+  -webkit-mask: var(--icon-mask) center / contain no-repeat;
+          mask: var(--icon-mask) center / contain no-repeat;
+}
+.k-i--sm { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.k-i--lg { width: var(--size-icon-lg); height: var(--size-icon-lg); }
+
+.k-i[data-ic="home"]     { --icon-mask: url("../../concept/icons/home-smile.svg"); }
+.k-i[data-ic="book"]     { --icon-mask: url("../../concept/icons/notebook.svg"); }
+.k-i[data-ic="heart"]    { --icon-mask: url("../../concept/icons/heart.svg"); }
+.k-i[data-ic="user"]     { --icon-mask: url("../../concept/icons/user-circle.svg"); }
+.k-i[data-ic="search"]   { --icon-mask: url("../../concept/icons/magnifer.svg"); }
+.k-i[data-ic="back"]     { --icon-mask: url("../../concept/icons/alt-arrow-left.svg"); }
+.k-i[data-ic="arrow"]    { --icon-mask: url("../../concept/icons/alt-arrow-right.svg"); }
+.k-i[data-ic="calendar"] { --icon-mask: url("../../concept/icons/calendar.svg"); }
+.k-i[data-ic="map"]      { --icon-mask: url("../../concept/icons/map-point.svg"); }
+.k-i[data-ic="check"]    { --icon-mask: url("../../concept/icons/check-circle.svg"); }
+.k-i[data-ic="shield"]   { --icon-mask: url("../../concept/icons/shield-check.svg"); }
+.k-i[data-ic="alert"]    { --icon-mask: url("../../concept/icons/danger-triangle.svg"); }
+.k-i[data-ic="clock"]    { --icon-mask: url("../../concept/icons/clock-circle.svg"); }
+.k-i[data-ic="filter"]   { --icon-mask: url("../../concept/icons/tuning-2.svg"); }
+.k-i[data-ic="key"]      { --icon-mask: url("../../concept/icons/key.svg"); }
+.k-i[data-ic="road"]     { --icon-mask: url("../../concept/icons/signpost-2.svg"); }
+.k-i[data-ic="chat"]     { --icon-mask: url("../../concept/icons/chat-round-dots.svg"); }
