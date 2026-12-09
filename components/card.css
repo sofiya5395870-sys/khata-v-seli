@@ -1,0 +1,63 @@
+/* Картка оселі: кадр, назва, рядок настрою, місце під знімок.
+   Значення — з /tokens.css: колір тільки через роль, геометрія з primitive.
+   Розмітка компонента — у вітрині ui/kit.html. */
+
+/* ═══ Картка оселі ════════════════════════════════════════════════════
+   Єдиний елемент із кантом: кант обводить те, за що платформа
+   відповідає грошима. ═════════════════════════════════════════════ */
+
+.k-card {
+  height: 100%;
+  background: var(--bg-surface);
+  border: var(--border-kant); border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-3) var(--space-4);
+}
+.k-card__body {
+  display: grid; height: 100%; gap: var(--space-3);
+  grid-template-columns: 1fr;
+  grid-template-areas: "shot" "name" "line" "facts" "foot";
+  grid-template-rows: auto auto auto 1fr auto;
+}
+.k-card__shot {
+  grid-area: shot; position: relative;
+  aspect-ratio: var(--ratio-card); border-radius: var(--radius-md); overflow: hidden;
+  background: var(--bg-waiting) center / cover no-repeat;
+  display: flex; align-items: flex-end;
+}
+/* Сам знімок — <img>, а не тло. Фото тут несе зміст: воно показує, по що
+   людина їде, і мусить мати альтернативний текст. Верба лишається під ним
+   як тло кадру до того, як знімок прийде. */
+.k-shot__img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; border-radius: inherit;
+}
+
+/* Знімка ще немає. Прямокутник каже, що саме тут має бути, — це чесніше
+   за битий значок і за чужий кадр на його місці. Пунктир, бо суцільна
+   межа читалась би як кант, а кант у системі означає відповідальність. */
+.k-shot-missing {
+  display: flex; align-items: center; justify-content: center;
+  margin: 0; padding: var(--space-4);
+  background: var(--bg-waiting); color: var(--text-muted);
+  border: 1px dashed var(--line-hair); border-radius: inherit;
+  font-size: var(--type-xs); line-height: var(--leading-tight); text-align: center;
+}
+.k-shot-missing--box.k-shot__img { position: absolute; inset: 0; }
+.k-shot-missing--round {
+  width: var(--size-portrait); height: var(--size-portrait);
+  border-radius: var(--radius-pill); padding: 0;
+}
+.k-card__name {
+  grid-area: name; margin: 0;
+  font-family: var(--font-display); font-weight: var(--weight-semi);
+  font-size: var(--type-lg); line-height: var(--leading-head);
+  letter-spacing: var(--tracking-head); color: var(--text-primary);
+}
+.k-card__name a { color: inherit; text-decoration: none; }
+.k-card__name a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.k-card__mood {
+  grid-area: line; margin: 0;
+  color: var(--text-muted); font-size: var(--type-sm);
+}
+.k-card .k-facts   { grid-area: facts; align-self: start; }
+.k-card .k-actions { grid-area: foot;  align-self: end; }

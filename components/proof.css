@@ -1,0 +1,32 @@
+/* Смуга доказу на знімку й поза ним.
+   Значення — з /tokens.css: колір тільки через роль, геометрія з primitive.
+   Розмітка компонента — у вітрині ui/kit.html. */
+
+/* ═══ Смуга доказу ════════════════════════════════════════════════════
+   Лежить НА фото, по нижньому краю, на всю ширину кадру. Не пігулка в
+   кутку: наш доказ — дата, автор і факт — довший, і пігулка його різала.
+   Роса стоїть тут, бо під нею справді є кадр. ═════════════════════ */
+
+.k-proof {
+  position: relative;   /* інакше абсолютний .k-shot__img намалюється поверх неї */
+  display: flex; align-items: flex-start; gap: var(--space-2);
+  width: 100%; margin: 0; padding: var(--space-2) var(--space-3);
+  background: var(--glass-on-photo);
+  -webkit-backdrop-filter: var(--sklo-blur); backdrop-filter: var(--sklo-blur);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  color: var(--text-primary); font-size: var(--type-xs); line-height: var(--leading-tight);
+}
+.k-proof .k-i { color: var(--color-verified); }
+/* Поза фотографією скло нічого не показує — там доказ лягає на траву. */
+.k-proof--flat {
+  background: var(--bg-given); backdrop-filter: none; -webkit-backdrop-filter: none;
+  border-radius: var(--radius-sm);
+}
+
+/* Підпис кадру лишається в розмітці для читачів екрана, а з екрана йде.
+   Clip, а не text-indent: -9999px — той хак ламається на довгому рядку
+   й тягне за собою горизонтальний скрол. */
+.k-vh {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}

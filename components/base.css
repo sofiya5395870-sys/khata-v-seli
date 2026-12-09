@@ -1,0 +1,23 @@
+/* Основа екрана: полотно, порядок, виділення, фокус.
+   Значення — з /tokens.css: колір тільки через роль, геометрія з primitive.
+   Розмітка компонента — у вітрині ui/kit.html. */
+
+/* ═══ Основа ═══════════════════════════════════════════════════════ */
+
+.k-screen *, .k-screen *::before, .k-screen *::after { box-sizing: border-box; }
+
+.k-screen {
+  display: flex; flex-direction: column;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font: var(--weight-regular) var(--type-base) / var(--leading-text) var(--font-text);
+  font-feature-settings: 'tnum' 1;
+  -webkit-font-smoothing: antialiased;
+}
+.k-screen > * { flex: 0 0 auto; }
+
+/* Поверхні, які ми не малювали, теж несуть систему. */
+.k-screen ::selection { background: var(--color-selection); color: var(--text-on-action); }
+.k-screen :focus-visible {
+  outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-xs);
+}

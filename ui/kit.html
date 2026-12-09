@@ -6,7 +6,8 @@
 <title>Кіт · Збірка UI · Хата в селі</title>
 <meta name="description" content="Крок 7 — кіт компонентів: кожен клас системи у роботі, на власних знімках.">
 <link rel="stylesheet" href="../assets/sidebar.css">
-<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components/index.css">
 <script src="../assets/nav.js" defer></script>
 <script src="kit-photos.js" defer></script>
 <style>
@@ -25,69 +26,69 @@
     margin: 0;
     /* не скорочення padding: інакше воно стирає padding-left, яким
        sidebar.css відсуває сторінку з-під лівого меню */
-    padding-bottom: var(--k-sp-10);
-    background: var(--k-tuman); color: var(--k-chornylo);
-    font: var(--k-w-regular) var(--k-t-base) / var(--k-lh-text) var(--k-font-text);
+    padding-bottom: var(--space-10);
+    background: var(--bg-page); color: var(--text-primary);
+    font: var(--weight-regular) var(--type-base) / var(--leading-text) var(--font-text);
     -webkit-font-smoothing: antialiased;
   }
   /* Один лівий край на всю сторінку. Доти колонка мінялась від розділу
      до розділу — 72ch у тексті, 1120 під широкою демонстрацією, — і обидві
      стояли по центру, тож заголовки сідали на три різні краї. Ширину тепер
      тримає сторінка, а міру читання — самі абзаци. */
-  .lead { max-width: 1120px; margin: 0 auto; padding: var(--k-sp-10) var(--k-sp-5) 0; }
+  .lead { max-width: 1120px; margin: 0 auto; padding: var(--space-10) var(--space-5) 0; }
   .lead h1 {
-    margin: 0 0 var(--k-sp-4);
-    font-family: var(--k-font-display); font-weight: var(--k-w-bold);
-    font-size: var(--k-t-xl); line-height: var(--k-lh-head);
-    letter-spacing: var(--k-ls-head);
+    margin: 0 0 var(--space-4);
+    font-family: var(--font-display); font-weight: var(--weight-bold);
+    font-size: var(--type-xl); line-height: var(--leading-head);
+    letter-spacing: var(--tracking-head);
   }
-  .lead p { margin: 0 0 var(--k-sp-3); max-width: 72ch; }
-  .lead a { color: var(--k-richka); text-underline-offset: 3px; }
+  .lead p { margin: 0 0 var(--space-3); max-width: 72ch; }
+  .lead a { color: var(--color-link); text-underline-offset: 3px; }
 
-  .bit { max-width: 1120px; margin: var(--k-sp-10) auto 0; padding: 0 var(--k-sp-5); }
+  .bit { max-width: 1120px; margin: var(--space-10) auto 0; padding: 0 var(--space-5); }
   .bit h2 {
-    margin: 0 0 var(--k-sp-2);
-    font-family: var(--k-font-display); font-weight: var(--k-w-semi);
-    font-size: var(--k-t-lg); line-height: var(--k-lh-head);
-    letter-spacing: var(--k-ls-head);
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-display); font-weight: var(--weight-semi);
+    font-size: var(--type-lg); line-height: var(--leading-head);
+    letter-spacing: var(--tracking-head);
   }
   .bit h2 small {
-    display: block; margin-top: var(--k-sp-1);
-    font-family: var(--k-font-text); font-weight: var(--k-w-regular);
-    font-size: var(--k-t-xs); letter-spacing: var(--k-ls-label);
-    text-transform: uppercase; color: var(--k-polyn);
+    display: block; margin-top: var(--space-1);
+    font-family: var(--font-text); font-weight: var(--weight-regular);
+    font-size: var(--type-xs); letter-spacing: var(--tracking-label);
+    text-transform: uppercase; color: var(--text-muted);
   }
-  .bit > p { margin: 0 0 var(--k-sp-4); max-width: 72ch; color: var(--k-polyn); font-size: var(--k-t-sm); }
+  .bit > p { margin: 0 0 var(--space-4); max-width: 72ch; color: var(--text-muted); font-size: var(--type-sm); }
   /* Інлайновий код: вирізняється накресленням, а не плашкою. Тінт тут був
      кольоровою коробкою з 2 px повітря всередині — на 12 px у рядку 16/1.6
      більше вертикального відступу не вміщається, тож коробку знято. */
   .bit > p code, .lead code {
-    font-size: var(--k-t-xs); color: var(--k-polyn);
-    font-weight: var(--k-w-medium); letter-spacing: 0.01em;
+    font-size: var(--type-xs); color: var(--text-muted);
+    font-weight: var(--weight-medium); letter-spacing: 0.01em;
     overflow-wrap: anywhere;
   }
   /* Коробка, в якій стоїть сам компонент */
   /* Компонент, що живе в тексті, і коробку має з текст завширшки.
      .bit--wide каже, що демонстрації потрібна вся ширина сторінки. */
   .demo {
-    border: var(--k-b-hair); border-radius: var(--k-r-lg); overflow: hidden;
-    background: var(--k-tuman); max-width: 72ch;
+    border: var(--border-hair); border-radius: var(--radius-lg); overflow: hidden;
+    background: var(--bg-page); max-width: 72ch;
   }
   .bit--wide .demo { max-width: none; }
-  .demo + .demo { margin-top: var(--k-sp-4); }
-  .demo--pad { padding: var(--k-sp-4); }
-  .demo--paper { background: var(--k-papir); }
+  .demo + .demo { margin-top: var(--space-4); }
+  .demo--pad { padding: var(--space-4); }
+  .demo--paper { background: var(--bg-surface); }
 
   /* Ряд портретів — тільки для стенда: у продукті вони стоять поодинці */
-  .faces { display: flex; flex-wrap: wrap; gap: var(--k-sp-6); }
-  .face { display: grid; justify-items: center; gap: var(--k-sp-2); width: 96px; }
-  .face figcaption { font-size: var(--k-t-xs); color: var(--k-polyn); text-align: center; }
+  .faces { display: flex; flex-wrap: wrap; gap: var(--space-6); }
+  .face { display: grid; justify-items: center; gap: var(--space-2); width: 96px; }
+  .face figcaption { font-size: var(--type-xs); color: var(--text-muted); text-align: center; }
 
   /* Стрічка галереї — теж стенд: показати, що «ще N знімків» не порожнє слово */
-  .strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--k-sp-3); }
+  .strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--space-3); }
   .strip img, .strip .k-shot-missing {
-    width: 100%; aspect-ratio: var(--k-ratio-card); object-fit: cover;
-    border-radius: var(--k-r-md); background: var(--k-verba);
+    width: 100%; aspect-ratio: var(--ratio-card); object-fit: cover;
+    border-radius: var(--radius-md); background: var(--bg-waiting);
   }
 </style>
 </head>
@@ -96,7 +97,7 @@
 
 <div class="lead" id="main" tabindex="-1">
   <h1>Кіт «Хати в селі» · компоненти</h1>
-  <p>Сторінка показує кожен клас із <code>kit.css</code> у роботі. Оболонка —
+  <p>Сторінка показує кожен клас із <code>components/</code> у роботі. Оболонка —
      шапка, нижнє меню й обгортка — лежить окремо, у
      <a href="shell.html">shell.html</a>; тут те, що стає всередину неї.</p>
   <p>Склад і стани взято з <a href="inventory.md">inventory.md</a>, текст — із

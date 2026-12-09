@@ -1,0 +1,35 @@
+/* Заглушка очікування.
+   Значення — з /tokens.css: колір тільки через роль, геометрія з primitive.
+   Розмітка компонента — у вітрині ui/kit.html. */
+
+/* ═══ Заглушка очікування ═════════════════════════════════════════════
+   Повторює форму справжньої картки й тримає її висоту, інакше список
+   стрибне, коли прийдуть дані. ════════════════════════════════════ */
+
+.k-skel-card {
+  display: grid; gap: var(--space-3); align-content: start;
+  min-height: var(--size-card);
+  background: var(--bg-surface);
+  border: var(--border-kant); border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-3) var(--space-4);
+}
+.k-skel-card__shot { aspect-ratio: var(--ratio-card); border-radius: var(--radius-md); }
+.k-skel { height: var(--size-skel); margin: 0; border-radius: var(--radius-xs); }
+.k-skel--h  { height: var(--size-skel-head); }
+.k-skel--60 { width: var(--width-skel-60); }
+.k-skel--40 { width: var(--width-skel-40); }
+.k-skel--80 { width: var(--width-skel-80); }
+
+.k-skel, .k-skel-card__shot {
+  background-color: var(--bg-waiting);
+  background-image: var(--shimmer);
+  background-size: 220% 100%; background-repeat: no-repeat;
+  animation: k-shimmer var(--duration-shimmer) ease-in-out infinite;
+}
+@keyframes k-shimmer {
+  from { background-position: 180% 0; }
+  to   { background-position: -60% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k-skel, .k-skel-card__shot { animation: none; background-image: none; }
+}

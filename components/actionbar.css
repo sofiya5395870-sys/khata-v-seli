@@ -1,0 +1,14 @@
+/* Смуга дії внизу екрана.
+   Значення — з /tokens.css: колір тільки через роль, геометрія з primitive.
+   Розмітка компонента — у вітрині ui/kit.html. */
+
+/* ═══ Смуга дії внизу ═════════════════════════════════════════════════
+   Структура — з сірого вайрфрейма booking.html: section[aria-label="Дія"].
+   Вигляд — з мови DESIGN.md: папір, волосінь згори, одна залита дія. ══ */
+
+.k-actionbar {
+  position: sticky; bottom: 0; z-index: 2;
+  display: flex; flex-wrap: wrap; gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-surface); border-top: var(--border-hair);
+}

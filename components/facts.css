@@ -1,0 +1,17 @@
+/* Таблиця фактів і ціна.
+   Значення — з /tokens.css: колір тільки через роль, геометрія з primitive.
+   Розмітка компонента — у вітрині ui/kit.html. */
+
+/* ═══ Таблиця фактів ══════════════════════════════════════════════ */
+
+.k-facts {
+  margin: 0; display: grid; grid-template-columns: max-content 1fr;
+  gap: var(--space-1) var(--space-3);
+  font-size: var(--type-sm); font-variant-numeric: tabular-nums;
+}
+.k-facts dt { color: var(--text-muted); }
+.k-facts dd { margin: 0; color: var(--text-primary); }
+/* Ціна більша за підпис. За класом, а не за місцем у списку. */
+.k-facts .k-price {
+  font-size: var(--type-md); font-weight: var(--weight-semi); color: var(--text-primary);
+}

@@ -1,0 +1,46 @@
+/* Смуга чіпів і сам чіп із його властивостями.
+   Значення — з /tokens.css: колір тільки через роль, геометрія з primitive.
+   Розмітка компонента — у вітрині ui/kit.html. */
+
+/* ═══ Смуга чіпів · приклеєна зверху ═══════════════════════════════ */
+
+.k-chips {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; flex-wrap: wrap; gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-surface);
+  border-bottom: var(--border-hair);
+}
+.k-chip {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: var(--size-chip); padding: var(--space-chip) var(--space-4);
+  border: var(--border-hair); border-radius: var(--radius-pill);
+  background: var(--bg-surface); color: var(--text-primary);
+  font: var(--weight-medium) var(--type-sm) / 1 var(--font-text);
+  white-space: nowrap; cursor: pointer;
+  transition: background var(--duration-fast) var(--ease);
+}
+.k-chip:hover { background: var(--bg-hover); }
+/* Закріплений чіп — строк і дати: стоїть першим і не знімається.
+   У вайрфреймі це була позиція (.first); тут — названа властивість:
+   порядок у розмітці можна переставити, зміст закріплення — ні. */
+.k-chip--pinned {
+  border: var(--border-kant); color: var(--color-action); font-weight: var(--weight-semi);
+}
+/* Обране — ВЛАСТИВІСТЬ чіпа, не галочка, вшита в текст підпису.
+   Так це й записане відкритим питанням у voice/microcopy.md.
+   Одягу обране саме по собі не міняє: у пофарбованому каталозі
+   «До 2 годин від Києва ✓» стоїть у звичайному одязі, з самою галочкою.
+   Закріплення й обране — різні властивості й можуть стояти разом. */
+.k-chip--on::after {
+  --icon-mask: url("../concept/icons/check-circle.svg");
+  content: ""; width: var(--size-icon-sm); height: var(--size-icon-sm);
+  background: currentColor;
+  -webkit-mask: var(--icon-mask) center / contain no-repeat;
+          mask: var(--icon-mask) center / contain no-repeat;
+}
+/* Перемикач вигляду — не фільтр: інший одяг, щоб не плутали */
+.k-chip--view {
+  border: 0; background: transparent; box-shadow: var(--ring-action);
+  color: var(--color-action); font-weight: var(--weight-semi);
+}

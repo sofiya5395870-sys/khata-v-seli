@@ -1,0 +1,13 @@
+/* Сітка списку осель.
+   Значення — з /tokens.css: колір тільки через роль, геометрія з primitive.
+   Розмітка компонента — у вітрині ui/kit.html. */
+
+/* ═══ Список ══════════════════════════════════════════════════════ */
+
+.k-list {
+  list-style: none; margin: 0; padding: var(--space-4);
+  display: grid; gap: var(--space-6); align-items: stretch;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 700px)  { .k-list { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .k-list { grid-template-columns: repeat(3, 1fr); } }

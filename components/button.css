@@ -1,0 +1,40 @@
+/* Кнопки й підвал дій.
+   Значення — з /tokens.css: колір тільки через роль, геометрія з primitive.
+   Розмітка компонента — у вітрині ui/kit.html. */
+
+/* ═══ Кнопки ══════════════════════════════════════════════════════════
+   Залита на блок одна: друга дія й далі — контурні. ════════════════ */
+
+.k-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: flex-start; }
+
+.k-btn {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: var(--size-control); padding: var(--space-3) var(--space-4);
+  border: 0; border-radius: var(--radius-pill);
+  background: var(--color-action); color: var(--text-on-action);
+  font: var(--weight-semi) var(--type-sm) / 1 var(--font-text);
+  text-decoration: none; cursor: pointer;
+  transition: background var(--duration-fast) var(--ease);
+}
+.k-btn:hover  { background: var(--color-action-pressed); }
+.k-btn:active { background: var(--color-action-pressed); }
+
+.k-btn--ghost {
+  background: transparent; color: var(--color-action); box-shadow: var(--ring-action);
+}
+.k-btn--ghost:hover, .k-btn--ghost:active { background: var(--bg-hover); }
+
+.k-btn[disabled], .k-btn[aria-disabled="true"] {
+  background: var(--bg-disabled); color: var(--text-disabled);
+  box-shadow: none; cursor: not-allowed;
+}
+
+/* Друга ЗАЛИТА в одному підвалі сама стає контурною — правило діє без
+   уважності того, хто пише розмітку. Контурна, що стоїть попереду, залитою
+   не рахується: інакше «Забронювати» після «Подивитись оселю» гасне. */
+.k-actions .k-btn:not(.k-btn--ghost) ~ .k-btn:not(.k-btn--ghost) {
+  background: transparent; color: var(--color-action); box-shadow: var(--ring-action);
+}
+.k-actions .k-btn:not(.k-btn--ghost) ~ .k-btn:not(.k-btn--ghost):hover {
+  background: var(--bg-hover);
+}

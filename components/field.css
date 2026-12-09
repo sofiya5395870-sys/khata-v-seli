@@ -1,0 +1,39 @@
+/* Поля форми: рядок, підпис, поле, помилка поля.
+   Значення — з /tokens.css: колір тільки через роль, геометрія з primitive.
+   Розмітка компонента — у вітрині ui/kit.html. */
+
+/* ═══ Поля форми ══════════════════════════════════════════════════ */
+
+.k-row { display: grid; gap: var(--space-3); }
+@media (min-width: 700px) { .k-row--3 { grid-template-columns: repeat(3, 1fr); } }
+
+.k-field { display: grid; gap: var(--space-1); margin: 0; }
+.k-label {
+  font-size: var(--type-xs); font-weight: var(--weight-semi);
+  letter-spacing: var(--tracking-label); color: var(--text-muted);
+}
+.k-input {
+  min-height: var(--size-control); padding: var(--space-3) var(--space-4);
+  background: var(--bg-field); color: var(--text-primary);
+  border: var(--border-hair); border-radius: var(--radius-sm);
+  font: var(--weight-regular) var(--type-base) / 1.4 var(--font-text);
+}
+.k-input::placeholder { color: var(--text-muted); }
+.k-input:hover { border-color: var(--line-hover); }
+
+/* Випадний список: те саме поле, стрілка намальована маскою, не гліфом. */
+select.k-input {
+  appearance: none; padding-right: var(--space-10);
+  background-image: url("../concept/icons/alt-arrow-right.svg");
+  background-repeat: no-repeat;
+  background-position: right var(--space-4) center;
+  background-size: var(--size-icon-md);
+}
+
+/* Помилка поля. Валідації на 42 екранах немає жодної — це перше, що
+   треба дописати; кіт тримає для неї місце, але тексту не вигадує. */
+.k-input[aria-invalid="true"] { border: var(--border-danger); }
+.k-error {
+  display: flex; align-items: center; gap: var(--space-1);
+  margin: 0; color: var(--text-danger); font-size: var(--type-xs);
+}

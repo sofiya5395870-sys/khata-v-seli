@@ -1,0 +1,16 @@
+/* Поле гарантованого набору.
+   Значення — з /tokens.css: колір тільки через роль, геометрія з primitive.
+   Розмітка компонента — у вітрині ui/kit.html. */
+
+/* ═══ Поле гарантії ═══════════════════════════════════════════════════
+   Гарантований набір стоїть НАД списком, а не дрібним у підвалі.
+   Трава каже: це дано, а не вибрано. ══════════════════════════════ */
+
+.k-guarantee {
+  display: flex; align-items: flex-start; gap: var(--space-2);
+  margin: 0 var(--space-4) var(--space-4); max-width: var(--measure);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-given); color: var(--text-primary);
+  border-radius: var(--radius-sm); font-size: var(--type-base); line-height: var(--leading-snug);
+}
+.k-guarantee .k-i { color: var(--color-verified); margin-top: 2px; }

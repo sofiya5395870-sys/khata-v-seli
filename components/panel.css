@@ -1,0 +1,52 @@
+/* Панель-блок: повідомлення, порожній стан, блок кабінету.
+   Значення — з /tokens.css: колір тільки через роль, геометрія з primitive.
+   Розмітка компонента — у вітрині ui/kit.html. */
+
+/* ═══ Панель-блок ═════════════════════════════════════════════════════
+   Повідомлення, порожній стан, блок кабінету. Та сама форма, що картка
+   оселі, але волосінь замість канта: за панель ніхто 50% доби не
+   повертає. ═══════════════════════════════════════════════════════ */
+
+.k-panel {
+  display: grid; gap: var(--space-3);
+  margin: 0 var(--space-4) var(--space-4);
+  padding: var(--space-3) var(--space-3) var(--space-4);
+  background: var(--bg-surface);
+  border: var(--border-hair); border-radius: var(--radius-lg);
+}
+.k-panel__h {
+  display: flex; align-items: center; gap: var(--space-2); margin: 0;
+  font-family: var(--font-display); font-weight: var(--weight-semi);
+  font-size: var(--type-lg); line-height: var(--leading-head);
+  letter-spacing: var(--tracking-head); color: var(--text-primary);
+}
+.k-panel__h .k-i { color: var(--color-verified); }
+/* Пояснення в панелі: другорядне, але не дрібне до нечитабельності */
+.k-note {
+  margin: 0; max-width: var(--measure);
+  color: var(--text-muted); font-size: var(--type-sm); line-height: var(--leading-snug);
+}
+.k-panel .k-actions { align-self: start; justify-self: start; }
+
+/* Помилка має власну поверхню й читається без іконки. */
+.k-panel--error { background: var(--bg-danger); border: var(--border-danger); }
+.k-panel--error .k-panel__h { color: var(--text-danger); }
+.k-panel--error .k-panel__h .k-i { color: var(--text-danger); }
+.k-panel--error .k-note { color: var(--text-primary); }
+
+/* Очікування — той самий блок, синій годинник замість зеленої галочки. */
+.k-panel--wait .k-panel__h .k-i { color: var(--color-waiting); }
+
+/* Портрет людини — круглий і невеликий: це гість, а не оселя. */
+.k-portrait {
+  width: var(--size-portrait); height: var(--size-portrait); border-radius: var(--radius-pill);
+  background: var(--bg-waiting) center / cover no-repeat;
+  object-fit: cover;
+}
+/* Кадр оселі в панелі — 3:2, не на всю ширину картки */
+.k-panel__shot {
+  aspect-ratio: var(--ratio-shot); max-height: var(--size-shot-max); max-width: 100%;
+  border-radius: var(--radius-md);
+  background: var(--bg-waiting) center / cover no-repeat;
+  object-fit: cover;
+}

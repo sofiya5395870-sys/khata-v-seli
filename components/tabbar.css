@@ -1,0 +1,41 @@
+/* Нижнє меню на телефоні.
+   Значення — з /tokens.css: колір тільки через роль, геометрія з primitive.
+   Розмітка компонента — у вітрині ui/kit.html. */
+
+/* ═══ Нижнє меню ══════════════════════════════════════════════════════
+   Сітка minmax(0, 1fr), не 1fr: інакше жирний підпис активного пункту
+   розштовхує сусідів при кожному перемиканні. ═════════════════════ */
+
+.k-tabbar {
+  position: sticky; bottom: 0; z-index: 2;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  text-align: center;
+  background: var(--bg-surface); border-top: var(--border-hair);
+  /* Поля з боків такі самі, як проміжок між пунктами, щоб крайні не
+     притискались до краю екрана. Знизу — місце під домашню смужку. */
+  padding-left: var(--space-1); padding-right: var(--space-1);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+/* Відступ однаковий у всіх чотирьох, а не тільки в активного: тоді підсвітка
+   не торкається країв смуги, а колонки лишаються однакової ширини. */
+.k-tab {
+  display: grid; align-content: center; justify-items: center; gap: var(--space-1);
+  min-height: var(--size-tab); min-width: 0; padding: var(--space-chip) var(--space-1);
+  margin: var(--space-1); border-radius: var(--radius-sm);
+  color: var(--text-muted); font-size: var(--type-xs); line-height: 1.2;
+  text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.k-tab[aria-current="page"] {
+  color: var(--color-current); background: var(--bg-current); font-weight: var(--weight-semi);
+}
+.k-tab__ic { position: relative; display: block; }
+/* Лічильник — контуром, не заливкою: акцент витрачається на дію. */
+.k-badge {
+  position: absolute; top: -6px; right: -8px;
+  min-width: var(--size-badge); height: var(--size-badge);
+  padding: 0 var(--space-badge);
+  background: var(--bg-surface); color: var(--color-verified);
+  border: 1px solid var(--color-verified); border-radius: var(--radius-badge);
+  font-size: var(--type-badge); line-height: var(--leading-badge); font-style: normal;
+  font-weight: var(--weight-semi);
+}
