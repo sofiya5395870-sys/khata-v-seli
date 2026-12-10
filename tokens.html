@@ -146,6 +146,7 @@
       <li><span class="sw" style="background:#F0E8E0"></span><b>кора</b><code>--kora</code><span class="hex">#F0E8E0</span><p>Те саме: тло розповіді.</p></li>
       <li><span class="sw" style="background:#3E3128"></span><b>кора, текст</b><code>--kora-text</code><span class="hex">#3E3128</span><p>Те саме: текст на тлі розповіді.</p></li>
     </ul>
+    <div class="note"><p>До них додались дві <i>ролі</i>, які свою роботу втратили: <code>--bg-disabled</code> і <code>--text-disabled</code>. Поки недоступну кнопку перефарбовували, вони малювали її фон і напис. Відколи недоступне глушиться прозорістю, фарбувати нема чого. Ролі лишені оголошеними й обгороджені в <code>tokens.css</code>: прибирати їх зарано, бо рішення по недоступному ще відкрите.</p></div>
   </section>
 
   <section class="pane" id="scales">
@@ -229,8 +230,6 @@
         <tr><td><code>--bg-page</code></td><td><span class="dot" style="background:#F8FAF7"></span><span class="ref">var(--tuman)</span></td><td>полотно сторінки</td></tr>
         <tr><td><code>--bg-surface</code></td><td><span class="dot" style="background:#FFFFFF"></span><span class="ref">var(--papir)</span></td><td>картка, панель, шапка, відгук</td></tr>
         <tr><td><code>--bg-field</code></td><td><span class="dot" style="background:#FFFFFF"></span><span class="ref">var(--papir)</span></td><td>поле вводу</td></tr>
-        <tr><td><code>--bg-hover</code></td><td><span class="dot" style="background:#E6EEE4"></span><span class="ref">var(--verba)</span></td><td>чіп і контурна кнопка під курсором</td></tr>
-        <tr><td><code>--bg-disabled</code></td><td><span class="dot" style="background:#E6EEE4"></span><span class="ref">var(--verba)</span></td><td>недоступна кнопка</td></tr>
         <tr><td><code>--bg-waiting</code></td><td><span class="dot" style="background:#E6EEE4"></span><span class="ref">var(--verba)</span></td><td>заглушка, поки дані в дорозі</td></tr>
         <tr><td><code>--bg-given</code></td><td><span class="dot" style="background:#DCEBDA"></span><span class="ref">var(--trava)</span></td><td>гарантований набір і доказ поза фото</td></tr>
         <tr><td><code>--bg-current</code></td><td><span class="dot" style="background:#DCEBDA"></span><span class="ref">var(--trava)</span></td><td>поточний пункт нижнього меню</td></tr>
@@ -245,7 +244,6 @@
         <tbody>
         <tr><td><code>--text-primary</code></td><td><span class="dot" style="background:#14201A"></span><span class="ref">var(--chornylo)</span></td><td>основний текст</td></tr>
         <tr><td><code>--text-muted</code></td><td><span class="dot" style="background:#55625A"></span><span class="ref">var(--polyn)</span></td><td>другорядний текст і підписи</td></tr>
-        <tr><td><code>--text-disabled</code></td><td><span class="dot" style="background:#55625A"></span><span class="ref">var(--polyn)</span></td><td>напис недоступної кнопки</td></tr>
         <tr><td><code>--text-on-action</code></td><td><span class="dot" style="background:#FFFFFF"></span><span class="ref">var(--papir)</span></td><td>напис на залитій кнопці</td></tr>
         <tr><td><code>--text-danger</code></td><td><span class="dot" style="background:#B3261E"></span><span class="ref">var(--kalyna)</span></td><td>текст помилки</td></tr>
         <tr><td><code>--text-on-glass</code></td><td><span class="dot" style="background:#14201A"></span><span class="ref">var(--chornylo)</span></td><td>текст на тій смузі</td></tr>
@@ -256,11 +254,9 @@
         <thead><tr><th>Роль</th><th>Показує на</th><th>Де стоїть</th></tr></thead>
         <tbody>
         <tr><td><code>--color-action</code></td><td><span class="dot" style="background:#2E6B45"></span><span class="ref">var(--lyst)</span></td><td>залита кнопка, контурна кнопка, закріплений чіп</td></tr>
-        <tr><td><code>--color-action-pressed</code></td><td><span class="dot" style="background:#245437"></span><span class="ref">var(--lyst-press)</span></td><td>кнопка під пальцем</td></tr>
         <tr><td><code>--color-verified</code></td><td><span class="dot" style="background:#2E6B45"></span><span class="ref">var(--lyst)</span></td><td>кант картки, значок доказу, значок числа</td></tr>
         <tr><td><code>--color-verified-on-glass</code></td><td><span class="dot" style="background:#2E6B45"></span><span class="ref">var(--lyst)</span></td><td>значок на тій смузі</td></tr>
         <tr><td><code>--color-current</code></td><td><span class="dot" style="background:#2E6B45"></span><span class="ref">var(--lyst)</span></td><td>поточний пункт меню й шапки</td></tr>
-        <tr><td><code>--color-focus</code></td><td><span class="dot" style="background:#2E6B45"></span><span class="ref">var(--lyst)</span></td><td>межа фокуса з клавіатури</td></tr>
         <tr><td><code>--color-selection</code></td><td><span class="dot" style="background:#2E6B45"></span><span class="ref">var(--lyst)</span></td><td>виділення тексту</td></tr>
         <tr><td><code>--color-link</code></td><td><span class="dot" style="background:#3C7A8C"></span><span class="ref">var(--richka)</span></td><td>посилання</td></tr>
         <tr><td><code>--color-waiting</code></td><td><span class="dot" style="background:#3C7A8C"></span><span class="ref">var(--richka)</span></td><td>стан очікування</td></tr>
@@ -272,14 +268,30 @@
         <thead><tr><th>Роль</th><th>Показує на</th><th>Де стоїть</th></tr></thead>
         <tbody>
         <tr><td><code>--line-hair</code></td><td><span class="dot" style="background:#CBD5C8"></span><span class="ref">var(--liniya)</span></td><td>волосінь між поверхнями</td></tr>
-        <tr><td><code>--line-hover</code></td><td><span class="dot" style="background:#55625A"></span><span class="ref">var(--polyn)</span></td><td>межа поля під курсором</td></tr>
         <tr><td><code>--border-hair</code></td><td><span class="ref">1px solid var(--line-hair)</span></td><td>готова волосінь</td></tr>
         <tr><td><code>--border-kant</code></td><td><span class="ref">2px solid var(--color-verified)</span></td><td>готовий кант</td></tr>
         <tr><td><code>--border-danger</code></td><td><span class="ref">1px solid var(--color-danger)</span></td><td>готова межа помилки</td></tr>
         <tr><td><code>--ring-action</code></td><td><span class="ref">inset 0 0 0 2px var(--color-action)</span></td><td>готове кільце контурної кнопки</td></tr>
         </tbody>
       </table>
-    <div class="note"><p>Чотири межі — <code>--border-hair</code>, <code>--border-kant</code>, <code>--border-danger</code>, <code>--ring-action</code> — зібрані готовими: товщина, тип лінії й роль разом. Клас пише <code>border: var(--border-kant)</code> одним рядком і не може випадково взяти кант іншої товщини.</p></div>
+    <div class="note"><p>П'ять меж — <code>--border-hair</code>, <code>--border-kant</code>, <code>--border-danger</code>, <code>--border-focus</code>, <code>--ring-action</code> — зібрані готовими: товщина, тип лінії й роль разом. Клас пише <code>border: var(--border-kant)</code> одним рядком і не може випадково взяти кант іншої товщини.</p></div>
+
+      <h3>Стан</h3>
+      <p class="sub">Чотири стани на все інтерактивне: під курсором, під пальцем, з клавіатури, недоступно. Наведення й натиск міняють тільки фон, колір і межу — вони не переставляють елемент і не міняють його розміру, бо сусіди тоді совалися б на кожен рух миші.</p>
+      <table class="t">
+        <thead><tr><th>Роль</th><th>Показує на</th><th>Де стоїть</th></tr></thead>
+        <tbody>
+        <tr><td><code>--bg-hover</code></td><td><span class="dot" style="background:#E6EEE4"></span><span class="ref">var(--verba)</span></td><td>під курсором: чіп, контурна кнопка, пункт нижнього меню, посилання шапки — усе, що не залите зеленим</td></tr>
+        <tr><td><code>--bg-pressed</code></td><td><span class="dot" style="background:#DCEBDA"></span><span class="ref">var(--trava)</span></td><td>ті самі елементи під пальцем</td></tr>
+        <tr><td><code>--color-action-pressed</code></td><td><span class="dot" style="background:#245437"></span><span class="ref">var(--lyst-press)</span></td><td>залита кнопка під пальцем: у неї свій притиснутий зелений, бо світлий фон на ній не видно</td></tr>
+        <tr><td><code>--line-hover</code></td><td><span class="dot" style="background:#55625A"></span><span class="ref">var(--polyn)</span></td><td>межа поля вводу під курсором</td></tr>
+        <tr><td><code>--color-focus</code></td><td><span class="dot" style="background:#2E6B45"></span><span class="ref">var(--lyst)</span></td><td>колір межі, яку видно при переході клавішею Tab</td></tr>
+        <tr><td><code>--border-focus</code></td><td><span class="ref">2px solid var(--color-focus)</span></td><td>готова межа фокуса — оголошена один раз на весь екран</td></tr>
+        <tr><td><code>--opacity-disabled</code></td><td><span class="ref">0.45</span></td><td>недоступне глушиться прозорістю й втрачає курсор, а не перефарбовується вручну</td></tr>
+        </tbody>
+      </table>
+      <div class="note"><p>Два стани з чотирьох оголошені один раз на весь екран, а не в кожному компоненті: межа фокуса й приглушення недоступного. Через це жоден компонент не може завести собі <i>трохи іншу</i> рамку фокуса, а недоступна кнопка не потребує власних кольорів — у неї та сама заливка, просто тихіша.</p>
+      <p><code>--opacity-disabled</code> — єдина роль у файлі, яка не колір. Вона тут тому, що «недоступно» в цій системі не колір, а гучність.</p></div>
   </section>
 
   <section class="pane" id="motion">
@@ -312,14 +324,17 @@
         <tr><td>посилання</td><td>річка на поверхні</td><td class="n">4.82:1</td><td>4,5:1</td><td>проходить</td></tr>
         <tr><td>посилання</td><td>річка на полотні</td><td class="n">4.59:1</td><td>4,5:1</td><td>проходить</td></tr>
         <tr><td>помилка</td><td>калина на своїй поверхні</td><td class="n">5.61:1</td><td>4,5:1</td><td>проходить</td></tr>
-        <tr><td>недоступний напис</td><td>полин на вербі</td><td class="n">5.40:1</td><td>4,5:1</td><td>проходить</td></tr>
         <tr><td>поточний пункт</td><td>лист на траві</td><td class="n">5.12:1</td><td>4,5:1</td><td>проходить</td></tr>
         <tr><td>кант</td><td>лист на поверхні</td><td class="n">6.35:1</td><td>3:1</td><td>проходить</td></tr>
         <tr><td>межа фокуса</td><td>лист на поверхні</td><td class="n">6.35:1</td><td>3:1</td><td>проходить</td></tr>
+        <tr><td>межа фокуса</td><td>лист на траві — найтісніша пара зі світлих</td><td class="n">5.12:1</td><td>3:1</td><td>проходить</td></tr>
+        <tr><td>недоступне</td><td>напис на залитій кнопці крізь прозорість 0,45</td><td class="n">2.04:1</td><td>не діє</td><td>виняток</td></tr>
         <tr><td>межа помилки</td><td>калина на поверхні</td><td class="n">6.54:1</td><td>3:1</td><td>проходить</td></tr>
       </tbody>
     </table>
-    <div class="note"><p>Усі текстові пари проходять AA. Найтісніша — <b>4,59:1</b>, посилання на полотні; найвільніша — 16,78:1. Поріг продукту записаний як 4,5:1, і він тримається.</p></div>
+    <div class="note"><p>Усі текстові пари проходять AA. Найтісніша — <b>4,59:1</b>, посилання на полотні; найвільніша — 16,78:1. Поріг продукту записаний як 4,5:1, і він тримається.</p>
+    <p>Межа фокуса міряна до всіх п'яти поверхонь, на яких може опинитись: туман, папір, верба, трава, тло помилки. Найгірша пара — <b>5,12:1</b> при порозі 3:1, тож рамку видно скрізь, а не лише на білому.</p>
+    <p>Недоступне стоїть у таблиці окремо, бо поріг на нього не поширюється: WCAG виводить вимкнені елементи з-під вимоги контрасту. Але 2,04:1 — дуже тихо навіть для винятку, і це відкрите питання нижче.</p></div>
     <p style="margin-top:var(--space-6)">Волосінь між поверхнями дає 1,51:1, і це не порушення: поріг 3:1 написаний для межі, яка називає елемент, а наша розділяє поверхні. Картка впізнається кантом, а не контрастом тла.</p>
   </section>
 
@@ -347,6 +362,10 @@
         <p>Текст помилки й межа помилки, посилання й очікування, «дано» й «поточне», недоступне й очікування — кожна пара тримає однакове значення в обох перевірених темах. Поки вони не розійшлися, доказу, що їх двоє, немає.</p></li>
       <li><b>Чотири кольори без роботи</b>
         <p>Дуб, кора й кора-текст оголошені під розповіді господарів — редакційна половина продукту кольору ще не має. Роса оголошена під скло без фотографії; такого місця в продукті поки немає.</p></li>
+      <li><b>Недоступне у світлій темі глушиться сильніше, ніж у темній</b>
+        <p>Прозорість недоступного — 0,45 у світлій темі й 0,55 у темній. На залитій кнопці це дає 2,04:1 у світлій проти 5,01:1 у темній: тема, яку продукт справді показує, читається гірше за ту, яку він не показує. Поріг тут не діє, але різниця в два з половиною рази на одне й те саме «недоступно» — не рішення, а недогляд, і його ще не ухвалено.</p></li>
+      <li><b>Другого темного зеленого немає</b>
+        <p>Під курсором і під пальцем залита кнопка виглядає однаково: притиснутий зелений у палітрі один. Людина не бачить, що натиск дійшов. Додати щабель між листом і листом натиснутим — рішення по палітрі, і воно записане замовленням у <code>design-system/backlog.md</code>.</p></li>
       <li><b>У палітрі немає світлого червоного</b>
         <p>Через це межа помилки на темному полі дає 2,57:1 при порозі 3:1 — єдина пара, яку не вдалося скласти з наявного. У світлій темі питання не стоїть.</p></li>
       <li><b>Сорок два екрани ще на старому шарі</b>
@@ -358,8 +377,8 @@
 
 <footer>
   <div class="wrap"><div class="pane" style="padding:var(--space-6) var(--space-10)">
-    <p>Значення — у <code>design-system/tokens.css</code>, класи — у <code>design-system/components/</code>. Кожен клас системи в роботі видно на <a href="ui/kit.html">вітрині компонентів</a>.</p>
-    <p>Що стояло в коті до розколу й куди поділась кожна змінна — у <code>tokens/tokens-audit.md</code>. Що знайшла прискіплива перевірка — у <code>tokens/defects.md</code>.</p>
+    <p>Значення — у <code>design-system/tokens.css</code>, класи — у <code>design-system/components/</code>. Кожен клас системи в роботі видно на <a href="design-system/docs/showcase.html">стенді дизайн-системи</a>, де в кожного компонента своя сторінка зі станами в обох темах.</p>
+    <p>Що стояло в коті до розколу й куди поділась кожна змінна — у <code>tokens/tokens-audit.md</code>. Що знайшла прискіплива перевірка — у <code>tokens/defects.md</code>. Чого системі бракує й на що вона чекає — у <code>design-system/backlog.md</code>.</p>
   </div></div>
 </footer>
 
