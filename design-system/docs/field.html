@@ -1,68 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Поля форми · дизайн-система «Хата в селі»</title>
 <meta name="description" content="Поле, підпис над ним і рядок помилки під ним. Висота 44 px, текст 16 px — кегль, на якому мобільні браузери не наближають поле.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232E6B45%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232E6B45'/%3E%3Cpath d='M7 15.6 16 8.4l9 7.2V24a1 1 0 0 1-1 1h-5v-6h-6v6H8a1 1 0 0 1-1-1z' fill='%23F8FAF7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/sidebar.css">
 <link rel="stylesheet" href="../index.css">
 <link rel="stylesheet" href="docs.css">
+<script src="../../assets/nav.js" defer></script>
 </head>
-<body>
+<body data-page="09" data-base="../../">
 
-<header class="d-top">
-  <p class="d-top__brand"><a href="showcase.html">Хата в селі · дизайн-система</a></p>
-  <p class="d-top__out"><a href="../../index.html">До кейсу</a> · <a href="../../ui/kit.html">Вітрина</a> · <a href="../../tokens.html">Токени</a></p>
-</header>
-
-<div class="d-wrap">
-<nav class="d-side" aria-label="Компоненти системи">
-<p class="d-side__h"><a href="showcase.html">Усі компоненти</a></p>
-<p class="d-side__h"><a href="patterns.html">Патерни</a></p>
-<p class="d-side__h"><a href="../examples/saved-compare.html">Екран із системи</a></p>
-<p class="d-side__h"><a href="why.html">Чому система така</a></p>
-<p class="d-side__g">Основа</p><ul class="d-side__l">
-<li><a href="base.html">Основа екрана</a></li>
-<li><a href="shell.html">Оболонка</a></li>
-<li><a href="icon.html">Іконка</a></li>
-</ul>
-<p class="d-side__g">Навігація</p><ul class="d-side__l">
-<li><a href="header.html">Шапка</a></li>
-<li><a href="tabbar.html">Нижнє меню</a></li>
-<li><a href="chips.html">Смуга чіпів</a></li>
-<li><a href="heading.html">Заголовок і лічильник</a></li>
-</ul>
-<p class="d-side__g">Оселя</p><ul class="d-side__l">
-<li><a href="card.html">Картка оселі</a></li>
-<li><a href="list.html">Список осель</a></li>
-<li><a href="facts.html">Таблиця фактів</a></li>
-<li><a href="proof.html">Смуга доказу</a></li>
-<li><a href="guarantee.html">Поле гарантії</a></li>
-</ul>
-<p class="d-side__g">Дія</p><ul class="d-side__l">
-<li><a href="button.html">Кнопки</a></li>
-<li><a href="actionbar.html">Смуга дії внизу</a></li>
-</ul>
-<p class="d-side__g">Блоки</p><ul class="d-side__l">
-<li><a href="panel.html">Панель</a></li>
-<li><a href="review.html">Картка відгуку</a></li>
-</ul>
-<p class="d-side__g">Форма</p><ul class="d-side__l">
-<li><a href="field.html" aria-current="page">Поля форми</a></li>
-</ul>
-<p class="d-side__g">Очікування</p><ul class="d-side__l">
-<li><a href="skeleton.html">Заглушка очікування</a></li>
-</ul>
-</nav>
-<main class="d-page">
-<header class="d-head">
-<p class="d-kin">Компонент</p>
+<header class="top" id="overview" tabindex="-1"><div class="wrap"><div class="pane">
+<p class="d-kin">Крок 9 · компонент системи</p>
 <h1>Поля форми</h1>
 <p class="d-lead">Поле, підпис над ним і рядок помилки під ним. Висота 44 px, текст 16 px — кегль, на якому мобільні браузери не наближають поле.</p>
 <p class="d-meta"><code>design-system/components/field.css</code><span class="d-meta__s">.k-row · .k-field · .k-label · .k-input · .k-error</span></p>
-</header>
-<section class="d-sec" id="anatomy"><h2>Анатомія</h2>
+</div></div></header>
+<div class="wrap" id="main">
+<section class="pane" id="anatomy"><h2>Анатомія</h2>
 <div class="d-stage">
 <div class="k-screen" style="padding:var(--space-4)"><div class="k-row k-row--3">
   <p class="k-field"><label class="k-label" for="d1">Заїзд</label><input class="k-input" id="d1" type="text" value="7 листопада"></p>
@@ -79,7 +40,7 @@
 <dt><code>select.k-input</code></dt><dd>Випадний список — те саме поле зі стрілкою, намальованою маскою.</dd>
 <dt><code>.k-error</code></dt><dd>Рядок помилки під полем: калина 12 px, зі значком.</dd>
 </dl></section>
-<section class="d-sec" id="variants"><h2>Варіанти й розміри</h2>
+<section class="pane" id="variants"><h2>Варіанти й розміри</h2>
 <div class="d-grid">
 <figure class="d-var"><div class="d-stage">
 <div class="k-screen" style="padding:var(--space-4);max-width:360px"><p class="k-field"><label class="k-label" for="f1">Строк і дати</label><input class="k-input" id="f1" type="text" placeholder="7–9 листопада"></p></div>
@@ -98,21 +59,25 @@
 </div><figcaption>Три в ряд</figcaption></figure>
 </div>
 </section>
-<section class="d-sec" id="states"><h2>Стани</h2>
+<section class="pane" id="states"><h2>Стани</h2>
 <p>Три стани з чотирьох і один, якого немає навмисне. Натиск на полі одразу переводить у нього фокус — отже «натиснуте» поле це поле з рамкою фокуса, і окреме правило ніхто б не побачив. Правил, яких не видно, у систему не пишемо.</p>
 <div class="d-themes">
-<figure class="d-theme"><div class="d-stage"><div class="d-cells">
+<figure class="d-theme">
+<div class="d-stage"><div class="d-cells">
 <div class="d-cell"><p class="k-field" style="min-width:150px"><span class="k-label">Строк і дати</span><input class="k-input" type="text" value="7–9 листопада"></p><span>спокій</span></div>
 <div class="d-cell"><p class="k-field" style="min-width:150px"><span class="k-label">Строк і дати</span><input class="k-input" type="text" value="7–9 листопада" data-state="hover"></p><span>під курсором</span></div>
 <div class="d-cell"><p class="k-field" style="min-width:150px"><span class="k-label">Строк і дати</span><input class="k-input" type="text" value="7–9 листопада" data-state="focus"></p><span>з клавіатури</span></div>
 <div class="d-cell"><p class="k-field" style="min-width:150px"><span class="k-label">Строк і дати</span><input class="k-input" type="text" value="7–9 листопада" data-state="off"></p><span>недоступно</span></div>
-</div></div><figcaption>Світла тема</figcaption></figure>
-<figure class="d-theme"><div class="d-stage" data-theme="dark"><div class="d-cells">
+</div></div>
+<figcaption>Світла тема</figcaption></figure>
+<figure class="d-theme">
+<div class="d-stage" data-theme="dark"><div class="d-cells">
 <div class="d-cell"><p class="k-field" style="min-width:150px"><span class="k-label">Строк і дати</span><input class="k-input" type="text" value="7–9 листопада"></p><span>спокій</span></div>
 <div class="d-cell"><p class="k-field" style="min-width:150px"><span class="k-label">Строк і дати</span><input class="k-input" type="text" value="7–9 листопада" data-state="hover"></p><span>під курсором</span></div>
 <div class="d-cell"><p class="k-field" style="min-width:150px"><span class="k-label">Строк і дати</span><input class="k-input" type="text" value="7–9 листопада" data-state="focus"></p><span>з клавіатури</span></div>
 <div class="d-cell"><p class="k-field" style="min-width:150px"><span class="k-label">Строк і дати</span><input class="k-input" type="text" value="7–9 листопада" data-state="off"></p><span>недоступно</span></div>
-</div></div><figcaption>Темна тема</figcaption></figure>
+</div></div>
+<figcaption>Темна тема</figcaption></figure>
 </div>
 <dl class="d-parts">
 <dt><code>:hover</code></dt><dd>Межа темнішає: <code>--line-hover</code>. Висота й відступи не міняються.</dd>
@@ -121,12 +86,12 @@
 <dt><code>помилка</code></dt><dd>Не стан наведення, а стан даних: <code>aria-invalid="true"</code> міняє межу на калинову. Стоїть поруч із рамкою фокуса й не замінює її.</dd>
 </dl>
 </section>
-<section class="d-sec" id="when"><h2>Коли вживати</h2>
+<section class="pane" id="when"><h2>Коли вживати</h2>
 <p>Стоїть на восьми екранах: Головна, Бронювання, Звернення, Чат, Критерії відбору, Кабінет.</p>
 <p><b>Валідації на сорока двох екранах немає жодної.</b> Це записано відкритим у <code>microcopy.md</code> і це перше, що треба дописати. Кіт тримає для помилки місце й вигляд, але тексту за продукт не вигадує — рядок помилки пишеться разом із правилом, яке його викликає.</p>
 <p>Фокус на полі малює не поле, а основа екрана: одна межа фокуса на все інтерактивне. Тому поле не має власного правила <code>:focus</code>.</p>
 </section>
-<section class="d-sec" id="rules"><h2>Правило і антиправило</h2><div class="d-pair">
+<section class="pane" id="rules"><h2>Правило і антиправило</h2><div class="d-pair">
 <section class="d-rule d-rule--yes"><h3>Так</h3><div class="d-stage">
 <div class="k-screen" style="padding:var(--space-4);max-width:360px"><p class="k-field"><label class="k-label" for="r1">Строк і дати</label><input class="k-input" id="r1" type="text" placeholder="7–9 листопада"></p></div>
 </div><p>Підпис стоїть над полем і лишається видимим. Підказка в полі показує формат, а не замінює підпис.</p></section>
@@ -134,11 +99,50 @@
 <div class="k-screen"><section class="k-chips"><button class="k-chip k-chip--on" type="button">з чаном</button><button class="k-chip" type="button">біля водойми</button></section></div>
 </div><p>Коли відповідей кілька й вони готові, беруть чіпи: варіанти видно всі одразу. Поле — для того, що людина вписує сама.</p></section>
 </div></section>
-</main>
+<section class="pane" id="all">
+<h2>Решта компонентів</h2>
+<p class="sub">Вісімнадцять цеглин, із яких збирається кожен екран. У кожної своя сторінка.</p>
+<div class="d-kin-list">
+<div><p>Основа</p><ul>
+<li><a href="base.html">Основа екрана</a></li>
+<li><a href="shell.html">Оболонка</a></li>
+<li><a href="icon.html">Іконка</a></li>
+</ul></div>
+<div><p>Навігація</p><ul>
+<li><a href="header.html">Шапка</a></li>
+<li><a href="tabbar.html">Нижнє меню</a></li>
+<li><a href="chips.html">Смуга чіпів</a></li>
+<li><a href="heading.html">Заголовок і лічильник</a></li>
+</ul></div>
+<div><p>Оселя</p><ul>
+<li><a href="card.html">Картка оселі</a></li>
+<li><a href="list.html">Список осель</a></li>
+<li><a href="facts.html">Таблиця фактів</a></li>
+<li><a href="proof.html">Смуга доказу</a></li>
+<li><a href="guarantee.html">Поле гарантії</a></li>
+</ul></div>
+<div><p>Дія</p><ul>
+<li><a href="button.html">Кнопки</a></li>
+<li><a href="actionbar.html">Смуга дії внизу</a></li>
+</ul></div>
+<div><p>Блоки</p><ul>
+<li><a href="panel.html">Панель</a></li>
+<li><a href="review.html">Картка відгуку</a></li>
+</ul></div>
+<div><p>Форма</p><ul>
+<li><a href="field.html" aria-current="page">Поля форми</a></li>
+</ul></div>
+<div><p>Очікування</p><ul>
+<li><a href="skeleton.html">Заглушка очікування</a></li>
+</ul></div>
+</div></section>
 </div>
 
-<footer class="d-foot">
-  <p>Компоненти на цих сторінках малює той самий <code>design-system/index.css</code>, що й продукт. Це не знімки й не копії коду: якщо система зміниться, зміниться й ця сторінка.</p>
+<footer>
+  <div class="wrap"><div class="pane">
+    <p>Компоненти на цих сторінках малює той самий <code>design-system/index.css</code>, що й продукт. Це не знімки й не копії коду: якщо система зміниться, зміниться й ця сторінка.</p>
+    <p>Значення — у <code>design-system/tokens.css</code>, класи — у <code>design-system/components/</code>. Чого системі бракує — у <code>design-system/backlog.md</code>.</p>
+  </div></div>
 </footer>
 
 </body>

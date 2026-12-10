@@ -1,68 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Таблиця фактів · дизайн-система «Хата в селі»</title>
 <meta name="description" content="Два стовпці: підпис і значення. Цифри табличні, тому ціни в сусідніх картках стоять одна під одною й порівнюються очима.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232E6B45%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232E6B45'/%3E%3Cpath d='M7 15.6 16 8.4l9 7.2V24a1 1 0 0 1-1 1h-5v-6h-6v6H8a1 1 0 0 1-1-1z' fill='%23F8FAF7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/sidebar.css">
 <link rel="stylesheet" href="../index.css">
 <link rel="stylesheet" href="docs.css">
+<script src="../../assets/nav.js" defer></script>
 </head>
-<body>
+<body data-page="09" data-base="../../">
 
-<header class="d-top">
-  <p class="d-top__brand"><a href="showcase.html">Хата в селі · дизайн-система</a></p>
-  <p class="d-top__out"><a href="../../index.html">До кейсу</a> · <a href="../../ui/kit.html">Вітрина</a> · <a href="../../tokens.html">Токени</a></p>
-</header>
-
-<div class="d-wrap">
-<nav class="d-side" aria-label="Компоненти системи">
-<p class="d-side__h"><a href="showcase.html">Усі компоненти</a></p>
-<p class="d-side__h"><a href="patterns.html">Патерни</a></p>
-<p class="d-side__h"><a href="../examples/saved-compare.html">Екран із системи</a></p>
-<p class="d-side__h"><a href="why.html">Чому система така</a></p>
-<p class="d-side__g">Основа</p><ul class="d-side__l">
-<li><a href="base.html">Основа екрана</a></li>
-<li><a href="shell.html">Оболонка</a></li>
-<li><a href="icon.html">Іконка</a></li>
-</ul>
-<p class="d-side__g">Навігація</p><ul class="d-side__l">
-<li><a href="header.html">Шапка</a></li>
-<li><a href="tabbar.html">Нижнє меню</a></li>
-<li><a href="chips.html">Смуга чіпів</a></li>
-<li><a href="heading.html">Заголовок і лічильник</a></li>
-</ul>
-<p class="d-side__g">Оселя</p><ul class="d-side__l">
-<li><a href="card.html">Картка оселі</a></li>
-<li><a href="list.html">Список осель</a></li>
-<li><a href="facts.html" aria-current="page">Таблиця фактів</a></li>
-<li><a href="proof.html">Смуга доказу</a></li>
-<li><a href="guarantee.html">Поле гарантії</a></li>
-</ul>
-<p class="d-side__g">Дія</p><ul class="d-side__l">
-<li><a href="button.html">Кнопки</a></li>
-<li><a href="actionbar.html">Смуга дії внизу</a></li>
-</ul>
-<p class="d-side__g">Блоки</p><ul class="d-side__l">
-<li><a href="panel.html">Панель</a></li>
-<li><a href="review.html">Картка відгуку</a></li>
-</ul>
-<p class="d-side__g">Форма</p><ul class="d-side__l">
-<li><a href="field.html">Поля форми</a></li>
-</ul>
-<p class="d-side__g">Очікування</p><ul class="d-side__l">
-<li><a href="skeleton.html">Заглушка очікування</a></li>
-</ul>
-</nav>
-<main class="d-page">
-<header class="d-head">
-<p class="d-kin">Компонент</p>
+<header class="top" id="overview" tabindex="-1"><div class="wrap"><div class="pane">
+<p class="d-kin">Крок 9 · компонент системи</p>
 <h1>Таблиця фактів</h1>
 <p class="d-lead">Два стовпці: підпис і значення. Цифри табличні, тому ціни в сусідніх картках стоять одна під одною й порівнюються очима.</p>
 <p class="d-meta"><code>design-system/components/facts.css</code><span class="d-meta__s">.k-facts · .k-price</span></p>
-</header>
-<section class="d-sec" id="anatomy"><h2>Анатомія</h2>
+</div></div></header>
+<div class="wrap" id="main">
+<section class="pane" id="anatomy"><h2>Анатомія</h2>
 <div class="d-stage">
 <div class="k-screen" style="padding:var(--space-4);max-width:420px"><dl class="k-facts">
   <dt>Де</dt><dd>Витачів, Київська область</dd>
@@ -77,7 +38,7 @@
 <dt><code>dd</code></dt><dd>Значення: чорнило 14 px.</dd>
 <dt><code>.k-price</code></dt><dd>Ціна: 18 px напівжирним. За класом, а не за місцем у списку.</dd>
 </dl></section>
-<section class="d-sec" id="variants"><h2>Варіанти й розміри</h2>
+<section class="pane" id="variants"><h2>Варіанти й розміри</h2>
 <div class="d-grid">
 <figure class="d-var"><div class="d-stage">
 <div class="k-screen" style="padding:var(--space-4);max-width:380px"><dl class="k-facts"><dt>Де</dt><dd>Витачів, Київська область</dd><dt>Дорога</dt><dd>1 год 10 хв від Києва</dd></dl></div>
@@ -93,15 +54,15 @@
 </div><figcaption>Поки вантажиться</figcaption></figure>
 </div>
 </section>
-<section class="d-sec" id="states"><h2>Стани</h2>
+<section class="pane" id="states"><h2>Стани</h2>
 <p class="d-empty">Таблиця фактів станів не має. Якщо у значення стоїть посилання — господиня, місцевість, — стани в нього ті самі, що в переліку виходів.</p>
 </section>
-<section class="d-sec" id="when"><h2>Коли вживати</h2>
+<section class="pane" id="when"><h2>Коли вживати</h2>
 <p>Стоїть на шістнадцяти екранах — найчастіший компонент системи після заголовка.</p>
 <p><b>Правило ціни:</b> ціна набрана на крок більшим кеглем, ніж усе інше в списку фактів. Тест простий — якщо на екрані є ціна, вона має бути найбільшим числом на ньому.</p>
 <p>Ціна на екрані — та, за якою бронюють. Жодного «від» і жодної доплати, що з'явиться на наступному кроці.</p>
 </section>
-<section class="d-sec" id="rules"><h2>Правило і антиправило</h2><div class="d-pair">
+<section class="pane" id="rules"><h2>Правило і антиправило</h2><div class="d-pair">
 <section class="d-rule d-rule--yes"><h3>Так</h3><div class="d-stage">
 <div class="k-screen" style="padding:var(--space-4);max-width:380px"><dl class="k-facts"><dt>Ціна</dt><dd class="k-price">2 700 ₴ за добу</dd><dt>Зручності</dt><dd>камін, мангал, 2 кімнати</dd></dl></div>
 </div><p>Факт — це пара: підпис і значення. Читач з екрана чує їх зв'язаними, бо це справжній <code>&lt;dl&gt;</code>, а не два абзаци поруч.</p></section>
@@ -109,11 +70,50 @@
 <div class="k-screen" style="padding:var(--space-4)"><p class="k-note">Витачів, Київська область · 1 год 10 хв від Києва · 2 700 ₴ за добу · камін, мангал</p></div>
 </div><p>Коли факти злиті в один рядок через крапки, їх не можна ні порівняти між картками, ні прочитати з екрана. Суцільний рядок — для настрою, не для фактів.</p></section>
 </div></section>
-</main>
+<section class="pane" id="all">
+<h2>Решта компонентів</h2>
+<p class="sub">Вісімнадцять цеглин, із яких збирається кожен екран. У кожної своя сторінка.</p>
+<div class="d-kin-list">
+<div><p>Основа</p><ul>
+<li><a href="base.html">Основа екрана</a></li>
+<li><a href="shell.html">Оболонка</a></li>
+<li><a href="icon.html">Іконка</a></li>
+</ul></div>
+<div><p>Навігація</p><ul>
+<li><a href="header.html">Шапка</a></li>
+<li><a href="tabbar.html">Нижнє меню</a></li>
+<li><a href="chips.html">Смуга чіпів</a></li>
+<li><a href="heading.html">Заголовок і лічильник</a></li>
+</ul></div>
+<div><p>Оселя</p><ul>
+<li><a href="card.html">Картка оселі</a></li>
+<li><a href="list.html">Список осель</a></li>
+<li><a href="facts.html" aria-current="page">Таблиця фактів</a></li>
+<li><a href="proof.html">Смуга доказу</a></li>
+<li><a href="guarantee.html">Поле гарантії</a></li>
+</ul></div>
+<div><p>Дія</p><ul>
+<li><a href="button.html">Кнопки</a></li>
+<li><a href="actionbar.html">Смуга дії внизу</a></li>
+</ul></div>
+<div><p>Блоки</p><ul>
+<li><a href="panel.html">Панель</a></li>
+<li><a href="review.html">Картка відгуку</a></li>
+</ul></div>
+<div><p>Форма</p><ul>
+<li><a href="field.html">Поля форми</a></li>
+</ul></div>
+<div><p>Очікування</p><ul>
+<li><a href="skeleton.html">Заглушка очікування</a></li>
+</ul></div>
+</div></section>
 </div>
 
-<footer class="d-foot">
-  <p>Компоненти на цих сторінках малює той самий <code>design-system/index.css</code>, що й продукт. Це не знімки й не копії коду: якщо система зміниться, зміниться й ця сторінка.</p>
+<footer>
+  <div class="wrap"><div class="pane">
+    <p>Компоненти на цих сторінках малює той самий <code>design-system/index.css</code>, що й продукт. Це не знімки й не копії коду: якщо система зміниться, зміниться й ця сторінка.</p>
+    <p>Значення — у <code>design-system/tokens.css</code>, класи — у <code>design-system/components/</code>. Чого системі бракує — у <code>design-system/backlog.md</code>.</p>
+  </div></div>
 </footer>
 
 </body>

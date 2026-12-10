@@ -101,6 +101,7 @@
 | [`design-system/tokens.css`](./design-system/tokens.css) | Значення двома рівнями: сире значення (`--lyst`) і роль (`--color-action`). Колір компонент бере тільки через роль, геометрію — напряму. Внизу — темна тема, яка перевизначає самі лише ролі |
 | [`design-system/components/`](./design-system/components) | По файлу на компонент плюс `index.css`. Класи названі за роллю на екрані й розводять дрейф назв вайрфреймів в один API — `.card` стає `.k-card`, `.k-panel` і `.k-review` |
 | [`design-system/docs/showcase.html`](./design-system/docs/showcase.html) | Showcase: усі вісімнадцять компонентів живими, кожен — посиланням на свою сторінку |
+| [`design-system/docs/example.html`](./design-system/docs/example.html) | Перевірка системи: цілий екран, зібраний лише з неї, і список того, чого для цього забракло |
 | [`design-system/docs/why.html`](./design-system/docs/why.html) | Чому система така: звідки взялась ця мова, що в ній вирішене і чого в ній навмисне немає |
 | `design-system/docs/<компонент>.html` | Сторінка компонента: анатомія з підписами частин, варіанти й розміри, коли вживати, правило і антиправило |
 | [`tokens/tokens-audit.md`](./tokens/tokens-audit.md) | Що стояло в плоскому коті до розколу: кожна змінна, де вживалась і яку роль несла в кожному місці |

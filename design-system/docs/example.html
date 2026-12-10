@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Екран із системи · дизайн-система «Хата в селі»</title>
+<meta name="description" content="Крок 9: цілий екран, зібраний лише з дизайн-системи — без жодного власного стилю, і список того, чого для цього забракло.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232E6B45'/%3E%3Cpath d='M7 15.6 16 8.4l9 7.2V24a1 1 0 0 1-1 1h-5v-6h-6v6H8a1 1 0 0 1-1-1z' fill='%23F8FAF7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/sidebar.css">
+<link rel="stylesheet" href="../index.css">
+<link rel="stylesheet" href="docs.css">
+<script src="../../assets/nav.js" defer></script>
+</head>
+<body data-page="09" data-base="../../">
+
+<header class="top" id="overview" tabindex="-1"><div class="wrap"><div class="pane">
+<p class="d-kin">Крок 9 · перевірка системи</p>
+<h1>Екран, зібраний із системи</h1>
+<p class="d-lead">Чи справді з цієї системи будується цілий екран — чи лише окремі компоненти, між якими щоразу доводиться щось дописувати руками. Перевірка: взяти екран, якого в продукті немає, і зібрати його, не написавши жодного власного стилю.</p>
+<p class="d-meta"><code>design-system/examples/saved-compare.html</code><span class="d-meta__s">0 тегів style · 0 атрибутів style · 0 класів поза .k-*</span></p>
+</div></div></header>
+<div class="wrap" id="main">
+<section class="pane"><h2>Що це за екран</h2>
+<p><b>«Збережені поруч»</b> — порівняння трьох збережених осель. У продукті такого екрана немає, і він не вигаданий: його просять два джоби з <code>research/jtbd.md</code>.</p>
+<p><b>R1, «зрозуміти, чи воно мені підійде».</b> Рішення ухвалюють, зіставляючи, а зіставляти сьогодні ніде: збережені лежать списком, і щоб порівняти дві оселі, людина гортає між двома сторінками й тримає числа в голові.</p>
+<p><b>R6, «не віддати дорозі половину вихідних».</b> Дорога — це число. Число порівнюють із числом, а не з враженням, і для цього вони мають стояти поруч.</p>
+<p>Сам список збережених веде <code>ia/sitemap.md</code>: «зберегти, повернутись, <b>порівняти</b>, поділитися». Порівняння там назване — екрана під нього немає.</p>
+</section>
+<section class="pane"><h2>З чого він зібраний</h2>
+<p>Чотирма патернами, а не цеглинами поодинці: <code>screen-shell</code>, <code>list-head</code>, <code>listing-feed</code>, <code>action-bar</code>. Усередині них — чотирнадцять компонентів системи.</p>
+<p>Умова досліду трималась буквально: у файлі немає жодного тега <code>&lt;style&gt;</code>, жодного атрибута <code>style=</code> і жодного класу, що не починається з <code>.k-</code>. Усе, чого забракло, не домальоване на екрані — воно виписане замовленням у <code>design-system/backlog.md</code>.</p>
+</section>
+<section class="pane"><h2>Екран</h2>
+<p class="sub">Нижче — той самий файл, у рамці. Його малює <code>design-system/index.css</code> і більше нічого.</p>
+<div class="d-stage d-stage--screen">
+<iframe src="../examples/saved-compare.html" title="Екран «Збережені поруч», зібраний із дизайн-системи" height="1500" loading="lazy"></iframe></div>
+<p style="margin-top:var(--space-4)"><a href="../examples/saved-compare.html">Відкрити екран на всю ширину</a></p>
+</section>
+<section class="pane"><h2>Що дослід знайшов</h2>
+<p class="sub">Сім замовлень системі. Повні формулювання — у <code>design-system/backlog.md</code>.</p>
+<dl class="d-parts">
+<dt><code>B1</code></dt><dd>Рядка фактів, спільного для кількох карток: підписи вирівняні всередині картки, але не між картками. Щойно одне значення пішло у два рядки, сусідні числа роз'їхались по висоті.</dd>
+<dt><code>B2</code></dt><dd>Горизонтального списку: нижче 700 px <code>.k-list</code> стає в одну колонку, і порівняння перестає бути порівнянням.</dd>
+<dt><code>B3</code></dt><dd>Перемикача «збережено / не збережено»: збереження — стан, а не одноразова дія.</dd>
+<dt><code>B4</code></dt><dd>Другого темного зеленого: під курсором і під пальцем залита кнопка однакова.</dd>
+<dt><code>B5</code></dt><dd>Правила акценту, яке рахує екран, а не блок: три картки дають три залиті кнопки плюс четверту в смузі дії.</dd>
+<dt><code>B6</code></dt><dd>Значка в заголовку панелі, який не означає «перевірено»: колір там прибитий до <code>--color-verified</code>.</dd>
+<dt><code>B7</code></dt><dd>Поля пошуку: найчастіший елемент продукту, якого в системі немає.</dd>
+</dl>
+<p>Жодне з цього не домальоване на екрані. Брак у системі — це замовлення системі, а не виняток для одного екрана: залатаний на місці, він перестає бути браком і стає розсинхроном.</p>
+</section>
+</div>
+
+<footer>
+  <div class="wrap"><div class="pane">
+    <p>Компоненти на цих сторінках малює той самий <code>design-system/index.css</code>, що й продукт. Це не знімки й не копії коду: якщо система зміниться, зміниться й ця сторінка.</p>
+    <p>Значення — у <code>design-system/tokens.css</code>, класи — у <code>design-system/components/</code>. Чого системі бракує — у <code>design-system/backlog.md</code>.</p>
+  </div></div>
+</footer>
+
+</body>
+</html>

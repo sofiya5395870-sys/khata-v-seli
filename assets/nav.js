@@ -68,7 +68,12 @@
       ['#fixes', 'Правки'],
       ['#decision', 'Що відкрито']
     ] },
-    { n: '09', t: 'Дизайн-система', href: 'design-system/docs/showcase.html' },
+    { n: '09', t: 'Дизайн-система', href: 'design-system/docs/showcase.html', sub: [
+      ['design-system/docs/showcase.html', 'Усі компоненти'],
+      ['design-system/docs/patterns.html', 'Патерни'],
+      ['design-system/docs/example.html', 'Екран із системи'],
+      ['design-system/docs/why.html', 'Чому система така']
+    ] },
     { n: '10', t: 'Responsive' },
     { n: '11', t: 'Анімація' },
     { n: '12', t: 'Хендофф' }
@@ -111,7 +116,15 @@
     if (on && s.sub) {
       html += '<ul class="sub">';
       s.sub.forEach(function (p) {
-        html += '<li><a href="' + esc(base ? base + s.href + p[0] : p[0]) + '">' + esc(p[1]) + '</a></li>';
+        /* Підпункт — або якір на сторінці кроку ('#flows'), або власна
+           сторінка кроку ('design-system/docs/why.html'). Крок 9 розкладений
+           на двадцять одну сторінку, і якорем його зміст не описати. */
+        var h = p[0].charAt(0) === '#' ? (base ? base + s.href + p[0] : p[0]) : base + p[0];
+        /* Хостинг зрізає .html з адреси, тож порівнюємо без розширення. */
+        var here = p[0].charAt(0) !== '#' &&
+          location.pathname.replace(/\.html$/, '').indexOf('/' + p[0].replace(/\.html$/, '')) ===
+          location.pathname.replace(/\.html$/, '').length - p[0].replace(/\.html$/, '').length - 1;
+        html += '<li><a href="' + esc(h) + '"' + (here ? ' aria-current="page"' : '') + '>' + esc(p[1]) + '</a></li>';
       });
       html += '</ul>';
     }

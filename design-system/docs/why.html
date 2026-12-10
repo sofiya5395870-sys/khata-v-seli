@@ -1,90 +1,51 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Чому система така · дизайн-система «Хата в селі»</title>
 <meta name="description" content="Звідки взялась візуальна мова «Хати в селі», що в ній вирішене і чого в ній навмисне немає.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232E6B45%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232E6B45'/%3E%3Cpath d='M7 15.6 16 8.4l9 7.2V24a1 1 0 0 1-1 1h-5v-6h-6v6H8a1 1 0 0 1-1-1z' fill='%23F8FAF7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/sidebar.css">
 <link rel="stylesheet" href="../index.css">
 <link rel="stylesheet" href="docs.css">
+<script src="../../assets/nav.js" defer></script>
 </head>
-<body>
+<body data-page="09" data-base="../../">
 
-<header class="d-top">
-  <p class="d-top__brand"><a href="showcase.html">Хата в селі · дизайн-система</a></p>
-  <p class="d-top__out"><a href="../../index.html">До кейсу</a> · <a href="../../ui/kit.html">Вітрина</a> · <a href="../../tokens.html">Токени</a></p>
-</header>
-
-<div class="d-wrap">
-<nav class="d-side" aria-label="Компоненти системи">
-<p class="d-side__h"><a href="showcase.html">Усі компоненти</a></p>
-<p class="d-side__h"><a href="patterns.html">Патерни</a></p>
-<p class="d-side__h"><a href="../examples/saved-compare.html">Екран із системи</a></p>
-<p class="d-side__h"><a href="why.html" aria-current="page">Чому система така</a></p>
-<p class="d-side__g">Основа</p><ul class="d-side__l">
-<li><a href="base.html">Основа екрана</a></li>
-<li><a href="shell.html">Оболонка</a></li>
-<li><a href="icon.html">Іконка</a></li>
-</ul>
-<p class="d-side__g">Навігація</p><ul class="d-side__l">
-<li><a href="header.html">Шапка</a></li>
-<li><a href="tabbar.html">Нижнє меню</a></li>
-<li><a href="chips.html">Смуга чіпів</a></li>
-<li><a href="heading.html">Заголовок і лічильник</a></li>
-</ul>
-<p class="d-side__g">Оселя</p><ul class="d-side__l">
-<li><a href="card.html">Картка оселі</a></li>
-<li><a href="list.html">Список осель</a></li>
-<li><a href="facts.html">Таблиця фактів</a></li>
-<li><a href="proof.html">Смуга доказу</a></li>
-<li><a href="guarantee.html">Поле гарантії</a></li>
-</ul>
-<p class="d-side__g">Дія</p><ul class="d-side__l">
-<li><a href="button.html">Кнопки</a></li>
-<li><a href="actionbar.html">Смуга дії внизу</a></li>
-</ul>
-<p class="d-side__g">Блоки</p><ul class="d-side__l">
-<li><a href="panel.html">Панель</a></li>
-<li><a href="review.html">Картка відгуку</a></li>
-</ul>
-<p class="d-side__g">Форма</p><ul class="d-side__l">
-<li><a href="field.html">Поля форми</a></li>
-</ul>
-<p class="d-side__g">Очікування</p><ul class="d-side__l">
-<li><a href="skeleton.html">Заглушка очікування</a></li>
-</ul>
-</nav>
-<main class="d-page d-why">
-<header class="d-head">
+<header class="top" id="overview" tabindex="-1"><div class="wrap"><div class="pane">
 <p class="d-kin">Відповідь на перше питання</p>
 <h1>Чому система така</h1>
 <p class="d-lead">Не «як називається клас» — це є на сторінці кожного компонента. Тут те, чого з коду не видно: звідки взялась ця мова, що в ній вирішене і чого в ній навмисне немає.</p>
 <p class="d-meta"><code>concept/concept.md</code><span class="d-meta__s">concept/references.md · DESIGN.md</span></p>
-</header>
-<section class="d-sec"><h2>Звідки вона взялась</h2>
+</div></div></header>
+<div class="wrap" id="main">
+<section class="pane"><h2>Звідки вона взялась</h2>
 <p>Напрямок обрано 14.11.2026 і зветься <b>«Світло у вікні»</b>. Світло — перший пункт гарантії продукту, і саме воно світиться у вікнах на кадрах.</p>
 <p>Перед вибором із двох улюблених сайтів замовниці — Hutshub і сторінки осель Airbnb — зняли не враження, а <b>обчислені стилі</b>. Причин вона не називала, тож причини ніхто за неї й не вигадував; виміряли спільне:</p>
 <table class="d-table"><thead><tr><th></th><th>Hutshub</th><th>Airbnb</th></tr></thead><tbody><tr><th>Полотно</th><td>#fcfcfc — майже біле</td><td>#ffffff, сірі #f2f2f2 і #dddddd</td></tr><tr><th>Шрифт</th><td>Open Sans, заголовок 26 px / 700</td><td>Airbnb Cereal, заголовок 32 px / 600</td></tr><tr><th>Заокруглення</th><td>16 px — 53 елементи · 8 px — 29</td><td>12 px — 25 · 16 px — 21 · 20 px — 20</td></tr><tr><th>Акцент</th><td>смарагдовий, ужитий тричі на сторінку</td><td>один, теж рідкісний</td></tr><tr><th>Звідки тепло</th><td>з фотографій</td><td>з фотографій</td></tr></tbody></table>
 <p>Звідси три речі, які система тримає досі: <b>майже біле полотно, помітні заокруглення, один рідкісний акцент</b>. І головне — тепло в цій категорії робиться знімками, а не кольором полотна. Тому «затишний» тут не означає кремового фону.</p>
 </section>
-<section class="d-sec"><h2>Чому зелений — і чому він зветься рослиною</h2>
+<section class="pane"><h2>Чому зелений — і чому він зветься рослиною</h2>
 <p>Зелений попросила Софія: «можеш запропонувати щось зелененьке світленьке — більше пов'язано з природою?». Відразу ж було записано чесно: зелений у цій категорії — відповідь за замовчуванням, Hutshub, Landfolk і Canopy&nbsp;&amp; Stars усі троє зелені, і перевірка на вгадуваність на зеленому не проходить. Рішення лишилось чинним, тож питання стало інше — <b>скільки його і чи робить він роботу</b>.</p>
 <p>Три світлі зелені звели в одну шкалу, і кожен щабель отримав своє місце й свою норму. Назви взяті з опису природи, а не з «primary» і «accent-2»: колір має називати рослину.</p>
 <ul class="d-swatches"><li class="d-sw"><b style="background:#F8FAF7"></b>Туман #F8FAF7<br>полотно</li><li class="d-sw"><b style="background:#FFFFFF"></b>Папір #FFFFFF<br>поверхня</li><li class="d-sw"><b style="background:#DCEBDA"></b>Трава #DCEBDA<br>дано</li><li class="d-sw"><b style="background:#E6EEE4"></b>Верба #E6EEE4<br>очікування</li><li class="d-sw"><b style="background:#2E6B45"></b>Лист #2E6B45<br>дія</li><li class="d-sw"><b style="background:#55625A"></b>Полин #55625A<br>другорядне</li><li class="d-sw"><b style="background:#14201A"></b>Чорнило #14201A<br>текст</li><li class="d-sw"><b style="background:#B3261E"></b>Калина #B3261E<br>помилка</li></ul>
 <p style="margin-top:var(--space-4)">У коді ці імена — нижній рівень, <b>primitive</b>. Компонент їх не бачить: він читає <b>роль</b> — <code>--color-action</code>, <code>--bg-surface</code>, <code>--text-muted</code>. Два рівні тримаються на одному питанні: чи можуть ці два вживання колись розійтись. Якщо можуть — це дві ролі, навіть коли значення сьогодні однакове.</p>
 </section>
-<section class="d-sec"><h2>Роса: чому скло і де воно стоїть</h2>
+<section class="pane"><h2>Роса: чому скло і де воно стоїть</h2>
 <p>Назву дала Софія: «скло — це нагадує росу». Під Головною лежить фотографія лісу, а панелі лежать на ній напівпрозорими — звідси й скло.</p>
 <p>Наслідок, видний у макетах: на Каталозі й у Кабінеті фото під сайтом немає, отже немає й роси. Скло лишилось <b>рівно там, де під ним справді є кадр</b> — смугою доказу на фото оселі. Це не послаблення прийому, а те саме правило, доведене до кінця.</p>
 <p>Щільність міряна, не вгадана: 86% над найтемнішим можливим кадром дає тло #D5D7D4, на якому чорнило читається з 11,59:1. Тому текст на росі лишається чорнилом, а не білим.</p>
 </section>
-<section class="d-sec"><h2>Три правила, на яких тримається решта</h2>
+<section class="pane"><h2>Три правила, на яких тримається решта</h2>
 <p><b>Правило канта.</b> Кант 2 px обводить рівно те, за що платформа відповідає грошима: оселю. Панелі, повідомлення, фільтри й поля беруть волосінь 1 px, бо за них ніхто 50% доби не повертає. Тому в системі лише один компонент із кантом — картка оселі, і ще заглушка, яка її заміщає.</p>
 <p><b>Правило одного листа.</b> На блок рівно одна залита зелена кнопка; друга дія й далі — контурні. Правило записане селектором, а не домовленістю, тож діє навіть тоді, коли про нього не пам'ятають.</p>
 <p><b>Правило ціни.</b> Ціна набрана на крок більшим кеглем, ніж усе інше в списку фактів. Тест простий: якщо на екрані є ціна, вона мусить бути найбільшим числом на ньому.</p>
 </section>
-<section class="d-sec"><h2>Чого в системі немає — і це не випадковість</h2>
+<section class="pane"><h2>Чого в системі немає — і це не випадковість</h2>
 <ul>
 <li><b>Тіней.</b> Не «мало» — жодної. Усі <code>box-shadow</code> у системі це <code>inset</code>, тобто кільце замість межі, а не підняття. Якщо елемент потребує тіні, щоб його помітили, він стоїть не там або набраний не тим.</li>
 <li><b>Третьої поверхні.</b> Їх дві: туман і папір. Якщо блок губиться на папері, його рятує кант або місце, а не новий тон.</li>
@@ -94,19 +55,21 @@
 <li><b>Емодзі, градієнтів, окликів і слова «успішно».</b> Це вже не про вигляд, а про голос — він описаний у <code>voice/voice.md</code>.</li>
 </ul>
 </section>
-<section class="d-sec"><h2>Що знято смаком — і чому це тут записано</h2>
+<section class="pane"><h2>Що знято смаком — і чому це тут записано</h2>
 <p>Серіф, кремове полотно #faf2ec і радіус 4 px стояли в першій версії напрямку й зняті 14.11.2026. Темний напрямок «Крок» і безколірне «Табло» теж не пройшли: перший — бо темний, друге — бо нуль кольору підходив упритул до того, що Софія забракувала словами «занадто строго, без душі».</p>
 <p>Знятого не видалено з документів: воно лежить у <code>concept/references.md</code> разом із тим, як туди повернутись, якщо колись знадобиться. Система, з якої стерли сліди відкинутого, через півроку не вміє пояснити, чому вона саме така.</p>
 </section>
-<section class="d-sec"><h2>Де що лежить</h2>
+<section class="pane"><h2>Де що лежить</h2>
 <table class="d-table"><tbody><tr><th><code>design-system/index.css</code></th><td>одна точка входу: продукт підключає тільки її</td></tr><tr><th><code>design-system/tokens.css</code></th><td>значення двома рівнями: primitive і ролі</td></tr><tr><th><code>design-system/components/</code></th><td>по файлу на компонент, усі вісімнадцять</td></tr><tr><th><code>design-system/docs/</code></th><td>ці сторінки</td></tr><tr><th><code>DESIGN.md</code></th><td>мова системи словами: палітра, типографіка, форма, межі</td></tr><tr><th><code>ui/inventory.md</code></th><td>де який компонент стоїть на сорока двох сторінках</td></tr><tr><th><code>voice/microcopy.md</code></th><td>увесь текст інтерфейсу — джерело правди по рядках</td></tr></tbody></table>
 <p>Правка значення йде в токен свого рівня, правка класу — у файл компонента, правка розмітки — у вітрину й на кожен екран, де компонент стоїть. Правка на одному екрані — це розсинхрон, а не правка.</p>
 </section>
-</main>
 </div>
 
-<footer class="d-foot">
-  <p>Компоненти на цих сторінках малює той самий <code>design-system/index.css</code>, що й продукт. Це не знімки й не копії коду: якщо система зміниться, зміниться й ця сторінка.</p>
+<footer>
+  <div class="wrap"><div class="pane">
+    <p>Компоненти на цих сторінках малює той самий <code>design-system/index.css</code>, що й продукт. Це не знімки й не копії коду: якщо система зміниться, зміниться й ця сторінка.</p>
+    <p>Значення — у <code>design-system/tokens.css</code>, класи — у <code>design-system/components/</code>. Чого системі бракує — у <code>design-system/backlog.md</code>.</p>
+  </div></div>
 </footer>
 
 </body>

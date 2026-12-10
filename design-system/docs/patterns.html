@@ -1,73 +1,34 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Патерни · дизайн-система «Хата в селі»</title>
 <meta name="description" content="Вісім сталих композицій, кожна з яких уже стоїть щонайменше на трьох екранах продукту.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232E6B45%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232E6B45'/%3E%3Cpath d='M7 15.6 16 8.4l9 7.2V24a1 1 0 0 1-1 1h-5v-6h-6v6H8a1 1 0 0 1-1-1z' fill='%23F8FAF7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/sidebar.css">
 <link rel="stylesheet" href="../index.css">
 <link rel="stylesheet" href="docs.css">
+<script src="../../assets/nav.js" defer></script>
 </head>
-<body>
+<body data-page="09" data-base="../../">
 
-<header class="d-top">
-  <p class="d-top__brand"><a href="showcase.html">Хата в селі · дизайн-система</a></p>
-  <p class="d-top__out"><a href="../../index.html">До кейсу</a> · <a href="../../ui/kit.html">Вітрина</a> · <a href="../../tokens.html">Токени</a></p>
-</header>
-
-<div class="d-wrap">
-<nav class="d-side" aria-label="Компоненти системи">
-<p class="d-side__h"><a href="showcase.html">Усі компоненти</a></p>
-<p class="d-side__h"><a href="patterns.html" aria-current="page">Патерни</a></p>
-<p class="d-side__h"><a href="../examples/saved-compare.html">Екран із системи</a></p>
-<p class="d-side__h"><a href="why.html">Чому система така</a></p>
-<p class="d-side__g">Основа</p><ul class="d-side__l">
-<li><a href="base.html">Основа екрана</a></li>
-<li><a href="shell.html">Оболонка</a></li>
-<li><a href="icon.html">Іконка</a></li>
-</ul>
-<p class="d-side__g">Навігація</p><ul class="d-side__l">
-<li><a href="header.html">Шапка</a></li>
-<li><a href="tabbar.html">Нижнє меню</a></li>
-<li><a href="chips.html">Смуга чіпів</a></li>
-<li><a href="heading.html">Заголовок і лічильник</a></li>
-</ul>
-<p class="d-side__g">Оселя</p><ul class="d-side__l">
-<li><a href="card.html">Картка оселі</a></li>
-<li><a href="list.html">Список осель</a></li>
-<li><a href="facts.html">Таблиця фактів</a></li>
-<li><a href="proof.html">Смуга доказу</a></li>
-<li><a href="guarantee.html">Поле гарантії</a></li>
-</ul>
-<p class="d-side__g">Дія</p><ul class="d-side__l">
-<li><a href="button.html">Кнопки</a></li>
-<li><a href="actionbar.html">Смуга дії внизу</a></li>
-</ul>
-<p class="d-side__g">Блоки</p><ul class="d-side__l">
-<li><a href="panel.html">Панель</a></li>
-<li><a href="review.html">Картка відгуку</a></li>
-</ul>
-<p class="d-side__g">Форма</p><ul class="d-side__l">
-<li><a href="field.html">Поля форми</a></li>
-</ul>
-<p class="d-side__g">Очікування</p><ul class="d-side__l">
-<li><a href="skeleton.html">Заглушка очікування</a></li>
-</ul>
-</nav>
-<main class="d-page">
-<header class="d-head">
+<header class="top" id="overview" tabindex="-1"><div class="wrap"><div class="pane">
 <p class="d-kin">Крок 9 · композиції</p>
 <h1>Патерни</h1>
 <p class="d-lead">Компонент — одна цеглина. Патерн — стала композиція цеглин, яка повторюється на екранах. Нижче вісім; кожен існує тому, що його можна показати пальцем щонайменше на трьох екранах, а не тому, що він здався доречним.</p>
 <p class="d-meta"><code>design-system/patterns/</code><span class="d-meta__s">по файлу на патерн, без жодного власного стилю</span></p>
-</header>
-<section class="d-sec"><h2>Коли брати патерн, а коли — окремі компоненти</h2>
+</div></div></header>
+<div class="wrap" id="main">
+<section class="pane"><h2>Коли брати патерн, а коли — окремі компоненти</h2>
 <p>Беріть <b>патерн</b>, коли екран робить ту саму роботу, що вже роблять три інші: показує список, повідомляє про порожнечу, просить дію. Тоді копіюють файл патерна цілим і міняють у ньому текст. Так новий екран отримує не лише вигляд, а й рішення, які в патерн уже вкладені: що лічильник називає і сховане, що кнопка порожнього стану несе число, що помилка першим реченням каже, що вціліло.</p>
 <p>Беріть <b>окремі компоненти</b>, коли робота екрана інша. Патерн — не обов'язок: якщо з восьми жоден не описує того, що ви робите, це не привід натягувати найближчий. Це привід зібрати екран із цеглин — і, якщо така композиція повториться на третьому екрані, принести її сюди дев'ятим патерном.</p>
 <p>Чого патерн не робить ніколи: не заводить власних стилів. Файл патерна підключає один <code>design-system/index.css</code> і більше нічого. Якщо патернові знадобився вигляд, якого немає, — це замовлення компонентові або токену, і воно йде в <a href="../backlog.md">backlog.md</a>, а не в сам патерн.</p>
 </section>
-<section class="d-sec"><h2>Вісім патернів</h2>
+<section class="pane"><h2>Вісім патернів</h2>
 <table class="d-table"><thead><tr><th>Патерн</th><th>Де вже стоїть</th><th>З чого зібраний</th></tr></thead><tbody>
 <tr><th><a href="#screen-shell">Каркас екрана</a></th><td>42 сторінки</td><td>шапка, оболонка, нижнє меню</td></tr>
 <tr><th><a href="#list-head">Шапка списку</a></th><td>10 сторінок</td><td>заголовок і лічильник</td></tr>
@@ -78,7 +39,7 @@
 <tr><th><a href="#loading-state">Очікування заглушками</a></th><td>7 сторінок</td><td>заголовок і лічильник, список осель, заглушка очікування</td></tr>
 <tr><th><a href="#action-bar">Підвал дії</a></th><td>14 сторінок</td><td>смуга дії внизу, кнопки</td></tr>
 </tbody></table></section>
-<section class="d-sec" id="screen-shell"><h2>Каркас екрана</h2>
+<section class="pane" id="screen-shell"><h2>Каркас екрана</h2>
 <p>Шапка згори, вміст посередині, нижнє меню знизу. Нічого більше: усе, чим екран відрізняється від сусіда, стає в середину.</p>
 <div class="d-stage d-stage--phone">
 <iframe src="frames/f-e43be5f8.html" title="Зразок системи на ширині телефона, 390 px" height="360" loading="lazy"></iframe>
@@ -91,7 +52,7 @@
 <dt><code>а не патерн, коли</code></dt><dd>Окремо шапку чи нижнє меню беруть лише для показу — на справжньому екрані вони ходять парою, і пара ця тут.</dd>
 <dt><code>файл</code></dt><dd><code>design-system/patterns/screen-shell.html</code></dd>
 </dl></section>
-<section class="d-sec" id="list-head"><h2>Шапка списку</h2>
+<section class="pane" id="list-head"><h2>Шапка списку</h2>
 <p>Заголовок і рядок під ним, який називає не лише знайдене, а й сховане: «3 оселі зі знятими фільтрами — 12».</p>
 <div class="d-stage">
 <div class="k-screen"><main class="k-main"><h1 class="k-h1">Оселі</h1><p class="k-count"><strong>3 оселі</strong> зі знятими фільтрами — 12. Фільтр «до 2 годин від Києва» ховає 9 осель.</p></main></div>
@@ -104,7 +65,7 @@
 <dt><code>а не патерн, коли</code></dt><dd>Якщо списку немає — наприклад, на Бронюванні чи в Оселі, — лишається сам заголовок без другого рядка: лічити там нема чого.</dd>
 <dt><code>файл</code></dt><dd><code>design-system/patterns/list-head.html</code></dd>
 </dl></section>
-<section class="d-sec" id="filter-bar"><h2>Смуга критеріїв відбору</h2>
+<section class="pane" id="filter-bar"><h2>Смуга критеріїв відбору</h2>
 <p>Чіпи під шапкою, приклеєні до верху екрана. Перший закріплений — строк і дати; його не знімають, бо без строку немає видачі.</p>
 <div class="d-stage">
 <div class="k-screen"><header class="k-header"><span class="k-header__brand">Хата в селі</span><nav class="k-nav" aria-label="Головне меню"><ul><li><a href="#" aria-current="page">Оселі</a></li><li><a href="#">Журнал</a></li></ul></nav><nav class="k-util" aria-label="Кабінет і мова"><ul><li><a href="#">Збережені · 2</a></li><li><a href="#">Кабінет</a></li><li><a href="#" aria-label="Switch to English">English</a></li></ul></nav><p class="k-query">Київ · 7–9 листопада · 2 людини · 2 доби</p></header><section class="k-chips" aria-label="Критерії відбору"><button class="k-chip k-chip--pinned k-chip--on" type="button">Строк: 2 доби</button><button class="k-chip k-chip--on" type="button">До 2 годин від Києва</button><button class="k-chip" type="button">До 4 000 ₴</button><button class="k-chip" type="button">Чан або сауна</button><button class="k-chip" type="button">Камін</button><button class="k-chip k-chip--view" type="button"><span class="k-i k-i--sm" data-ic="map" aria-hidden="true"></span>Мапа</button></section></div>
@@ -118,7 +79,7 @@
 <dt><code>а не патерн, коли</code></dt><dd>Коли вибір один і він із готового списку — беруть поле, а не смугу: чіпи потрібні там, де варіантів багато й їх порівнюють очима.</dd>
 <dt><code>файл</code></dt><dd><code>design-system/patterns/filter-bar.html</code></dd>
 </dl></section>
-<section class="d-sec" id="listing-feed"><h2>Стрічка осель</h2>
+<section class="pane" id="listing-feed"><h2>Стрічка осель</h2>
 <p>Сітка карток під шапкою списку. Картки в ряду рівної висоти, підвали на одній лінії.</p>
 <div class="d-stage">
 <div class="k-screen"><main class="k-main"><h1 class="k-h1">Оселі</h1><p class="k-count"><strong>3 оселі</strong> зі знятими фільтрами — 12. Фільтр «до 2 годин від Києва» ховає 9 осель.</p><ul class="k-list"><li><article class="k-card"><div class="k-card__body"><div class="k-card__shot"><p class="k-shot__img k-shot-missing k-shot-missing--box">Вітальня «Тихої Хати»: біла піч у кутку, дерев'яний стіл під вікном</p><p class="k-proof"><span class="k-i k-i--sm" data-ic="check" aria-hidden="true"></span>Перевірено 12.09.2026, куратором. Є дрова й генератор.</p></div><h3 class="k-card__name"><a href="#">Тиха Хата</a></h3><p class="k-card__mood">Дім під вербами, де вночі чути тільки річку</p><dl class="k-facts"><dt>Де</dt><dd>Витачів, Київська область</dd><dt>Дорога</dt><dd>1 год 10 хв від Києва</dd><dt>Ціна</dt><dd class="k-price">2 700 ₴ за добу</dd><dt>Зручності</dt><dd>камін, мангал, 2 кімнати, до 4 людей</dd></dl><footer class="k-actions"><a class="k-btn" href="#"><span class="k-i k-i--sm" data-ic="arrow" aria-hidden="true"></span>Забронювати</a><a class="k-btn" href="#">Подивитись оселю</a></footer></div></article></li><li><article class="k-card"><div class="k-card__body"><div class="k-card__shot"><p class="k-shot__img k-shot-missing k-shot-missing--box">Подвір'я «Старої Груші»: чан під грушею, дрова складені під стіною</p><p class="k-proof"><span class="k-i k-i--sm" data-ic="check" aria-hidden="true"></span>Перевірено 12.09.2026, куратором. Є дрова й генератор.</p></div><h3 class="k-card__name"><a href="#">Стара Груша</a></h3><p class="k-card__mood">Хата з чаном, де можна не розмовляти три дні</p><dl class="k-facts"><dt>Де</dt><dd>Витачів, Київська область</dd><dt>Дорога</dt><dd>1 год 10 хв від Києва</dd><dt>Ціна</dt><dd class="k-price">3 400 ₴ за добу</dd><dt>Зручності</dt><dd>камін, мангал, 2 кімнати, до 4 людей</dd></dl><footer class="k-actions"><a class="k-btn" href="#"><span class="k-i k-i--sm" data-ic="arrow" aria-hidden="true"></span>Забронювати</a><a class="k-btn" href="#">Подивитись оселю</a></footer></div></article></li></ul></main></div>
@@ -131,7 +92,7 @@
 <dt><code>а не патерн, коли</code></dt><dd>Коли оселя одна — на екрані Оселі, у Поїздці — картку беруть окремо, без сітки: сітка потрібна, щоб порівнювати.</dd>
 <dt><code>файл</code></dt><dd><code>design-system/patterns/listing-feed.html</code></dd>
 </dl></section>
-<section class="d-sec" id="empty-state"><h2>Порожній стан із дією</h2>
+<section class="pane" id="empty-state"><h2>Порожній стан із дією</h2>
 <p>Порожнечу не називають порожнечею. Лічильник каже причину, панель називає, що саме ховає результат, і дає кнопку, яка це знімає — з числом у підписі.</p>
 <div class="d-stage">
 <div class="k-screen"><main class="k-main"><h1 class="k-h1">Оселі</h1><p class="k-count"><strong>Нічого не знайшлось</strong> за цим набором фільтрів.</p><section class="k-panel"><h2 class="k-panel__h">Спробуйте зняти один фільтр</h2><p class="k-note">Найбільше ховає «до 2 годин від Києва» — без нього знайдеться 9 осель. Другий за вагою — «чан або сауна»: ще 4.</p><footer class="k-actions"><a class="k-btn" href="#">Зняти «до 2 годин від Києва» · 9 осель</a><a class="k-btn" href="#">Зняти «чан або сауна» · 4 оселі</a></footer></section><section class="k-panel"><h2 class="k-panel__h">Або подивіться, куди дивляться найчастіше</h2><p class="k-note">Поки в нас немає бронювань, це перегляди за останній місяць, а не бестселери.</p><ul class="k-links"><li><a href="#">Що найчастіше дивляться</a></li><li><a href="#">За годину від Києва</a></li><li><a href="#">Прокинутись у тиші</a></li></ul></section></main></div>
@@ -145,7 +106,7 @@
 <dt><code>а не патерн, коли</code></dt><dd>Коли порожньо тому, що людина ще нічого не зробила — порожні Збережені, порожній Журнал, — друга панель із виходами лишається, а перша зникає: знімати нема чого.</dd>
 <dt><code>файл</code></dt><dd><code>design-system/patterns/empty-state.html</code></dd>
 </dl></section>
-<section class="d-sec" id="error-state"><h2>Помилка з поверненням</h2>
+<section class="pane" id="error-state"><h2>Помилка з поверненням</h2>
 <p>Панель помилки називає, що сталось, що при цьому вціліло і що натиснути. Поруч — вихід убік, щоб людина не лишилась у глухому куті.</p>
 <div class="d-stage">
 <div class="k-screen"><main class="k-main"><h1 class="k-h1">Оселі</h1><p class="k-count"><strong>Не вдалося завантажити оселі</strong></p><section class="k-panel k-panel--error"><h2 class="k-panel__h"><span class="k-i" data-ic="alert" aria-hidden="true"></span>Список не дійшов</h2><p class="k-note">Ваш запит ми не втратили: фільтри, дати й місто лишились на місці. Спробуйте ще раз — найчастіше з другого разу все вантажиться.</p><footer class="k-actions"><a class="k-btn" href="#">Спробувати ще раз</a><a class="k-btn k-btn--ghost" href="#">Добірки</a></footer></section></main></div>
@@ -159,7 +120,7 @@
 <dt><code>а не патерн, коли</code></dt><dd>Коли нічого не зламалось, а просто ще немає даних, — це порожній стан, і панель там звичайна, без калини.</dd>
 <dt><code>файл</code></dt><dd><code>design-system/patterns/error-state.html</code></dd>
 </dl></section>
-<section class="d-sec" id="loading-state"><h2>Очікування заглушками</h2>
+<section class="pane" id="loading-state"><h2>Очікування заглушками</h2>
 <p>На місці майбутнього списку стоять заглушки тієї самої форми й висоти. Сторінка не стрибне, коли дані прийдуть.</p>
 <div class="d-stage">
 <div class="k-screen"><main class="k-main"><h1 class="k-h1">Оселі</h1><p class="k-count">Підбираємо оселі…</p><ul class="k-list" aria-busy="true" aria-label="Оселі завантажуються"><li><div class="k-skel-card"><p class="k-skel-card__shot"></p><p class="k-skel k-skel--h k-skel--60"></p><p class="k-skel k-skel--80"></p><p class="k-skel k-skel--40"></p></div></li><li><div class="k-skel-card"><p class="k-skel-card__shot"></p><p class="k-skel k-skel--h k-skel--60"></p><p class="k-skel k-skel--80"></p><p class="k-skel k-skel--40"></p></div></li><li><div class="k-skel-card"><p class="k-skel-card__shot"></p><p class="k-skel k-skel--h k-skel--60"></p><p class="k-skel k-skel--80"></p><p class="k-skel k-skel--40"></p></div></li></ul></main></div>
@@ -173,7 +134,7 @@
 <dt><code>а не патерн, коли</code></dt><dd>Коли чекають не даних, а людини — відповіді господині, підтвердження оплати, — заглушок не ставлять: там панель очікування, яка каже, на кого чекають і скільки це зазвичай триває.</dd>
 <dt><code>файл</code></dt><dd><code>design-system/patterns/loading-state.html</code></dd>
 </dl></section>
-<section class="d-sec" id="action-bar"><h2>Підвал дії</h2>
+<section class="pane" id="action-bar"><h2>Підвал дії</h2>
 <p>Приклеєна донизу смуга з головною дією екрана. У підпис стоїть ціна — та, за якою бронюють.</p>
 <div class="d-stage d-stage--phone">
 <iframe src="frames/f-d8a68b70.html" title="Зразок системи на ширині телефона, 390 px" height="92" loading="lazy"></iframe>
@@ -187,11 +148,13 @@
 <dt><code>а не патерн, коли</code></dt><dd>Коли дія належить одному блоку, а не всьому екрану, вона лишається в підвалі цього блоку: смуга внизу — для того, по що людина прийшла на екран.</dd>
 <dt><code>файл</code></dt><dd><code>design-system/patterns/action-bar.html</code></dd>
 </dl></section>
-</main>
 </div>
 
-<footer class="d-foot">
-  <p>Компоненти на цих сторінках малює той самий <code>design-system/index.css</code>, що й продукт. Це не знімки й не копії коду: якщо система зміниться, зміниться й ця сторінка.</p>
+<footer>
+  <div class="wrap"><div class="pane">
+    <p>Компоненти на цих сторінках малює той самий <code>design-system/index.css</code>, що й продукт. Це не знімки й не копії коду: якщо система зміниться, зміниться й ця сторінка.</p>
+    <p>Значення — у <code>design-system/tokens.css</code>, класи — у <code>design-system/components/</code>. Чого системі бракує — у <code>design-system/backlog.md</code>.</p>
+  </div></div>
 </footer>
 
 </body>

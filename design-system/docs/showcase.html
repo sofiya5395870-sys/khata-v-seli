@@ -1,74 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Дизайн-система «Хата в селі»</title>
 <meta name="description" content="Вісімнадцять компонентів системи «Хата в селі», кожен — живим, тим самим кодом, що й продукт.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232E6B45%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232E6B45'/%3E%3Cpath d='M7 15.6 16 8.4l9 7.2V24a1 1 0 0 1-1 1h-5v-6h-6v6H8a1 1 0 0 1-1-1z' fill='%23F8FAF7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/sidebar.css">
 <link rel="stylesheet" href="../index.css">
 <link rel="stylesheet" href="docs.css">
+<script src="../../assets/nav.js" defer></script>
 </head>
-<body>
+<body data-page="09" data-base="../../">
 
-<header class="d-top">
-  <p class="d-top__brand"><a href="showcase.html">Хата в селі · дизайн-система</a></p>
-  <p class="d-top__out"><a href="../../index.html">До кейсу</a> · <a href="../../ui/kit.html">Вітрина</a> · <a href="../../tokens.html">Токени</a></p>
-</header>
-
-<div class="d-wrap">
-<nav class="d-side" aria-label="Компоненти системи">
-<p class="d-side__h"><a href="showcase.html" aria-current="page">Усі компоненти</a></p>
-<p class="d-side__h"><a href="patterns.html">Патерни</a></p>
-<p class="d-side__h"><a href="../examples/saved-compare.html">Екран із системи</a></p>
-<p class="d-side__h"><a href="why.html">Чому система така</a></p>
-<p class="d-side__g">Основа</p><ul class="d-side__l">
-<li><a href="base.html">Основа екрана</a></li>
-<li><a href="shell.html">Оболонка</a></li>
-<li><a href="icon.html">Іконка</a></li>
-</ul>
-<p class="d-side__g">Навігація</p><ul class="d-side__l">
-<li><a href="header.html">Шапка</a></li>
-<li><a href="tabbar.html">Нижнє меню</a></li>
-<li><a href="chips.html">Смуга чіпів</a></li>
-<li><a href="heading.html">Заголовок і лічильник</a></li>
-</ul>
-<p class="d-side__g">Оселя</p><ul class="d-side__l">
-<li><a href="card.html">Картка оселі</a></li>
-<li><a href="list.html">Список осель</a></li>
-<li><a href="facts.html">Таблиця фактів</a></li>
-<li><a href="proof.html">Смуга доказу</a></li>
-<li><a href="guarantee.html">Поле гарантії</a></li>
-</ul>
-<p class="d-side__g">Дія</p><ul class="d-side__l">
-<li><a href="button.html">Кнопки</a></li>
-<li><a href="actionbar.html">Смуга дії внизу</a></li>
-</ul>
-<p class="d-side__g">Блоки</p><ul class="d-side__l">
-<li><a href="panel.html">Панель</a></li>
-<li><a href="review.html">Картка відгуку</a></li>
-</ul>
-<p class="d-side__g">Форма</p><ul class="d-side__l">
-<li><a href="field.html">Поля форми</a></li>
-</ul>
-<p class="d-side__g">Очікування</p><ul class="d-side__l">
-<li><a href="skeleton.html">Заглушка очікування</a></li>
-</ul>
-</nav>
-<main class="d-page">
-<header class="d-head">
+<header class="top" id="overview" tabindex="-1"><div class="wrap"><div class="pane">
 <p class="d-kin">Крок 9 · дизайн-система</p>
 <h1>Вісімнадцять компонентів</h1>
 <p class="d-lead">Усе, з чого складаються сорок дві сторінки продукту. Нижче кожен компонент стоїть живим — його малює той самий <code>design-system/index.css</code>, що й продукт, а не знімок і не копія коду.</p>
 <p class="d-meta"><code>design-system/index.css</code><span class="d-meta__s">tokens.css + components/ одним пакетом</span></p>
-</header>
-<section class="d-sec"><h2>Як це підключити</h2>
+</div></div></header>
+<div class="wrap" id="main">
+<section class="pane"><h2>Як це підключити</h2>
 <p>Сторінка підключає один файл — і дістає значення й компоненти разом:</p>
 <div class="d-stage"><p style="margin:0;font-family:ui-monospace,Menlo,monospace;font-size:var(--type-sm)">&lt;link rel="stylesheet" href="design-system/index.css"&gt;</p></div>
 <p style="margin-top:var(--space-4)">Усередині <code>index.css</code> лежить два рядки: спершу <code>tokens.css</code> зі значеннями, потім <code>components/index.css</code> з класами. Порядок не переставляється — компонент, який прочитає роль раніше, ніж її оголосили, мовчки візьме порожнечу.</p>
 <p>Далі екран починається з <code>.k-screen</code>, і всередину нього стають компоненти. Нове питання розробника, яке не про клас, а про те, чому система саме така, — на сторінці <a href="why.html">Чому система така</a>.</p>
 </section>
-<section class="d-sec"><h2>Основа</h2><div class="d-show">
+<section class="pane"><h2>Основа</h2><div class="d-show">
 <figure class="d-item">
 <h3><a href="base.html">Основа екрана</a></h3>
 <div class="d-stage">
@@ -104,7 +65,7 @@
 <p>Сімнадцять значків набору Solar у накресленні bold. Ставляться маскою й беруть колір із тексту, при якому стоять.</p>
 </figure>
 </div></section>
-<section class="d-sec"><h2>Навігація</h2><div class="d-show">
+<section class="pane"><h2>Навігація</h2><div class="d-show">
 <figure class="d-item d-item--wide">
 <h3><a href="header.html">Шапка</a></h3>
 <div class="d-stage">
@@ -155,7 +116,7 @@
 <p>Перші два рядки екрана: що це за розділ і скільки в ньому всього. Сюди ж — службовий розділ і перелік виходів посиланнями.</p>
 </figure>
 </div></section>
-<section class="d-sec"><h2>Оселя</h2><div class="d-show">
+<section class="pane"><h2>Оселя</h2><div class="d-show">
 <figure class="d-item">
 <h3><a href="card.html">Картка оселі</a></h3>
 <div class="d-stage">
@@ -260,7 +221,7 @@
 <p>Смуга на траві над списком: що є в кожній оселі й що буде, якщо чогось не буде. Власний компонент продукту.</p>
 </figure>
 </div></section>
-<section class="d-sec"><h2>Дія</h2><div class="d-show">
+<section class="pane"><h2>Дія</h2><div class="d-show">
 <figure class="d-item">
 <h3><a href="button.html">Кнопки</a></h3>
 <div class="d-stage">
@@ -286,7 +247,7 @@
 <p>Приклеєна донизу смуга з головною дією екрана. Папір, волосінь згори, одна залита кнопка.</p>
 </figure>
 </div></section>
-<section class="d-sec"><h2>Блоки</h2><div class="d-show">
+<section class="pane"><h2>Блоки</h2><div class="d-show">
 <figure class="d-item">
 <h3><a href="panel.html">Панель</a></h3>
 <div class="d-stage">
@@ -310,7 +271,7 @@
 <p>Відгук гостя. Текст пишуть люди, і ми його не правимо — тому тут немає ні обрізання, ні трьох крапок.</p>
 </figure>
 </div></section>
-<section class="d-sec"><h2>Форма</h2><div class="d-show">
+<section class="pane"><h2>Форма</h2><div class="d-show">
 <figure class="d-item d-item--wide">
 <h3><a href="field.html">Поля форми</a></h3>
 <div class="d-stage">
@@ -324,7 +285,7 @@
 <p>Поле, підпис над ним і рядок помилки під ним. Висота 44 px, текст 16 px — кегль, на якому мобільні браузери не наближають поле.</p>
 </figure>
 </div></section>
-<section class="d-sec"><h2>Очікування</h2><div class="d-show">
+<section class="pane"><h2>Очікування</h2><div class="d-show">
 <figure class="d-item">
 <h3><a href="skeleton.html">Заглушка очікування</a></h3>
 <div class="d-stage">
@@ -338,11 +299,13 @@
 <p>Повторює форму справжньої картки й тримає її висоту — інакше список стрибне, коли прийдуть дані.</p>
 </figure>
 </div></section>
-</main>
 </div>
 
-<footer class="d-foot">
-  <p>Компоненти на цих сторінках малює той самий <code>design-system/index.css</code>, що й продукт. Це не знімки й не копії коду: якщо система зміниться, зміниться й ця сторінка.</p>
+<footer>
+  <div class="wrap"><div class="pane">
+    <p>Компоненти на цих сторінках малює той самий <code>design-system/index.css</code>, що й продукт. Це не знімки й не копії коду: якщо система зміниться, зміниться й ця сторінка.</p>
+    <p>Значення — у <code>design-system/tokens.css</code>, класи — у <code>design-system/components/</code>. Чого системі бракує — у <code>design-system/backlog.md</code>.</p>
+  </div></div>
 </footer>
 
 </body>
