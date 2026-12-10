@@ -68,7 +68,7 @@
       ['#fixes', 'Правки'],
       ['#decision', 'Що відкрито']
     ] },
-    { n: '09', t: 'Дизайн-система', href: 'design-system/docs/index.html' },
+    { n: '09', t: 'Дизайн-система', href: 'design-system/docs/showcase.html' },
     { n: '10', t: 'Responsive' },
     { n: '11', t: 'Анімація' },
     { n: '12', t: 'Хендофф' }
