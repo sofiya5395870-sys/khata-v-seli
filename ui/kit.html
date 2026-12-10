@@ -89,6 +89,11 @@
     width: 100%; aspect-ratio: var(--ratio-card); object-fit: cover;
     border-radius: var(--radius-md); background: var(--bg-waiting);
   }
+  .bit h2 small .tokit {
+    display: inline-block; margin-left: 0.6rem; padding-left: 0.6rem;
+    border-left: 1px solid var(--line-hair);
+    font-weight: 500; white-space: nowrap;
+  }
 </style>
 </head>
 
@@ -99,6 +104,13 @@
   <p>Сторінка показує кожен клас із <code>components/</code> у роботі. Оболонка —
      шапка, нижнє меню й обгортка — лежить окремо, у
      <a href="shell.html">shell.html</a>; тут те, що стає всередину неї.</p>
+  <p><strong>Чим ця сторінка не є.</strong> Кіт — крок 7: тут лежить <em>розмітка</em> кожного
+     компонента, і саме звідси її беруть на екрани. Стани, варіанти, правило й антиправило,
+     обидві теми — не тут, а на сторінці компонента в
+     <a href="../design-system/docs/showcase.html">дизайн-системі</a>, крок 9. Дві вітрини на одну
+     систему розійшлися б за місяць; щоб цього не сталось, у кожної з них своя робота,
+     і стани живуть в одному місці, а не в двох. Посилання «сторінка компонента» біля
+     кожного заголовка веде туди.</p>
   <p>Склад і стани взято з <a href="inventory.md">inventory.md</a>, текст — із
      сорока двох вайрфреймів і <code>voice/microcopy.md</code>. Знімки — власні,
      з <a href="../visuals/README.md">visuals/</a>: стокових фотографій у продукті
@@ -108,7 +120,7 @@
 
 <!-- ═══════════════ Смуга чіпів ═══════════════ -->
 <section class="bit bit--wide" id="chips">
-  <h2>Смуга чіпів<small>.k-chips · .k-chip · .k-chip--pinned · .k-chip--on · .k-chip--view</small></h2>
+  <h2>Смуга чіпів<small>.k-chips · .k-chip · .k-chip--pinned · .k-chip--on · .k-chip--view<a class="tokit" href="../design-system/docs/chips.html">сторінка компонента</a></small></h2>
   <p>Приклеєна зверху. Обране — властивість чіпа, а не галочка, вшита в текст
      підпису. Закріплення й обране — дві різні властивості: <code>.k-chip--pinned</code>
      тримає строк і дати, що не знімаються (у вайрфреймі це була позиція
@@ -129,7 +141,7 @@
 
 <!-- ═══════════════ Заголовок, лічильник, гарантія ═══════════════ -->
 <section class="bit bit--wide">
-  <h2>Заголовок, лічильник і поле гарантії<small>.k-h1 · .k-count · .k-guarantee</small></h2>
+  <h2>Заголовок, лічильник і поле гарантії<small>.k-h1 · .k-count · .k-guarantee<a class="tokit" href="../design-system/docs/heading.html">сторінка компонента</a></small></h2>
   <p>Гарантований набір стоїть над списком, а не дрібним у підвалі: трава каже
      «це дано, а не вибрано».</p>
   <div class="demo">
@@ -148,7 +160,7 @@
 
 <!-- ═══════════════ Картка оселі ═══════════════ -->
 <section class="bit bit--wide" id="card">
-  <h2>Картка оселі<small>.k-list · .k-card · .k-card__shot · .k-shot__img · .k-proof</small></h2>
+  <h2>Картка оселі<small>.k-list · .k-card · .k-card__shot · .k-shot__img · .k-proof<a class="tokit" href="../design-system/docs/card.html">сторінка компонента</a></small></h2>
   <p>Єдиний елемент із кантом: кант обводить те, за що платформа відповідає
      грошима. Кадр 4:3, усередині канта. Смуга доказу лежить <em>на</em> фото
      по нижньому краю — роса ставиться тільки туди, де під нею справді кадр.</p>
@@ -247,7 +259,7 @@
 
 <!-- ═══════════════ Смуга доказу поза фото ═══════════════ -->
 <section class="bit">
-  <h2>Смуга доказу<small>.k-proof · .k-proof--flat</small></h2>
+  <h2>Смуга доказу<small>.k-proof · .k-proof--flat<a class="tokit" href="../design-system/docs/proof.html">сторінка компонента</a></small></h2>
   <p>На фото — скло: роса 86% із розмиттям. Поза фотографією скло нічого не
      показує, тому там той самий рядок лягає на траву.</p>
   <div class="demo demo--pad demo--paper">
@@ -262,7 +274,7 @@
 
 <!-- ═══════════════ Місце для фото: галерея ═══════════════ -->
 <section class="bit bit--wide" id="photo">
-  <h2>Місце для фото<small>знімки оселі · 4:3</small></h2>
+  <h2>Місце для фото<small>знімки оселі · 4:3<a class="tokit" href="../design-system/docs/card.html">сторінка компонента</a></small></h2>
   <p>Компонент, який в інвентарі стоїть на одинадцяти екранах. Тут він у стані
      «ще 5 знімків»: решта кадрів тієї ж оселі, той самий колорит.</p>
   <div class="demo demo--pad demo--paper">
@@ -278,7 +290,7 @@
 
 <!-- ═══════════════ Заглушка ═══════════════ -->
 <section class="bit bit--wide">
-  <h2>Заглушка очікування<small>.k-skel-card · .k-skel</small></h2>
+  <h2>Заглушка очікування<small>.k-skel-card · .k-skel<a class="tokit" href="../design-system/docs/skeleton.html">сторінка компонента</a></small></h2>
   <p>Повторює форму справжньої картки й тримає її висоту, інакше список стрибне,
      коли прийдуть дані. Місце під знімок лишається на місці — це воно й є.
      Під <code>prefers-reduced-motion</code> мерехтіння знімається.</p>
@@ -308,7 +320,7 @@
 
 <!-- ═══════════════ Панель: господиня ═══════════════ -->
 <section class="bit" id="panel">
-  <h2>Панель-блок про господиню<small>.k-panel · .k-portrait</small></h2>
+  <h2>Панель-блок про господиню<small>.k-panel · .k-portrait<a class="tokit" href="../design-system/docs/panel.html">сторінка компонента</a></small></h2>
   <p>Та сама форма, що картка оселі, але волосінь замість канта: за панель ніхто
      50% доби не повертає. Портрет круглий і невеликий — людина ніколи не
      подається в тій самій формі, що оселя.</p>
@@ -331,7 +343,7 @@
 
 <!-- ═══════════════ Кадр оселі в панелі ═══════════════ -->
 <section class="bit">
-  <h2>Кадр оселі в панелі<small>.k-panel__shot · 3:2</small></h2>
+  <h2>Кадр оселі в панелі<small>.k-panel__shot · 3:2<a class="tokit" href="../design-system/docs/panel.html">сторінка компонента</a></small></h2>
   <p>У кабінеті оселя подається кадром 3:2 з обмеженням висоти 260 px, а не на
      всю ширину картки: тут головне — поїздка, а не знімок.</p>
   <div class="demo demo--pad">
@@ -357,7 +369,7 @@
 
 <!-- ═══════════════ Портрет людини ═══════════════ -->
 <section class="bit bit--wide" id="portrait">
-  <h2>Портрет людини<small>.k-portrait · 1:1, коло 64 px</small></h2>
+  <h2>Портрет людини<small>.k-portrait · 1:1, коло 64 px<a class="tokit" href="../design-system/docs/panel.html">сторінка компонента</a></small></h2>
   <p>Шість портретів набору поруч, щоб було видно один колорит. У сорока двох
      вайрфреймах кружок стоїть тільки в блоці про господиню: чи стане він і
      над відгуком — відкрите питання інвентаря, рішення кроку компонентів.
@@ -396,7 +408,7 @@
 
 <!-- ═══════════════ Панель: помилка, порожньо, очікування ═══════════════ -->
 <section class="bit">
-  <h2>Панель-повідомлення<small>.k-panel--error · .k-panel--wait</small></h2>
+  <h2>Панель-повідомлення<small>.k-panel--error · .k-panel--wait<a class="tokit" href="../design-system/docs/panel.html">сторінка компонента</a></small></h2>
   <p>Помилка має власну поверхню й читається без іконки. Очікування — той самий
      блок, синій годинник замість зеленої галочки. Банера немає: усе це картка
      всередині колонки, а не смуга на всю ширину.</p>
@@ -431,7 +443,7 @@
 
 <!-- ═══════════════ Картка відгуку ═══════════════ -->
 <section class="bit">
-  <h2>Картка відгуку<small>.k-review</small></h2>
+  <h2>Картка відгуку<small>.k-review<a class="tokit" href="../design-system/docs/review.html">сторінка компонента</a></small></h2>
   <p>Текст відгуку пишуть люди, і ми його не правимо: тут немає ні обрізання, ні
      многоточок. Зірок і рейтингу немає — тільки те, що написано словами.</p>
   <div class="demo demo--pad">
@@ -466,7 +478,7 @@
 
 <!-- ═══════════════ Кнопки ═══════════════ -->
 <section class="bit" id="forms">
-  <h2>Кнопки<small>.k-btn · .k-btn--ghost · [disabled]</small></h2>
+  <h2>Кнопки<small>.k-btn · .k-btn--ghost · [disabled]<a class="tokit" href="../design-system/docs/button.html">сторінка компонента</a></small></h2>
   <p>Залита на блок одна: друга дія й далі — контурні. Правило записане
      селектором <code>.k-btn ~ .k-btn</code>, тож воно діє само, а не тримається
      на уважності того, хто пише розмітку.</p>
@@ -487,7 +499,7 @@
 
 <!-- ═══════════════ Поля форми ═══════════════ -->
 <section class="bit">
-  <h2>Поля форми<small>.k-row · .k-field · .k-label · .k-input · .k-error</small></h2>
+  <h2>Поля форми<small>.k-row · .k-field · .k-label · .k-input · .k-error<a class="tokit" href="../design-system/docs/field.html">сторінка компонента</a></small></h2>
   <p>Чекбокса й радіокнопки в сорока двох файлах немає жодного — фільтри
      зроблені чіпами. Текст помилки поля кіт тримає місцем, але не вигадує:
      валідації у вайрфреймах теж немає.</p>
@@ -516,7 +528,7 @@
 
 <!-- ═══════════════ Смуга дії внизу ═══════════════ -->
 <section class="bit bit--wide">
-  <h2>Смуга дії внизу<small>.k-actionbar</small></h2>
+  <h2>Смуга дії внизу<small>.k-actionbar<a class="tokit" href="../design-system/docs/actionbar.html">сторінка компонента</a></small></h2>
   <p>Папір, волосінь згори, одна залита дія. Стоїть на чотирнадцяти файлах.</p>
   <div class="demo">
     <div class="k-screen">
@@ -534,7 +546,7 @@
 
 <!-- ═══════════════ Виходи посиланнями ═══════════════ -->
 <section class="bit bit--wide">
-  <h2>Перелік виходів<small>.k-section · .k-links</small></h2>
+  <h2>Перелік виходів<small>.k-section · .k-links<a class="tokit" href="../design-system/docs/heading.html">сторінка компонента</a></small></h2>
   <p>Річка — інформаційне посилання: за ним нічого не відбувається, воно лише
      веде. Стоїть тільки на тумані, папері або склі.</p>
   <div class="demo">
